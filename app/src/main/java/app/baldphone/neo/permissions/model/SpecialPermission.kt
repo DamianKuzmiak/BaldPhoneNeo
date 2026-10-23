@@ -35,24 +35,29 @@ sealed class SpecialPermission(
 
     // -----------------------------------------------------------------------------------------------------------------
 
-    data object Overlay : SpecialPermission(
-        titleRes = R.string.permission_overlay_title,
-        messageRes = R.string.permission_overlay_description,
-        iconRes = R.drawable.ic_alarm_smart_wake
+    data object FullScreenIntent : SpecialPermission(
+        titleRes = R.string.permission_full_screen_intent_title,
+        messageRes = R.string.permission_full_screen_intent_description,
+        iconRes = R.drawable.ic_fullscreen_portrait
     ) {
         override fun checkIsGranted(context: Context): Boolean =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                Settings.canDrawOverlays(context)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+                notificationManager?.canUseFullScreenIntent() == true
             } else {
                 true
             }
 
         override fun isDeclared(packageInfo: PackageInfo): Boolean =
-            packageInfo.requestedPermissions?.contains(Manifest.permission.SYSTEM_ALERT_WINDOW) == true
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                packageInfo.requestedPermissions?.contains(Manifest.permission.USE_FULL_SCREEN_INTENT) == true
+            } else {
+                false
+            }
 
         override fun settingsIntent(context: Context): Intent? =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                createIntent(context, Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                createIntent(context, Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
             } else {
                 null
             }

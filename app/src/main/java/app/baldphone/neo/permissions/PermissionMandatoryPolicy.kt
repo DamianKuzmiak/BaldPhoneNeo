@@ -33,7 +33,7 @@ class DefaultPermissionMandatoryPolicy : PermissionMandatoryPolicy {
                 false
             }
 
-            is SpecialPermission.Overlay -> {
+            is SpecialPermission.FullScreenIntent -> {
                 // TODO: shall only be required when any alarm is active
                 val isAnyAlarmEnabled = false
                 isAnyAlarmEnabled

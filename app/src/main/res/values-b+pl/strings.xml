@@ -402,8 +402,8 @@
     <string name="accessibility_service_description">Umożliwia szybkie wygaszenie ekranu jednym dotknięciem, bez używania bocznych przycisków.</string>
     <string name="permission_dnd_access_title">Dostęp do trybu Nie przeszkadzać</string>
     <string name="permission_dnd_access_description">Pozwala na przełączanie trybu cichego.</string>
-    <string name="permission_overlay_title">Wyświetlanie nad innymi aplikacjami</string>
-    <string name="permission_overlay_description">Pozwala wyświetlać ekrany alarmów, przypomnień i leków na wierzchu, nawet gdy używasz innych aplikacji.</string>
+    <string name="permission_full_screen_intent_title">Powiadomienia pełnoekranowe</string>
+    <string name="permission_full_screen_intent_description">Umożliwia wyświetlanie alarmów i przypomnień na pełnym ekranie, także przy zablokowanym telefonie.</string>
     <string name="permission_system_notifications_title">Powiadomienia na urządzeniu i w aplikacjach</string>
     <string name="permission_system_notifications_description">Pozwala wyświetlać powiadomienia w powiększonej, łatwiejszej do odczytania formie, oraz pokazywać kropki na ikonach.</string>
     <string name="permission_write_settings_title">Modyfikowanie ustawień systemu</string>

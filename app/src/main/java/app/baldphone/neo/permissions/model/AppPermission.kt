@@ -57,8 +57,8 @@ sealed class AppPermission(
                 // Do Not Disturb access. It still remains as a fallback if NotificationListener is not granted when
                 // tapping the [SoundButton].
 //                SpecialPermission.AccessNotificationPolicy,
+                SpecialPermission.FullScreenIntent,
                 SpecialPermission.NotificationListener,
-                SpecialPermission.Overlay,
                 SpecialPermission.WriteSettings
             )
     }
