@@ -9,7 +9,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
-import android.graphics.drawable.LayerDrawable
 import android.util.AttributeSet
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
@@ -24,6 +23,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 
 import kotlin.properties.Delegates
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -43,22 +43,25 @@ import app.baldphone.neo.battery.BatteryState
  * Visuals are driven by [setBatteryState]:
  * - Critical low (≤ 5%): red + blinking.
  * - Low (> 5%, system low): red, no blink.
- * - Charging: bolt overlay drawn.
- * - Full (100%): Solid green.
- * - Normal: Gray.
+ * - Charging: solid yellow.
+ * - Full: solid green.
+ * - Normal: gray.
  */
 class BatteryIconView
     @JvmOverloads
     constructor(
         context: Context,
         attrs: AttributeSet? = null,
-        defStyleAttr: Int = R.attr.batteryIconViewStyle
-    ) : View(context, attrs, defStyleAttr) {
+        defStyleAttr: Int = 0
+    ) : View(context, attrs, defStyleAttr, R.style.Widget_BaldPhone_BatteryIconView) {
         companion object {
             private const val SEGMENT_COUNT = 5
             private const val GAP_FRACTION = 0.15f
             private const val BLINK_DURATION_MS = 800L
             private const val CRITICAL_LOW_LEVEL = 0.05f
+
+            private const val ALPHA_OPAQUE = 255
+            private const val ALPHA_TRANSPARENT = 0
 
             // Segment bounds ratios based on a 32x32 grid (see drawable/ic_battery_outline.xml)
             private const val SEGMENT_LEFT_RATIO = 11.55f / 32f
@@ -69,19 +72,11 @@ class BatteryIconView
             private const val DEFAULT_COLOR_NORMAL = Color.GRAY
             private const val DEFAULT_COLOR_LOW = Color.RED
             private const val DEFAULT_COLOR_FULL = Color.GREEN
+            private const val DEFAULT_COLOR_CHARGING = Color.YELLOW
         }
 
         private val segmentPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-
-        // Safe casting to avoid crashes if the XML changes
-        private val containerDrawable: LayerDrawable? =
-            AppCompatResources
-                .getDrawable(context, R.drawable.battery_container)
-                ?.mutate()
-                ?.let { it as? LayerDrawable }
-        private val outlineDrawable = containerDrawable?.findDrawableByLayerId(R.id.outline_layer)
-        private val boltDrawable = containerDrawable?.findDrawableByLayerId(R.id.bolt_layer)
-
+        private val outlineDrawable = AppCompatResources.getDrawable(context, R.drawable.ic_battery_outline)?.mutate()
         private val segmentRects = Array(SEGMENT_COUNT) { RectF() }
 
         // Cached values for onDraw
@@ -90,18 +85,17 @@ class BatteryIconView
         private var cachedTotalUnits = 0f
 
         // Single delegate for alpha to ensure Paint and Drawable stay in sync
-        private var internalAlpha by Delegates.observable(255) { _, old, new ->
+        private var internalAlpha by Delegates.observable(ALPHA_OPAQUE) { _, old, new ->
             if (old == new) return@observable
             outlineDrawable?.alpha = new
             segmentPaint.alpha = new
-            boltDrawable?.alpha = new
             postInvalidateOnAnimation()
         }
 
         private var colorNormal = DEFAULT_COLOR_NORMAL
         private var colorLow = DEFAULT_COLOR_LOW
         private var colorFull = DEFAULT_COLOR_FULL
-        private var colorCharging = DEFAULT_COLOR_NORMAL
+        private var colorCharging = DEFAULT_COLOR_CHARGING
 
         private var batteryLevel: Float = 0f
         private var mode: Mode = Mode.NORMAL
@@ -114,11 +108,16 @@ class BatteryIconView
         private var lastBatteryState: BatteryState? = null
 
         init {
-            context.withStyledAttributes(attrs, R.styleable.BatteryIconView, defStyleAttr, 0) {
+            context.withStyledAttributes(
+                attrs,
+                R.styleable.BatteryIconView,
+                defStyleAttr,
+                R.style.Widget_BaldPhone_BatteryIconView
+            ) {
                 colorNormal = getColor(R.styleable.BatteryIconView_batteryNormalColor, DEFAULT_COLOR_NORMAL)
                 colorLow = getColor(R.styleable.BatteryIconView_batteryLowColor, DEFAULT_COLOR_LOW)
                 colorFull = getColor(R.styleable.BatteryIconView_batteryFullColor, DEFAULT_COLOR_FULL)
-                colorCharging = getColor(R.styleable.BatteryIconView_batteryChargingColor, colorNormal)
+                colorCharging = getColor(R.styleable.BatteryIconView_batteryChargingColor, DEFAULT_COLOR_CHARGING)
             }
 
             // Prevents black segments if the first state update is NORMAL.
@@ -190,7 +189,6 @@ class BatteryIconView
 
             segmentPaint.color = targetColor
             outlineDrawable?.setTint(targetColor)
-//            boltDrawable?.setTint(targetColor) // Apply theme color to bolt as well
 
             // Re-apply alpha to the new color/tint
             val alpha = internalAlpha
@@ -213,19 +211,19 @@ class BatteryIconView
                 viewScope?.launch {
                     try {
                         while (isActive && canAnimate() && mode == Mode.CRITICAL_LOW) {
-                            internalAlpha = if (internalAlpha == 255) 0 else 255
-                            delay(BLINK_DURATION_MS)
+                            internalAlpha = if (internalAlpha == ALPHA_OPAQUE) ALPHA_TRANSPARENT else ALPHA_OPAQUE
+                            delay(BLINK_DURATION_MS.milliseconds)
                         }
                     } finally {
                         // Ensure icon is visible when coming back
-                        internalAlpha = 255
+                        internalAlpha = ALPHA_OPAQUE
                     }
                 }
         }
 
         private fun stopBlinking() {
             blinkJob?.cancel()
-            if (blinkJob == null && internalAlpha != 255) internalAlpha = 255
+            if (blinkJob == null && internalAlpha != ALPHA_OPAQUE) internalAlpha = ALPHA_OPAQUE
             blinkJob = null
         }
 
@@ -252,7 +250,6 @@ class BatteryIconView
             drBounds.roundOut(intBounds) // To avoid 1px gaps
 
             outlineDrawable?.bounds = intBounds
-            boltDrawable?.bounds = intBounds
 
             val sLeft = left + size * SEGMENT_LEFT_RATIO
             val sTop = top + size * SEGMENT_TOP_RATIO
@@ -289,10 +286,6 @@ class BatteryIconView
                     if (remainingFillUnits <= 0) break
                 }
             }
-
-            if (mode == Mode.CHARGING) {
-                boltDrawable?.draw(canvas)
-            }
         }
 
         // Standard View lifecycle hooks to trigger animation state updates
@@ -308,7 +301,7 @@ class BatteryIconView
 
             viewScope?.cancel()
             viewScope = null
-            internalAlpha = 255
+            internalAlpha = ALPHA_OPAQUE
         }
 
         // This or parent visibility changed

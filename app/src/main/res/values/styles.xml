@@ -90,7 +90,6 @@
         <item name="bald_color_toast_informative">@color/toast_background_informative</item>
 
         <item name="materialSwitchStyle">@style/Widget.App.MaterialSwitch</item>
-        <item name="batteryIconViewStyle">@style/Widget.BaldPhone.BatteryIconView</item>
     </style>
 
     <style name="AppTheme" parent="BaseAppTheme">
@@ -150,8 +149,8 @@
     <style name="Widget.BaldPhone.BatteryIconView" parent="">
         <item name="batteryNormalColor">?bald_decoration_on_background</item>
         <item name="batteryLowColor">#D50000</item>
-        <item name="batteryFullColor">#2E7D32</item>
-        <item name="batteryChargingColor">?android:textColorPrimary</item>
+        <item name="batteryFullColor">@color/battery_full</item>
+        <item name="batteryChargingColor">@color/battery_charging</item>
     </style>
 
     <style name="BackgroundText">

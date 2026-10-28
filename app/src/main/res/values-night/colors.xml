@@ -27,6 +27,9 @@
     <color name="bald_text_on_button_positive">#FFFFFF</color>
     <color name="bald_button_error">#F01414</color>
 
+    <color name="battery_charging">#FFAB00</color>
+    <color name="battery_full">#2E9A36</color>
+
     <color name="ripple">#ffffff</color>
 
     <!-- Snackbar colors -->

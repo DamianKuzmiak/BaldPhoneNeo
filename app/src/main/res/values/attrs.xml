@@ -58,8 +58,6 @@
     <attr name="bald_color_toast_error" format="reference|color" />
     <attr name="bald_color_toast_informative" format="reference|color" />
 
-    <attr name="batteryIconViewStyle" format="reference" />
-
     <declare-styleable name="BaldPictureTextButton">
         <attr name="_src" format="reference" />
         <attr name="_text" format="string" />
