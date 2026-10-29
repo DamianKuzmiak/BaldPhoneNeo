@@ -33,6 +33,7 @@ class TouchGuardManager private constructor(application: Application) {
 
     private var isAppInForeground = false
     private var isFeatureEnabled = Prefs.useAccidentalGuard
+    private var restoreOverlayOnResume = false
 
     private val sensorHandler =
         SensorHandler(application) { isNear ->
@@ -50,21 +51,27 @@ class TouchGuardManager private constructor(application: Application) {
                 currentActivity = activity
                 if (isFeatureEnabled) wrapActivityIfNeeded(activity)
 
-                if (overlay.isShowing) {
-                    overlay.hide()
+                // When we navigate to/ another activity while the Overlay is up (e.g. Back button)
+                // we re-create it in the newly resumed one.
+                if (restoreOverlayOnResume) {
+                    restoreOverlayOnResume = false
                     overlay.show(activity)
                 }
             }
 
             override fun onActivityPaused(activity: Activity) {
                 if (currentActivity == activity) {
+                    restoreOverlayOnResume = overlay.isShowing
                     overlay.hide()
                     currentActivity = null
                 }
             }
 
             override fun onActivityDestroyed(activity: Activity) {
+                unwrapActivity(activity)
+
                 if (currentActivity == activity) {
+                    restoreOverlayOnResume = false
                     overlay.hide()
                     currentActivity = null
                 }
@@ -102,35 +109,22 @@ class TouchGuardManager private constructor(application: Application) {
         }
 
     /**
-     * Called by [TouchGuardWindowCallback] on ACTION_DOWN. Returns true when the touch should
-     * be intercepted (overlay shown / guard active).
+     * Called by [TouchGuardWindowCallback] on ACTION_DOWN. Returns `true` only for the tap that
+     * just raised the overlay, preventing that single event from reaching the UI underneath.
      */
     fun handleTouchEvent(): Boolean {
-        if (!isFeatureEnabled) return false
+        if (!isFeatureEnabled || overlay.isShowing) return false
 
-        return when {
-            overlay.isShowing -> {
-                true
-            }
-
-            !sensorHandler.isNear -> {
-                touchMonitor.reset()
-                false
-            }
-
-            touchMonitor.recordTouch() -> {
-                currentActivity?.let { overlay.show(it) }
-                true
-            }
-
-            else -> {
-                false
-            }
+        if (!sensorHandler.isNear) {
+            touchMonitor.reset()
+            return false
         }
-    }
 
-    /** Called by [TouchGuardWindowCallback] for non-DOWN events while the overlay is up. */
-    fun isOverlayShowing() = overlay.isShowing
+        if (!touchMonitor.recordTouch()) return false
+
+        currentActivity?.let { overlay.show(it) }
+        return true
+    }
 
     private fun evaluateState() {
         val shouldRun = isAppInForeground && isFeatureEnabled
@@ -139,8 +133,12 @@ class TouchGuardManager private constructor(application: Application) {
             currentActivity?.let { wrapActivityIfNeeded(it) }
         } else {
             sensorHandler.stop()
-            if (!isFeatureEnabled) touchMonitor.reset()
+            restoreOverlayOnResume = false
             overlay.hide()
+            if (!isFeatureEnabled) {
+                touchMonitor.reset()
+                currentActivity?.let { unwrapActivity(it) }
+            }
         }
     }
 
@@ -149,6 +147,15 @@ class TouchGuardManager private constructor(application: Application) {
         if (window.callback !is TouchGuardWindowCallback) {
             Log.v(TAG, "Wrapping callback for ${activity.javaClass.simpleName}")
             window.callback = TouchGuardWindowCallback(window.callback, this)
+        }
+    }
+
+    private fun unwrapActivity(activity: Activity) {
+        val window = activity.window
+        val callback = window.callback
+        if (callback is TouchGuardWindowCallback) {
+            Log.v(TAG, "Unwrapping callback for ${activity.javaClass.simpleName}")
+            window.callback = callback.delegate
         }
     }
 

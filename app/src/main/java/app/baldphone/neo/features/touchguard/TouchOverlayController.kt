@@ -20,7 +20,8 @@ import app.baldphone.neo.R
 
 /**
  * Manages the full-screen accidental-touch blocking overlay within the current activity.
- * The overlay consumes all touch events so the UI underneath is unreachable.
+ * The overlay's root view is `android:clickable`, so it consumes all touch events and the UI
+ * underneath stays unreachable while it is showing.
  */
 internal class TouchOverlayController(private val appContext: Context, private val onDismissed: () -> Unit) {
     private var overlayView: View? = null
@@ -43,12 +44,10 @@ internal class TouchOverlayController(private val appContext: Context, private v
         if (isShowing) return
         if (activity.isFinishing || activity.isDestroyed) return
 
+        // The inflated root is android:clickable, so it consumes every touch on its own and keeps
+        // the UI underneath unreachable – no OnTouchListener needed.
         @SuppressLint("InflateParams")
         val overlay = LayoutInflater.from(activity).inflate(R.layout.overlay_pocket_mode_guard, null)
-
-        // Consume all touches –> prevent interaction with the UI underneath.
-        @SuppressLint("ClickableViewAccessibility")
-        overlay.setOnTouchListener { _, _ -> true }
 
         showInDecorView(activity, overlay)
 

@@ -40,12 +40,18 @@ final class TouchGuardWindowCallback implements Window.Callback {
         this.manager = manager;
     }
 
+    /** The original callback this instance wraps, so callers can restore it on the window. */
+    @NonNull
+    Window.Callback getDelegate() {
+        return delegate;
+    }
+
     @Override
     public boolean dispatchTouchEvent(MotionEvent event) {
-        final boolean intercepted = event.getAction() == MotionEvent.ACTION_DOWN
-            ? manager.handleTouchEvent()
-            : manager.isOverlayShowing();
-        return intercepted || delegate.dispatchTouchEvent(event);
+        if (event.getAction() == MotionEvent.ACTION_DOWN && manager.handleTouchEvent()) {
+            return true;
+        }
+        return delegate.dispatchTouchEvent(event);
     }
 
     // Simply forwards to the delegate
