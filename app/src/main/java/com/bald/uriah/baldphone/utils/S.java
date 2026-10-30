@@ -16,7 +16,6 @@
 
 package com.bald.uriah.baldphone.utils;
 
-import android.graphics.Color;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -93,13 +92,5 @@ public class S {
                 ret.add(new WeakReference<>(t));
         }
         return ret;
-    }
-
-    public static int blendColors(final int color1, final int color2, final float ratio) {
-        final float inverseRation = 1f - ratio;
-        final float r = (Color.red(color1) * ratio) + (Color.red(color2) * inverseRation);
-        final float g = (Color.green(color1) * ratio) + (Color.green(color2) * inverseRation);
-        final float b = (Color.blue(color1) * ratio) + (Color.blue(color2) * inverseRation);
-        return Color.rgb((int) r, (int) g, (int) b);
     }
 }
