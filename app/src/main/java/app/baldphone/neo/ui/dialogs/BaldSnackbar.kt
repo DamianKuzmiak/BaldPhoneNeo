@@ -123,6 +123,10 @@ object BaldSnackbar {
 
             val snackbar = Snackbar.make(view, message, duration)
             val sView = snackbar.view
+
+            // Exclude from AssistTouch - see `app.baldphone.neo.core.assisttouch.ViewExtensions.kt`
+            sView.tag = "exclude_assist_touch"
+
             val context = sView.context
 
             ViewCompat.setBackgroundTintList(

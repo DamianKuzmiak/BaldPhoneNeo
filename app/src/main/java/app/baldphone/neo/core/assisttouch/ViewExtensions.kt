@@ -8,15 +8,17 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.SeekBar
 import android.widget.Toast
+
+import androidx.recyclerview.widget.RecyclerView
 
 import app.baldphone.neo.R
 import app.baldphone.neo.data.AccessibilityLevel
 import app.baldphone.neo.data.Prefs
 
-/**
- * Tag key for storing [AssistTouchDelegate] reference in View.
- */
+/** Tag key for storing [AssistTouchDelegate] reference in View. */
 private val ASSIST_TOUCH_DELEGATE_TAG_KEY = "assist_touch_delegate_tag".hashCode()
 
 /** Approximate duration of a [Toast.LENGTH_SHORT] toast. */
@@ -83,8 +85,14 @@ fun View.disableAssistTouch() {
  * Recursively traverses the view hierarchy and enables AssistTouch on all clickable and focusable views.
  */
 fun View.enableAssistTouchHierarchy() {
-    val isAssistTouchActive = Prefs.accessibilityLevel != AccessibilityLevel.BASIC
-    if (!isAssistTouchActive) {
+    // Function is disabled by user
+    if (Prefs.accessibilityLevel == AccessibilityLevel.BASIC) {
+        return
+    }
+
+    // Skip the whole subtree when this view is excluded.
+    if (this.shouldExclude()) {
+        Log.d("AssistTouch", "View is excluded, skipping: $this")
         return
     }
 
@@ -94,20 +102,9 @@ fun View.enableAssistTouchHierarchy() {
         }
     }
 
-    // We only enable AssistTouch if:
-    // - the view is clickable
-    // - not explicitly excluded
-    // Also:
-    // - not already using AssistTouch
-    // - not a scrollable
-    // - not an input component which needs native touch handling
-    if (this.isClickable && this.tag != "exclude_assist_touch") {
+    if (this.isClickable) {
         if (this.assistTouchDelegate == null) {
-            if (!AssistTouchExclusions.shouldExclude(this)) {
-                this.enableAssistTouch()
-            } else {
-                Log.v("AssistTouch", "View is excluded: $this")
-            }
+            this.enableAssistTouch()
         } else {
             Log.v("AssistTouch", "View is already enabled: $this")
         }
@@ -127,3 +124,10 @@ private fun showPressLongerHint(context: Context) {
 
     Toast.makeText(context.applicationContext, R.string.press_longer, Toast.LENGTH_SHORT).show()
 }
+
+// Some views should not use AssistTouch, e.g. RecyclerView container.
+private fun View.shouldExclude(): Boolean =
+    this.tag == "exclude_assist_touch" ||
+        this is EditText ||
+        this is SeekBar ||
+        this is RecyclerView
