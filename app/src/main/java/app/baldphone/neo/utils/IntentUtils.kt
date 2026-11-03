@@ -35,17 +35,6 @@ fun Intent.canResolve(context: Context): Boolean =
     resolveActivity(context.packageManager) != null
 
 /**
- * Launches the system voice assistant (ACTION_VOICE_COMMAND).
- */
-fun Context.launchAssistant() {
-    startActivitySafe(
-        intent = Intent(Intent.ACTION_VOICE_COMMAND),
-        flags = FLAG_ACTIVITY_NEW_TASK,
-        errorMsgRes = R.string.your_phone_doesnt_have_assistant_installed
-    )
-}
-
-/**
  * Opens the system "App info" screen for the given [appEntry].
  */
 fun Context.openAppInfo(appEntry: AppEntry) {
