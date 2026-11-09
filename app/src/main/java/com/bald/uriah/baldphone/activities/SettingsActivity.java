@@ -198,17 +198,6 @@ public class SettingsActivity extends BaldActivity {
 
         accessibilityCategory.add(new RunnableSettingsItem(R.string.accessibility_level, v -> startActivity(new Intent(this, AccessibilityLevelChangerActivity.class)), R.drawable.accessibility_on_button));
         accessibilityCategory.add(
-                new BDBSettingsItem(R.string.accidental_touches, BDB.from(this)
-                        .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL).setTitle(R.string.accidental_touches)
-                        .setSubText(R.string.accidental_touches_settings_subtext)
-                        .setOptions(R.string.on, R.string.off)
-                        .setPositiveButtonListener(params -> {
-                            Prefs.setUseAccidentalGuard(params[0].equals(0));
-                            this.recreate();
-                            return true;
-                        })
-                        .setOptionsStartingIndex(() -> Prefs.getUseAccidentalGuard() ? 0 : 1), R.drawable.blocked_on_button));
-        accessibilityCategory.add(
                 new BDBSettingsItem(R.string.strong_hand,
                         BDB.from(this)
                                 .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)

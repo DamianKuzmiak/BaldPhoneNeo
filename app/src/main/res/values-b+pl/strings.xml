@@ -99,6 +99,9 @@
     <string name="settings_home_customize_buttons_desc">Wybierz przycisk na podglądzie, aby przypisać własną akcję</string>
     <string name="settings_theme_title">Tryb wyświetlania</string>
     <string name="settings_theme_desc">Przełącz między jasnym a ciemnym tłem</string>
+    <string name="settings_accessibility_touch_guard_title">Ochrona przed przypadkowym dotknięciem</string>
+    <string name="settings_accessibility_touch_guard_desc_on">Telefon ignoruje przypadkowe dotknięcia w kieszeni lub torbie.</string>
+    <string name="settings_accessibility_touch_guard_desc_off">Telefon reaguje na każdy dotyk. Włącz, jeśli działa sam w kieszeni.</string>
 
     <string name="camera">Aparat</string>
     <string name="cancel">Anuluj</string>

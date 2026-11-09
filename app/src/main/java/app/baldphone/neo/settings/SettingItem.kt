@@ -6,6 +6,8 @@ package app.baldphone.neo.settings
 import androidx.annotation.StringRes
 
 sealed class SettingId {
+    object Accessibility : SettingId()
+
     object Calls : SettingId()
 
     object Display : SettingId()

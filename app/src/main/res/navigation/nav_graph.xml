@@ -14,6 +14,9 @@
             android:id="@+id/action_settings_to_display"
             app:destination="@id/displaySettingsFragment" />
         <action
+            android:id="@+id/action_settings_to_accessibility"
+            app:destination="@id/accessibilitySettingsFragment" />
+        <action
             android:id="@+id/action_settings_to_calls"
             app:destination="@id/callsSettingsFragment" />
         <action
@@ -45,6 +48,14 @@
         android:id="@+id/displaySettingsFragment"
         android:name="app.baldphone.neo.settings.ui.DisplaySettingsFragment"
         android:label="@string/display_settings" />
+
+    <!-- ACCESSIBILITY -->
+    <fragment
+        android:id="@+id/accessibilitySettingsFragment"
+        android:name="app.baldphone.neo.settings.ui.AccessibilitySettingsFragment"
+        android:label="@string/accessibility_settings">
+        <deepLink app:uri="myapp://settings/accessibility" />
+    </fragment>
 
     <!-- CALLS -->
     <fragment

@@ -139,11 +139,7 @@ object Prefs {
     /**
      * Protects against accidental touches by using the proximity sensor.
      */
-    @JvmStatic
-    var useAccidentalGuard: Boolean by booleanPref(
-        PrefKeys.KEY_USE_ACCIDENTAL_GUARD,
-        true
-    )
+    var useAccidentalGuard: Boolean by booleanPref(PrefKeys.KEY_USE_ACCIDENTAL_GUARD, true)
 
     // Communication (Calls & Dialer) related preferences.
 
