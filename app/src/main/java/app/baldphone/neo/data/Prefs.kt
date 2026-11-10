@@ -102,7 +102,7 @@ object Prefs {
      * Whether the user is right-handed (scroll bar / exit button placed on the right).
      */
     @JvmStatic
-    var isRightHanded: Boolean by booleanPref(BPrefs.RIGHT_HANDED_KEY, BPrefs.RIGHT_HANDED_DEFAULT_VALUE)
+    var isRightHanded: Boolean by booleanPref(PrefKeys.KEY_RIGHT_HANDED, true)
 
     /**
      * Controls whether the app provides haptic feedback on back button press.

@@ -9,6 +9,8 @@ import android.view.View
 import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.settings.BaseSettingsFragment
+import app.baldphone.neo.settings.views.SettingsChoice
+import app.baldphone.neo.settings.views.SettingsChoiceView
 import app.baldphone.neo.settings.views.SettingsSwitchButtonView
 
 class AccessibilitySettingsFragment : BaseSettingsFragment(R.layout.fragment_accessibility_settings) {
@@ -23,6 +25,23 @@ class AccessibilitySettingsFragment : BaseSettingsFragment(R.layout.fragment_acc
             setOnCheckedChangeListener { isChecked ->
                 Prefs.useAccidentalGuard = isChecked
             }
+        }
+
+        setupDominantHand(view.findViewById(R.id.choice_strong_hand))
+    }
+
+    private fun setupDominantHand(choiceView: SettingsChoiceView) {
+        choiceView.setOptions(
+            listOf(
+                SettingsChoice(false, R.string.left_handed),
+                SettingsChoice(true, R.string.right_handed)
+            )
+        )
+        choiceView.selectOption(Prefs.isRightHanded)
+        choiceView.setOnOptionSelectedListener<Boolean> { isRightHanded ->
+            if (isRightHanded == Prefs.isRightHanded) return@setOnOptionSelectedListener
+            Prefs.isRightHanded = isRightHanded
+            requireActivity().recreate()
         }
     }
 }

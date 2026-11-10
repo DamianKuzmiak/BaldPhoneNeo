@@ -36,6 +36,7 @@ object PrefKeys {
     // System / UI
     const val KEY_STATUS_BAR = "status_bar_mode"
     const val KEY_USE_ACCIDENTAL_GUARD = "USE_ACCIDENTAL_GUARD_KEY"
+    const val KEY_RIGHT_HANDED = "RIGHT_HANDED_KEY"
 
     // AssistTouch press timing
     const val SHORT_PRESS_DURATION_MS_KEY: String = "short_press_duration_ms"

@@ -27,9 +27,6 @@ public final class BPrefs {
     public static final String TOUCH_NOT_HARD_KEY = "TOUCH_NOT_HARD_KEY";
     public static final boolean TOUCH_NOT_HARD_DEFAULT_VALUE = true;
 
-    public static final String RIGHT_HANDED_KEY = "RIGHT_HANDED_KEY";
-    public static final boolean RIGHT_HANDED_DEFAULT_VALUE = true;
-
     public static final String LONG_PRESSES_KEY = "LONG_PRESSES_KEY";
     public static final boolean LONG_PRESSES_DEFAULT_VALUE = false;
 

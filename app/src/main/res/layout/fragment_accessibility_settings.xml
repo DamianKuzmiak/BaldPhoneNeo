@@ -15,4 +15,12 @@
         app:switchDescriptionOn="@string/settings_accessibility_touch_guard_desc_on"
         app:switchTitle="@string/settings_accessibility_touch_guard_title" />
 
+    <app.baldphone.neo.settings.views.SettingsChoiceView
+        android:id="@+id/choice_strong_hand"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:cardDescription="@string/strong_hand_subtext"
+        app:cardTitle="@string/strong_hand" />
+
 </LinearLayout>

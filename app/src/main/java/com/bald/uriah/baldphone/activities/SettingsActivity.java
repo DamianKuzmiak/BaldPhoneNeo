@@ -197,21 +197,6 @@ public class SettingsActivity extends BaldActivity {
         personalizationCategory.add(new RunnableSettingsItem(R.string.time_changer, v -> startActivity(new Intent(this, PillTimeSetterActivity.class)), R.drawable.pill));
 
         accessibilityCategory.add(new RunnableSettingsItem(R.string.accessibility_level, v -> startActivity(new Intent(this, AccessibilityLevelChangerActivity.class)), R.drawable.accessibility_on_button));
-        accessibilityCategory.add(
-                new BDBSettingsItem(R.string.strong_hand,
-                        BDB.from(this)
-                                .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
-                                .setTitle(R.string.strong_hand)
-                                .setSubText(R.string.strong_hand_subtext)
-                                .setOptions(R.string.left_handed, R.string.right_handed)
-                                .setPositiveButtonListener(params -> {
-                                    editor.putBoolean(BPrefs.RIGHT_HANDED_KEY, params[0].equals(1)).apply();
-                                    this.recreate();
-                                    return true;
-                                })
-                                .setOptionsStartingIndex(() -> sharedPreferences.getBoolean(BPrefs.RIGHT_HANDED_KEY, BPrefs.RIGHT_HANDED_DEFAULT_VALUE) ? 1 : 0), R.drawable.hand_on_button
-                )
-        );
 
         // The Notes feature is being phased out
         if (Prefs.hasNoteVisibleSetting()) {
