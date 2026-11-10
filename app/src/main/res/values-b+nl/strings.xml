@@ -66,6 +66,8 @@
     <string name="settings_home_top_bar_icons_desc">Vink uit om geselecteerde te verbergen</string>
     <string name="settings_home_customize_buttons_title">Knoppen op startscherm aanpassen</string>
     <string name="settings_home_customize_buttons_desc">Selecteer een knop in het voorbeeld om een aangepaste actie toe te wijzen</string>
+    <string name="settings_theme_title">Weergavemodus</string>
+    <string name="settings_theme_desc">Wissel tussen een lichte en donkere achtergrond</string>
 
     <string name="camera">Camera</string>
     <string name="cancel">Annuleren</string>
@@ -222,8 +224,7 @@ Deel het met hen!\"</string>
     <string name="submit">Verzenden</string>
     <string name="sunday">Zondag</string>
     <string name="technical_information">Technische informatie</string>
-    <string name="theme_settings">Thema</string>
-    <string name="theme_settings_subtext">Kies een thema</string>
+    <string name="theme_system_default">Auto</string>
 
     <string name="thursday">Donderdag</string>
     <string name="time_changer">Medicatietijdveranderaar</string>

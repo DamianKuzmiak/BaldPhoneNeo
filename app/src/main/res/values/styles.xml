@@ -107,6 +107,15 @@
         <item name="strokeWidth">0.5dp</item>
     </style>
 
+    <style name="Widget.App.SegmentedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/segment_background</item>
+        <item name="android:textColor">@color/segment_content</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
     <style name="FadeAnimation" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/fade_in</item>
         <item name="android:activityOpenExitAnimation">@anim/fade_out</item>
@@ -315,7 +324,7 @@
         <item name="iconTint">?attr/colorOnSecondaryContainer</item>
     </style>
 
-    <!-- Shared look of the Settings items: SettingsChoiceView, SettingsSwitchButtonView, SettingsButtonView. -->
+    <!-- Shared look of the Settings items: SettingsChoiceView, SettingsSwitchButtonView, and so on -->
     <style name="SettingsCard">
         <item name="android:background">@drawable/bg_settings_item_card</item>
         <item name="android:minHeight">@dimen/settings_switch_min_height</item>

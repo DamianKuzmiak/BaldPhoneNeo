@@ -17,7 +17,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="@string/theme_settings" />
+        tools:text="@string/settings_theme_title" />
 
     <TextView
         android:id="@+id/tv_desc"
@@ -32,7 +32,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_title"
-        tools:text="@string/theme_settings_subtext"
+        tools:text="@string/settings_theme_desc"
         tools:visibility="visible" />
 
 </merge>

@@ -97,6 +97,8 @@
     <string name="settings_home_top_bar_icons_desc">Odznacz wybrane, aby je ukryć</string>
     <string name="settings_home_customize_buttons_title">Dostosuj przyciski ekranu głównego</string>
     <string name="settings_home_customize_buttons_desc">Wybierz przycisk na podglądzie, aby przypisać własną akcję</string>
+    <string name="settings_theme_title">Tryb wyświetlania</string>
+    <string name="settings_theme_desc">Przełącz między jasnym a ciemnym tłem</string>
 
     <string name="camera">Aparat</string>
     <string name="cancel">Anuluj</string>
@@ -268,8 +270,7 @@
     <string name="submit">Zatwierdź</string>
     <string name="sunday">Niedziela</string>
     <string name="technical_information">Informacje techniczne</string>
-    <string name="theme_settings">Motyw</string>
-    <string name="theme_settings_subtext">Wybierz motyw</string>
+    <string name="theme_system_default">Auto</string>
     <string name="thursday">Czwartek</string>
     <string name="time_changer">Zmień godzinę przypomnienia</string>
     <string name="tiny">Bardzo mały</string>

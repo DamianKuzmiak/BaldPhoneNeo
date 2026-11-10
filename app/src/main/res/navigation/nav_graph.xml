@@ -11,6 +11,9 @@
             android:id="@+id/action_settings_to_home"
             app:destination="@id/homeSettingsFragment" />
         <action
+            android:id="@+id/action_settings_to_display"
+            app:destination="@id/displaySettingsFragment" />
+        <action
             android:id="@+id/action_settings_to_calls"
             app:destination="@id/callsSettingsFragment" />
         <action
@@ -36,6 +39,12 @@
         android:id="@+id/page1EditorFragment"
         android:name="app.baldphone.neo.settings.ui.Page1EditorFragment"
         android:label="@string/edit_home_screen" />
+
+    <!-- DISPLAY -->
+    <fragment
+        android:id="@+id/displaySettingsFragment"
+        android:name="app.baldphone.neo.settings.ui.DisplaySettingsFragment"
+        android:label="@string/display_settings" />
 
     <!-- CALLS -->
     <fragment

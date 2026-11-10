@@ -26,7 +26,6 @@ import android.graphics.drawable.Drawable;
 import android.media.Ringtone;
 import android.nfc.NfcAdapter;
 import android.nfc.NfcManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
@@ -54,8 +53,6 @@ import app.baldphone.neo.core.assisttouch.ViewExtensionsKt;
 import app.baldphone.neo.data.AccessibilityLevel;
 import app.baldphone.neo.data.Prefs;
 import app.baldphone.neo.data.StatusBarMode;
-import app.baldphone.neo.data.Theme;
-import app.baldphone.neo.extensions.ThemeExtensions;
 import app.baldphone.neo.extensions.ViewExtensions;
 import app.baldphone.neo.utils.HomeAppUtils;
 import app.baldphone.neo.views.TitleBarView;
@@ -86,9 +83,8 @@ public class SettingsActivity extends BaldActivity {
             mainCategory = new Category(R.string.settings, R.drawable.settings_on_button, -1),
             connectionCategory = new Category(R.string.connection_settings, R.drawable.wifi_on_button, 0),
             accessibilityCategory = new Category(R.string.accessibility_settings, R.drawable.accessibility_on_button, 1),
-            displayCategory = new Category(R.string.display_settings, R.drawable.screen_on_button, 2),
             personalizationCategory = new Category(R.string.personalization_settings, R.drawable.brush_on_button, 3);
-    private final Category[] categoriesArray = new Category[]{mainCategory, connectionCategory, accessibilityCategory, displayCategory, displayCategory, personalizationCategory};
+    private final Category[] categoriesArray = new Category[]{mainCategory, connectionCategory, accessibilityCategory, personalizationCategory};
     private final SparseArray<Category> categorySparseArray;
     private Category currentCategory = mainCategory;
 
@@ -185,7 +181,6 @@ public class SettingsActivity extends BaldActivity {
 
         mainCategory.add(connectionCategory);
         mainCategory.add(accessibilityCategory);
-        mainCategory.add(displayCategory);
         mainCategory.add(personalizationCategory);
 
         mainCategory.add(
@@ -229,11 +224,6 @@ public class SettingsActivity extends BaldActivity {
                                 .setOptionsStartingIndex(() -> sharedPreferences.getBoolean(BPrefs.RIGHT_HANDED_KEY, BPrefs.RIGHT_HANDED_DEFAULT_VALUE) ? 1 : 0), R.drawable.hand_on_button
                 )
         );
-
-        displayCategory.add(new RunnableSettingsItem(
-                R.string.theme_settings,
-                v1 -> showThemeDialog(),
-                R.drawable.brush_on_button));
 
         personalizationCategory.add(new BDBSettingsItem(R.string.status_bar_settings,
                 BDB.from(this)
@@ -284,7 +274,6 @@ public class SettingsActivity extends BaldActivity {
 
         SettingsItem fontSettingsItem = new RunnableSettingsItem(R.string.font_size, v -> startActivity(new Intent(this, FontChangerActivity.class)), R.drawable.font_on_button);
         personalizationCategory.add(fontSettingsItem);
-        displayCategory.add(fontSettingsItem);
         accessibilityCategory.add(fontSettingsItem);
 
         setupAlarmVolume();
@@ -331,48 +320,6 @@ public class SettingsActivity extends BaldActivity {
                                 .setData(android.net.Uri.parse("myapp://settings/about"))),
                         R.drawable.ic_info)
         );
-    }
-
-    private void showThemeDialog() {
-        final List<Theme> themeOptions = new ArrayList<>();
-        final List<String> themeNames = new ArrayList<>();
-
-        themeOptions.add(Theme.LIGHT);
-        themeNames.add(getString(R.string.light));
-
-        // Add System theme for Android Q+ only
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            themeOptions.add(Theme.SYSTEM);
-            themeNames.add(getString(R.string.theme_system_default));
-        }
-
-        themeOptions.add(Theme.DARK);
-        themeNames.add(getString(R.string.dark));
-
-        final int startingIndex;
-        Theme currentTheme = Prefs.getTheme();
-        int foundIndex = themeOptions.indexOf(currentTheme);
-        if (foundIndex != -1) {
-            startingIndex = foundIndex;
-        } else {
-            startingIndex = 0;
-        }
-
-        BDB.from(this)
-                .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
-                .setTitle(R.string.theme_settings)
-                .setSubText(R.string.theme_settings_subtext)
-                .setOptions(themeNames.toArray(new String[0]))
-                .setPositiveButtonListener(params -> {
-                    int selectedOption = (Integer) params[0];
-                    Theme selectedTheme = themeOptions.get(selectedOption);
-                    Prefs.setTheme(selectedTheme);
-                    ThemeExtensions.apply(selectedTheme);
-                    recreate();
-                    return true;
-                })
-                .setOptionsStartingIndex(() -> startingIndex)
-                .show();
     }
 
     /**

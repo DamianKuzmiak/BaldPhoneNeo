@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.App.SegmentedButton"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:maxLines="2"
+    android:minHeight="@dimen/settings_choice_option_min_height"
+    android:textAlignment="center"
+    android:textAppearance="@style/ButtonsText.Medium"
+    tools:text="@string/light" />

@@ -87,6 +87,8 @@
     <string name="settings_home_top_bar_icons_desc">Uncheck icons to hide them</string>
     <string name="settings_home_customize_buttons_title">Customize home screen buttons</string>
     <string name="settings_home_customize_buttons_desc">Select a button in the preview to assign a custom action</string>
+    <string name="settings_theme_title">Display mode</string>
+    <string name="settings_theme_desc">Switch between a light and dark background</string>
 
     <string name="camera">Camera</string>
     <string name="cancel">Cancel</string>
@@ -255,9 +257,7 @@
     <string name="submit">submit</string>
     <string name="sunday">Sunday</string>
     <string name="technical_information">Technical Information</string>
-    <string name="theme_settings">Theme</string>
-    <string name="theme_settings_subtext">Choose a theme</string>
-    <string name="theme_system_default">System</string>
+    <string name="theme_system_default">Auto</string>
 
     <string name="thursday">Thursday</string>
     <string name="time_changer">Pills Time Changer</string>

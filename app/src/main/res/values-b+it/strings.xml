@@ -98,6 +98,8 @@
     <string name="settings_home_top_bar_icons_desc">Deseleziona quelle da nascondere</string>
     <string name="settings_home_customize_buttons_title">Personalizza i pulsanti della schermata Home</string>
     <string name="settings_home_customize_buttons_desc">Seleziona un pulsante nell\'anteprima per assegnare un\'azione personalizzata</string>
+    <string name="settings_theme_title">Modalità di visualizzazione</string>
+    <string name="settings_theme_desc">Scegli uno sfondo chiaro o scuro</string>
 
     <string name="camera">Fotocamera</string>
     <string name="cancel">Annulla</string>
@@ -282,9 +284,7 @@
     <string name="submit">Invia</string>
     <string name="sunday">Domenica</string>
     <string name="technical_information">Informazioni tecniche</string>
-    <string name="theme_settings">Tema</string>
-    <string name="theme_settings_subtext">Scegli un tema</string>
-    <string name="theme_system_default">Sistema</string>
+    <string name="theme_system_default">Auto</string>
 
     <string name="thursday">Giovedì</string>
     <string name="time_changer">Modifica orario delle pillole</string>

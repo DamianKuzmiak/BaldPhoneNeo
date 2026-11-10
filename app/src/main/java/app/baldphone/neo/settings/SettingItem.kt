@@ -8,6 +8,8 @@ import androidx.annotation.StringRes
 sealed class SettingId {
     object Calls : SettingId()
 
+    object Display : SettingId()
+
     object Help : SettingId()
 
     object Home : SettingId()
