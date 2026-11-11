@@ -270,8 +270,7 @@
 
 
     <string name="status_bar_settings">Barra de Notificações</string>
-    <string name="status_bar_settings_subtext">Onde deseja a barra de notificações?</string>
-    <string name="only_home_screen">Apenas no Ecrã Inicial</string>
+    <string name="only_home_screen">Ecrã Inicial</string>
     <string name="nowhere">Aqui</string>
     <string name="everywhere">Todo o lado</string>
 

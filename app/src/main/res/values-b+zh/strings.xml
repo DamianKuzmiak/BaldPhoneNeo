@@ -276,9 +276,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">你的電話沒有安裝智能助手。</string>
 
 
-    <string name="status_bar_settings">狀態列</string>
-    <string name="status_bar_settings_subtext">你想在哪裏顯示狀態列?</string>
-    <string name="only_home_screen">只在主頁</string>
+    <string name="status_bar_settings">顯示狀態列</string>
+    <string name="only_home_screen">主頁</string>
     <string name="nowhere">不顯示</string>
     <string name="everywhere">所有頁面</string>
 

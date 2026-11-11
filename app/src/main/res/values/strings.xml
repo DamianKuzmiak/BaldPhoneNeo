@@ -316,9 +316,8 @@
     <string name="vibrate">Vibrate</string>
     <string name="your_phone_doesnt_have_assistant_installed">Your Phone doesn\'t have an assistant installed.</string>
 
-    <string name="status_bar_settings">Status bar</string>
-    <string name="status_bar_settings_subtext">Where do you want to show the status bar?</string>
-    <string name="only_home_screen">Only Home Screen</string>
+    <string name="status_bar_settings">Show status bar</string>
+    <string name="only_home_screen">Home screen</string>
     <string name="nowhere">Nowhere</string>
     <string name="everywhere">Everywhere</string>
 

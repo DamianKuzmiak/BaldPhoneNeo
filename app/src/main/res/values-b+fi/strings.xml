@@ -284,9 +284,8 @@ ja muuttaa kirkkautta.</string>
     <string name="your_phone_doesnt_have_assistant_installed">Puhelimeesi ei ole asennettu avustajaa.</string>
 
 
-    <string name="status_bar_settings">Tilarivi</string>
-    <string name="status_bar_settings_subtext">Missä haluat näyttää tilarivin?</string>
-    <string name="only_home_screen">Vain kotinäyttö</string>
+    <string name="status_bar_settings">Näytä tilarivi</string>
+    <string name="only_home_screen">Kotinäyttö</string>
     <string name="nowhere">Ei missään</string>
     <string name="everywhere">Kaikkialla</string>
 

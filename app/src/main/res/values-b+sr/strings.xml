@@ -265,9 +265,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Na vašem telefonu nije instaliran pomoćnik.</string>
 
 
-    <string name="status_bar_settings">Statusna traka</string>
-    <string name="status_bar_settings_subtext">Gde želite da se nalazi statusna traka?</string>
-    <string name="only_home_screen">Samo početni ekran</string>
+    <string name="status_bar_settings">Prikaži statusnu traku</string>
+    <string name="only_home_screen">Početni ekran</string>
     <string name="nowhere">Nigde</string>
     <string name="everywhere">Svuda</string>
 

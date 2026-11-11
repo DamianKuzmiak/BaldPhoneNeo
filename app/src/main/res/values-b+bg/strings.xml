@@ -286,9 +286,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Телефонът ви няма инсталиран асистент.</string>
 
 
-    <string name="status_bar_settings">Лента на състоянието</string>
-    <string name="status_bar_settings_subtext">Къде желаете да се покаже лентата на състоянието?</string>
-    <string name="only_home_screen">Единствено на Начален екран</string>
+    <string name="status_bar_settings">Показване на лентата на състоянието</string>
+    <string name="only_home_screen">Начален екран</string>
     <string name="nowhere">Никъде</string>
     <string name="everywhere">Навсякъде</string>
 

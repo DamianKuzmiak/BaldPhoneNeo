@@ -52,7 +52,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import app.baldphone.neo.core.assisttouch.ViewExtensionsKt;
 import app.baldphone.neo.data.AccessibilityLevel;
 import app.baldphone.neo.data.Prefs;
-import app.baldphone.neo.data.StatusBarMode;
 import app.baldphone.neo.extensions.ViewExtensions;
 import app.baldphone.neo.utils.HomeAppUtils;
 import app.baldphone.neo.views.TitleBarView;
@@ -224,21 +223,6 @@ public class SettingsActivity extends BaldActivity {
                                 .setOptionsStartingIndex(() -> sharedPreferences.getBoolean(BPrefs.RIGHT_HANDED_KEY, BPrefs.RIGHT_HANDED_DEFAULT_VALUE) ? 1 : 0), R.drawable.hand_on_button
                 )
         );
-
-        personalizationCategory.add(new BDBSettingsItem(R.string.status_bar_settings,
-                BDB.from(this)
-                        .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
-                        .setTitle(R.string.status_bar_settings)
-                        .setSubText(R.string.status_bar_settings_subtext)
-                        .setOptions(R.string.nowhere, R.string.only_home_screen, R.string.everywhere)
-                        .setPositiveButtonListener(params -> {
-                            Prefs.setStatusBarMode(StatusBarMode.Companion.fromValue((Integer) params[0]));
-                            this.recreate();
-                            return true;
-                        })
-                        .setOptionsStartingIndex(() -> Prefs.getStatusBarMode().getValue()),
-                R.drawable.status_bar_on_button
-        ));
 
         // The Notes feature is being phased out
         if (Prefs.hasNoteVisibleSetting()) {

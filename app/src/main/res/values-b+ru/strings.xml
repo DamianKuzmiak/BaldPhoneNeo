@@ -276,8 +276,7 @@
     <string name="your_phone_doesnt_have_assistant_installed">В вашем телефоне не установлен голосовой помощник.</string>
 
 
-    <string name="status_bar_settings">Строка состояния</string>
-    <string name="status_bar_settings_subtext">Где вы хотите отобразить строку состояния?</string>
+    <string name="status_bar_settings">Показывать строку состояния</string>
     <string name="only_home_screen">Домашний экран</string>
     <string name="nowhere">Нигде</string>
     <string name="everywhere">Везде</string>

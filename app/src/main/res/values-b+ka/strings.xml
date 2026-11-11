@@ -276,7 +276,6 @@
 
 
     <string name="status_bar_settings">სტატუს ბარი</string>
-    <string name="status_bar_settings_subtext">სად გსურთ სტატუს ბარის ჩვენება?</string>
     <string name="only_home_screen">მთავარი ეკრანი</string>
     <string name="nowhere">არსად</string>
     <string name="everywhere">ყველგან</string>

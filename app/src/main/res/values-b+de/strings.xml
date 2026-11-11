@@ -275,9 +275,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Auf deinem Handy ist kein Assistent installiert.</string>
 
 
-    <string name="status_bar_settings">Statusleiste</string>
-    <string name="status_bar_settings_subtext">Wo soll die Statusleiste angezeigt werden?</string>
-    <string name="only_home_screen">Nur auf dem Startbildschirm</string>
+    <string name="status_bar_settings">Statusleiste anzeigen</string>
+    <string name="only_home_screen">Startbildschirm</string>
     <string name="nowhere">Nirgendwo</string>
     <string name="everywhere">Überall</string>
 

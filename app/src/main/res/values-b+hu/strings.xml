@@ -269,9 +269,8 @@ https://baldphone.com</string>
     <string name="your_phone_doesnt_have_assistant_installed">A telefonodon nincsen asszisztens telepítve.</string>
 
 
-    <string name="status_bar_settings">Állapotjelző sáv</string>
-    <string name="status_bar_settings_subtext">Hol akarod hogy látszódjon az állapotjelző sáv?</string>
-    <string name="only_home_screen">Csak a kezdőképernyőn</string>
+    <string name="status_bar_settings">Állapotjelző sáv megjelenítése</string>
+    <string name="only_home_screen">Kezdőképernyő</string>
     <string name="nowhere">Sehol</string>
     <string name="everywhere">Mindenhol</string>
 

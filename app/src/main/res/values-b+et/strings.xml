@@ -284,9 +284,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Telefoni ei ole paigaldatud assistenti.</string>
 
 
-    <string name="status_bar_settings">Olekuriba</string>
-    <string name="status_bar_settings_subtext">Kus te soovite olekuriba näidata?</string>
-    <string name="only_home_screen">Ainult avakuval</string>
+    <string name="status_bar_settings">Näita olekuriba</string>
+    <string name="only_home_screen">Avakuva</string>
     <string name="nowhere">Ei näidata</string>
     <string name="everywhere">Kõikjal</string>
 

@@ -283,9 +283,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Telepon Anda tidak terpasang aplikasi asisten.</string>
 
 
-    <string name="status_bar_settings">Bilah status</string>
-    <string name="status_bar_settings_subtext">Di mana Anda ingin menampilkan bilah status?</string>
-    <string name="only_home_screen">Hanya di Layar Beranda</string>
+    <string name="status_bar_settings">Tampilkan bilah status</string>
+    <string name="only_home_screen">Layar Beranda</string>
     <string name="nowhere">Tidak di mana-mana</string>
     <string name="everywhere">Di mana-mana</string>
 

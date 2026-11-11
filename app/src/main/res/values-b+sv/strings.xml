@@ -280,9 +280,8 @@
     </string>
 
 
-    <string name="status_bar_settings">Statuslisten</string>
-    <string name="status_bar_settings_subtext">Var ska statuslisten visas?</string>
-    <string name="only_home_screen">Endast på hemskärmen</string>
+    <string name="status_bar_settings">Visa statuslisten</string>
+    <string name="only_home_screen">Hemskärmen</string>
     <string name="nowhere">Ingenstans</string>
     <string name="everywhere">Överallt</string>
 

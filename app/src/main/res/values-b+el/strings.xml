@@ -286,9 +286,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Το κινητό σας δεν έχει εγκατεστημένο το assistant.</string>
 
 
-    <string name="status_bar_settings">Γραμμή Κατάστασης</string>
-    <string name="status_bar_settings_subtext">Που θέλετε να φαίνεται η γραμμή κατάστασης;</string>
-    <string name="only_home_screen">Μόνο στην Αρχική Οθόνη</string>
+    <string name="status_bar_settings">Εμφάνιση γραμμής κατάστασης</string>
+    <string name="only_home_screen">Αρχική Οθόνη</string>
     <string name="nowhere">Πουθενά</string>
     <string name="everywhere">Παντού</string>
 

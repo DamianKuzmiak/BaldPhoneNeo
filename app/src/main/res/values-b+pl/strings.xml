@@ -331,9 +331,8 @@
     <string name="mute">Wycisz</string>
     <string name="vibrate">Wibracje</string>
     <string name="your_phone_doesnt_have_assistant_installed">Na tym telefonie nie jest zainstalowany asystent.</string>
-    <string name="status_bar_settings">Pasek stanu</string>
-    <string name="status_bar_settings_subtext">Gdzie ma być wyświetlany pasek stanu?</string>
-    <string name="only_home_screen">Tylko na ekranie głównym</string>
+    <string name="status_bar_settings">Wyświetlanie paska stanu</string>
+    <string name="only_home_screen">Ekran główny</string>
     <string name="nowhere">Nigdzie</string>
     <string name="everywhere">Wszędzie</string>
     <string name="share_photo">Udostępnij zdjęcie</string>

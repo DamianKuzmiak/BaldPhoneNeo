@@ -285,9 +285,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">אין במכשיר זה סיוע קולי</string>
 
 
-    <string name="status_bar_settings">שורת מצב</string>
-    <string name="status_bar_settings_subtext">איפה להראות את שורת המצב?</string>
-    <string name="only_home_screen">רק במסך הבית</string>
+    <string name="status_bar_settings">הצגת שורת מצב</string>
+    <string name="only_home_screen">מסך הבית</string>
     <string name="nowhere">בשום מסך</string>
     <string name="everywhere">בכל מסך</string>
 

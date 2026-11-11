@@ -21,5 +21,12 @@
             app:cardDescription="@string/settings_theme_desc"
             app:cardTitle="@string/settings_theme_title" />
 
+        <app.baldphone.neo.settings.views.SettingsChoiceView
+            android:id="@+id/choice_status_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardTitle="@string/status_bar_settings" />
+
     </LinearLayout>
 </ScrollView>

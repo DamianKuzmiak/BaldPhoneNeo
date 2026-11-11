@@ -265,9 +265,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Din telefon har ikke Google Assistant installeret.</string>
 
 
-    <string name="status_bar_settings">Statusbjælke</string>
-    <string name="status_bar_settings_subtext">Hvor skal statusbjælken vises?</string>
-    <string name="only_home_screen">Kun på \"skrivebordet\"</string>
+    <string name="status_bar_settings">Vis statusbjælke</string>
+    <string name="only_home_screen">Skrivebordet</string>
     <string name="nowhere">Ingen steder</string>
     <string name="everywhere">Alle steder</string>
     <string name="share_photo">Del foto</string>

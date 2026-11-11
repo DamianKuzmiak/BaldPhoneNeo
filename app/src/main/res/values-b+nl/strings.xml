@@ -276,9 +276,9 @@ Deel het met hen!\"</string>
     <string name="your_phone_doesnt_have_assistant_installed">Er is geen assistent op uw apparaat geïnstalleerd.</string>
 
 
-    <string name="status_bar_settings">Statusbalk</string>
-    <string name="status_bar_settings_subtext">Waar wil je dat de statusbalk wordt weergegeven?</string>
-    <string name="only_home_screen">Alleen op het startscherm</string>
+    <string name="status_bar_settings">Statusbalk tonen</string>
+
+    <string name="only_home_screen">Startscherm</string>
     <string name="nowhere">Nergens</string>
     <string name="everywhere">Overal</string>
 

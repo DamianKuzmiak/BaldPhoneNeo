@@ -275,8 +275,7 @@
     <string name="your_phone_doesnt_have_assistant_installed">Tu teléfono no tiene ningún asistente instalado.</string>
 
 
-    <string name="status_bar_settings">Barra de estado</string>
-    <string name="status_bar_settings_subtext">¿Dónde quieres ver la barra de estado?</string>
+    <string name="status_bar_settings">Mostrar barra de estado</string>
     <string name="only_home_screen">Pantalla de inicio</string>
     <string name="nowhere">En ningún sitio</string>
     <string name="everywhere">En todas partes</string>

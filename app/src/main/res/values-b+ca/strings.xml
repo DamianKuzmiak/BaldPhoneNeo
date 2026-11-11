@@ -293,9 +293,8 @@ Es recomana encaridament usar \"Baldphone\'s home screen\" com el Llançador pri
     <string name="your_phone_doesnt_have_assistant_installed">El seu telèfon no té un assistent instal·lat.</string>
 
 
-    <string name="status_bar_settings">Barra d\'estat</string>
-    <string name="status_bar_settings_subtext">On voleu mostrar la bara d\'estat?</string>
-    <string name="only_home_screen">Només en la Pantalla d\'Inici</string>
+    <string name="status_bar_settings">Mostra la barra d\'estat</string>
+    <string name="only_home_screen">Pantalla d\'Inici</string>
     <string name="nowhere">Oculta</string>
     <string name="everywhere">Totes parts</string>
 

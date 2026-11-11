@@ -284,9 +284,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">आपके फ़ोन में कोई सहायक स्थापित नहीं है।</string>
 
 
-    <string name="status_bar_settings">स्टेटस बार</string>
-    <string name="status_bar_settings_subtext">आप स्टेटस बार कहाँ दिखाना चाहते हैं?</string>
-    <string name="only_home_screen">केवल होम स्क्रीन</string>
+    <string name="status_bar_settings">स्टेटस बार दिखाएँ</string>
+    <string name="only_home_screen">होम स्क्रीन</string>
     <string name="nowhere">कहीं भी नहीं</string>
     <string name="everywhere">हर जगह</string>
 

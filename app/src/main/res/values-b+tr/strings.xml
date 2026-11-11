@@ -273,9 +273,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Telefonunuza hiçbir asistan yüklü değil.</string>
 
 
-    <string name="status_bar_settings">Durum çubuğu</string>
-    <string name="status_bar_settings_subtext">Durum çubuğunun nerede görünmesini istiyorsunuz?</string>
-    <string name="only_home_screen">Yalnız ana sayfada</string>
+    <string name="status_bar_settings">Durum çubuğunu göster</string>
+    <string name="only_home_screen">Ana sayfa</string>
     <string name="nowhere">Hiçbir yerde</string>
     <string name="everywhere">Her yerde</string>
 

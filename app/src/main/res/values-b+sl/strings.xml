@@ -280,8 +280,7 @@
 
 
     <string name="status_bar_settings">Opravilna vrstica</string>
-    <string name="status_bar_settings_subtext">Kje želiš prikazati opravilno vrstico?</string>
-    <string name="only_home_screen">Samo domač zaslon.</string>
+    <string name="only_home_screen">Domači zaslon</string>
     <string name="nowhere">Nikjer</string>
     <string name="everywhere">Povsod</string>
 

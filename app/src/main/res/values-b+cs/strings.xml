@@ -286,9 +286,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Váš telefon nemá naistalovaného asistenta</string>
 
 
-    <string name="status_bar_settings">Stavový řádek</string>
-    <string name="status_bar_settings_subtext">Kde chcete ukázat stavový řádek?</string>
-    <string name="only_home_screen">Pouze domovská obrazovka</string>
+    <string name="status_bar_settings">Zobrazit stavový řádek</string>
+    <string name="only_home_screen">Domovská obrazovka</string>
     <string name="nowhere">Nikde</string>
     <string name="everywhere">Všude</string>
 

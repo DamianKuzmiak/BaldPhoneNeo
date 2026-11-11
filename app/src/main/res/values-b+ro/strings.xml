@@ -279,9 +279,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Telefonl dvs. nu are instalat un asistent.</string>
 
 
-    <string name="status_bar_settings">Bară status</string>
-    <string name="status_bar_settings_subtext">Unde doriți sa fie afișată bara de status?</string>
-    <string name="only_home_screen">Doar pe pagina principală</string>
+    <string name="status_bar_settings">Afișare bară status</string>
+    <string name="only_home_screen">Pagina principală</string>
     <string name="nowhere">Nicăieri</string>
     <string name="everywhere">Peste tot</string>
 

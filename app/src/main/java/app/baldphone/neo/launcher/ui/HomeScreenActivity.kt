@@ -34,6 +34,7 @@ import kotlinx.coroutines.withContext
 import app.baldphone.neo.R
 import app.baldphone.neo.activities.BaseActivity
 import app.baldphone.neo.data.Prefs
+import app.baldphone.neo.data.StatusBarMode
 import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.extensions.ensureValidSurface
 import app.baldphone.neo.features.notifications.ui.NotificationsActivity
@@ -366,14 +367,16 @@ class HomeScreenActivity : BaseActivity() {
     private data class PrefsSnapshot(
         val accessibilityLevel: Int,
         val hiddenTopBarItems: Set<TopBarItem>,
-        val noteVisible: Boolean
+        val noteVisible: Boolean,
+        val statusBarMode: StatusBarMode
     ) {
         companion object {
             fun capture() =
                 PrefsSnapshot(
                     accessibilityLevel = Prefs.accessibilityLevel.value,
                     hiddenTopBarItems = Prefs.hiddenTopBarItems,
-                    noteVisible = Prefs.noteVisible
+                    noteVisible = Prefs.noteVisible,
+                    statusBarMode = Prefs.statusBarMode
                 )
         }
     }

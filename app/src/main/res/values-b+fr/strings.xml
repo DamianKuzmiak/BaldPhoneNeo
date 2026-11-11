@@ -276,9 +276,8 @@
     <string name="your_phone_doesnt_have_assistant_installed">Vous devez installer l\'application Google Assistant pour utiliser cette fonctionnalité.</string>
 
 
-    <string name="status_bar_settings">Barre d\'état</string>
-    <string name="status_bar_settings_subtext">Où souhaitez-vous afficher la barre d\'état ?</string>
-    <string name="only_home_screen">Écran d\'accueil uniquement</string>
+    <string name="status_bar_settings">Afficher la barre d\'état</string>
+    <string name="only_home_screen">Écran d\'accueil</string>
     <string name="nowhere">Jamais</string>
     <string name="everywhere">Tout le temps</string>
 
