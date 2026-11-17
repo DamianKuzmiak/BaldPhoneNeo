@@ -45,7 +45,7 @@ import app.baldphone.neo.ui.dialogs.BaldDialog
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
 import app.baldphone.neo.ui.dialogs.PinEntryDialog
 import app.baldphone.neo.ui.menu.showActionMenu
-import app.baldphone.neo.utils.HomeAppUtils
+import app.baldphone.neo.utils.DefaultLauncher
 import app.baldphone.neo.utils.startActivitySafe
 
 class HomeScreenActivity : BaseActivity() {
@@ -186,7 +186,7 @@ class HomeScreenActivity : BaseActivity() {
             return
         }
 
-        val isHomeApp = HomeAppUtils.isDefaultLauncher(this)
+        val isHomeApp = DefaultLauncher.isSet(this)
         if (!isHomeApp) {
             val currentTime = SystemClock.elapsedRealtime()
             if (currentTime - lastBackPressedTime < BACK_PRESS_TIMEOUT) {

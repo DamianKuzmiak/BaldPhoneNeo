@@ -8,7 +8,7 @@ import android.content.Intent
 import android.os.Bundle
 
 import app.baldphone.neo.launcher.ui.HomeScreenActivity
-import app.baldphone.neo.utils.HomeAppUtils
+import app.baldphone.neo.utils.DefaultLauncher
 
 /**
  * Invisible proxy activity to handle launching the app drawer entry point.
@@ -19,7 +19,7 @@ class LauncherProxyActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         when {
-            HomeAppUtils.isDefaultLauncher(this) -> {
+            DefaultLauncher.isSet(this) -> {
                 val homeIntent =
                     Intent(Intent.ACTION_MAIN).apply {
                         addCategory(Intent.CATEGORY_HOME)
@@ -33,6 +33,8 @@ class LauncherProxyActivity : Activity() {
                 // We are not the default launcher:
                 val homeScreenIntent =
                     Intent(this, HomeScreenActivity::class.java).apply {
+                        action = Intent.ACTION_MAIN
+                        addCategory(Intent.CATEGORY_DEFAULT)
                         intent.extras?.let { putExtras(it) }
                     }
                 startActivity(homeScreenIntent)

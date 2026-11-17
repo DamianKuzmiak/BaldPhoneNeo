@@ -7,6 +7,7 @@ import android.app.Activity
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
@@ -26,6 +27,27 @@ object DefaultLauncher {
     private const val REGISTRATION_KEY_PREFIX = "home_role_request_"
 
     private val requestCounter = AtomicInteger()
+
+    /** Checks if the application is the current default launcher. */
+    fun isSet(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val roleManager = context.getSystemService(RoleManager::class.java)
+            if (roleManager != null) {
+                return roleManager.isRoleHeld(RoleManager.ROLE_HOME)
+            }
+            Log.e(TAG, "RoleManager not available! Falling back to legacy check.")
+        }
+
+        return try {
+            val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            val resolveInfo = context.packageManager.resolveActivity(homeIntent, PackageManager.MATCH_DEFAULT_ONLY)
+
+            resolveInfo?.activityInfo?.packageName == context.packageName
+        } catch (e: Exception) {
+            Log.e(TAG, "Error checking default launcher", e)
+            false
+        }
+    }
 
     /**
      * Asks the user to make this app the default launcher.
