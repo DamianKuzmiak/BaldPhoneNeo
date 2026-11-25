@@ -120,6 +120,13 @@
         <attr name="titleBarBackgroundColor" format="color|reference" />
     </declare-styleable>
 
+    <declare-styleable name="BatteryIconView">
+        <attr name="batteryNormalColor" format="color|reference" />
+        <attr name="batteryLowColor" format="color|reference" />
+        <attr name="batteryFullColor" format="color|reference" />
+        <attr name="batteryChargingColor" format="color|reference" />
+    </declare-styleable>
+
     <declare-styleable name="SettingsSwitchButtonView">
         <attr name="switchTitle" format="string" />
         <attr name="switchDescription" format="string" />
@@ -127,10 +134,8 @@
         <attr name="switchDescriptionOff" format="string" />
     </declare-styleable>
 
-    <declare-styleable name="BatteryIconView">
-        <attr name="batteryNormalColor" format="color|reference" />
-        <attr name="batteryLowColor" format="color|reference" />
-        <attr name="batteryFullColor" format="color|reference" />
-        <attr name="batteryChargingColor" format="color|reference" />
+    <declare-styleable name="SettingsCardView">
+        <attr name="cardTitle" format="string" />
+        <attr name="cardDescription" format="string" />
     </declare-styleable>
 </resources>

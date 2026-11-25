@@ -5,6 +5,7 @@
 
 package app.baldphone.neo.extensions
 
+import android.annotation.SuppressLint
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -118,6 +119,18 @@ fun View.applyImeInsets() {
     ViewCompat.requestApplyInsets(this)
 }
 
+// Values of AccessibilityNodeInfo.CHECKED_STATE_FALSE/TRUE, because AccessibilityNodeInfoCompat
+// does not expose them in androidx.core 1.17.0.
+// TODO: After upgrading androidx.core to >= 1.18.0, replace these constants with AccessibilityNodeInfoCompat.
+private const val CHECKED_STATE_FALSE = 0
+private const val CHECKED_STATE_TRUE = 1
+
+/** Sets the checked state without using the deprecated `isChecked` property. */
+@SuppressLint("WrongConstant")
+fun AccessibilityNodeInfoCompat.setCheckedState(checked: Boolean) {
+    setChecked(if (checked) CHECKED_STATE_TRUE else CHECKED_STATE_FALSE)
+}
+
 // Helpers
 
 private val DELEGATES_CACHE = mutableMapOf<AccessibilityRole?, AccessibilityDelegateCompat>()
@@ -139,7 +152,7 @@ private fun getOrCreateDelegate(role: AccessibilityRole?): AccessibilityDelegate
 
                 if (targetRoleName == AccessibilityRole.RADIO_BUTTON.className) {
                     info.isCheckable = true
-                    info.isChecked = host.isSelected
+                    info.setCheckedState(host.isSelected)
                 }
             }
         }

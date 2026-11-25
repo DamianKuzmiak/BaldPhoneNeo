@@ -28,6 +28,7 @@ import app.baldphone.neo.databinding.ItemActionMenuBinding
 import app.baldphone.neo.databinding.ItemActionMenuDividerBinding
 import app.baldphone.neo.databinding.ViewActionMenuBinding
 import app.baldphone.neo.databinding.ViewDividerBinding
+import app.baldphone.neo.extensions.setCheckedState
 import app.baldphone.neo.extensions.setClickableAccessibilityRole
 import app.baldphone.neo.utils.dpToPx
 
@@ -134,7 +135,7 @@ class ActionMenu(
                             super.onInitializeAccessibilityNodeInfo(host, info)
                             info.className = "android.widget.Switch"
                             info.isCheckable = true
-                            info.isChecked = item.checked
+                            info.setCheckedState(item.checked)
                         }
                     }
                 )

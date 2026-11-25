@@ -23,6 +23,7 @@ import androidx.transition.TransitionManager
 
 import app.baldphone.neo.R
 import app.baldphone.neo.databinding.ViewSettingsSwitchButtonBinding
+import app.baldphone.neo.extensions.setCheckedState
 
 /**
  * A settings switch component supporting a title, toggle, optional content slot (dimmed when disabled),
@@ -43,22 +44,14 @@ class SettingsSwitchButtonView
         context: Context,
         attrs: AttributeSet? = null,
         defStyleAttr: Int = 0
-    ) : ConstraintLayout(context, attrs, defStyleAttr) {
-        private val binding: ViewSettingsSwitchButtonBinding =
-            ViewSettingsSwitchButtonBinding.inflate(LayoutInflater.from(context), this)
+    ) : ConstraintLayout(context, attrs, defStyleAttr, R.style.SettingsCard) {
+        private val binding = ViewSettingsSwitchButtonBinding.inflate(LayoutInflater.from(context), this)
 
         private var onCheckedChangeListener: ((Boolean) -> Unit)? = null
         private var descOn: String? = null
         private var descOff: String? = null
 
         init {
-            setMinHeight(resources.getDimensionPixelSize(R.dimen.settings_switch_min_height))
-
-            val paddingHorizontal = resources.getDimensionPixelSize(R.dimen.settings_switch_padding_horizontal)
-            val paddingVertical = resources.getDimensionPixelSize(R.dimen.settings_switch_padding_vertical)
-            setPadding(paddingHorizontal, paddingVertical, paddingHorizontal, paddingVertical)
-            setBackgroundResource(R.drawable.bg_settings_item_card)
-
             attrs?.let {
                 context.withStyledAttributes(it, R.styleable.SettingsSwitchButtonView, 0, 0) {
                     val title = getString(R.styleable.SettingsSwitchButtonView_switchTitle)
@@ -86,7 +79,7 @@ class SettingsSwitchButtonView
                         super.onInitializeAccessibilityNodeInfo(host, info)
                         info.className = "android.widget.Switch"
                         info.isCheckable = true
-                        info.isChecked = isChecked()
+                        info.setCheckedState(isChecked())
                         info.stateDescription = checkedStateDescription(isChecked())
                     }
                 }

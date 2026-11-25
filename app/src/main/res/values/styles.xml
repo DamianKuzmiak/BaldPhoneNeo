@@ -315,4 +315,19 @@
         <item name="iconTint">?attr/colorOnSecondaryContainer</item>
     </style>
 
+    <!-- Shared look of the Settings items: SettingsChoiceView, SettingsSwitchButtonView, SettingsButtonView. -->
+    <style name="SettingsCard">
+        <item name="android:background">@drawable/bg_settings_item_card</item>
+        <item name="android:minHeight">@dimen/settings_switch_min_height</item>
+        <item name="android:paddingStart">@dimen/settings_switch_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/settings_switch_padding_vertical</item>
+        <item name="android:paddingEnd">@dimen/settings_switch_padding_horizontal</item>
+        <item name="android:paddingBottom">@dimen/settings_switch_padding_vertical</item>
+    </style>
+
+    <style name="SettingsCard.Clickable">
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
 </resources>
