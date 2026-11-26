@@ -30,7 +30,8 @@ class Page1EditorFragment : BaseSettingsFragment(R.layout.fragment_page_1_editor
             val slot = HomeSlot.fromKey(key)
             if (component == null || slot == null) return@registerForActivityResult
 
-            homePage1?.setCustomApp(slot, component)
+            val userId = data.getLongExtra(AppsActivity.EXTRA_USER_ID, 0L)
+            homePage1?.setCustomApp(slot, component, userId)
         }
 
     override fun onViewCreated(

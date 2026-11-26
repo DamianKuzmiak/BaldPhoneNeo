@@ -37,9 +37,6 @@ class PinnedAppsSerializerTest {
                 "pkg/cls#0",
                 "",
                 "   ",
-                "pkg/noUser",
-                "pkg/badUser#abc",
-                "#5",
                 "pkg/cls2#3"
             ).joinToString("\n")
 

@@ -191,7 +191,7 @@ object Prefs {
 
     /**
      * Returns the raw value stored for the given [slot]: null or blank for the default action,
-     * [EMPTY_SLOT_VALUE] for an empty slot, or a flattened component name of the custom app.
+     * [EMPTY_SLOT_VALUE] for an empty slot, or a flattened component name with user id of the custom app.
      */
     fun getSlotValue(slot: HomeSlot): String? = storage.getString(slot.key, null)
 
@@ -204,10 +204,10 @@ object Prefs {
      * Sets or removes the customized app for the given [slot].
      * Passing null restores the slot's default action (also clears the empty state).
      */
-    fun setCustomApp(slot: HomeSlot, componentName: String?) {
+    fun setCustomApp(slot: HomeSlot, componentName: String?, userId: Long = 0L) {
         storage.edit {
             if (componentName != null) {
-                putString(slot.key, componentName)
+                putString(slot.key, UserKeyFormat.format(componentName, userId))
             } else {
                 remove(slot.key)
             }

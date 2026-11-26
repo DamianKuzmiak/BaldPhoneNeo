@@ -1,4 +1,9 @@
+// Copyright (c) 2026 Damian Kuźmiak
+// SPDX-License-Identifier: Apache-2.0
+
 package app.baldphone.neo.data.pinned
+
+import app.baldphone.neo.data.UserKeyFormat
 
 /**
  * A single entry pinned to the home screen.
@@ -21,26 +26,19 @@ data class PinnedApp(
  */
 internal object PinnedAppsSerializer {
     private const val ENTRY_SEPARATOR = '\n'
-    private const val USER_SEPARATOR = '#'
 
     fun encode(apps: List<PinnedApp>): String =
-        apps.joinToString(ENTRY_SEPARATOR.toString()) { "${it.key}$USER_SEPARATOR${it.userId}" }
+        apps.joinToString(ENTRY_SEPARATOR.toString()) { UserKeyFormat.format(it.key, it.userId) }
 
     fun decode(value: String?): List<PinnedApp> {
         if (value.isNullOrEmpty()) return emptyList()
         return value
             .split(ENTRY_SEPARATOR)
-            .mapNotNull(::decodeEntry)
-            .distinct()
-    }
-
-    private fun decodeEntry(line: String): PinnedApp? {
-        val entry = line.trim()
-        val separatorIndex = entry.lastIndexOf(USER_SEPARATOR)
-        if (separatorIndex <= 0) return null
-
-        val key = entry.substring(0, separatorIndex)
-        val userId = entry.substring(separatorIndex + 1).toLongOrNull()
-        return userId?.let { PinnedApp(key, it) }
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .map { entry ->
+                val (key, userId) = UserKeyFormat.parse(entry)
+                PinnedApp(key, userId)
+            }.distinct()
     }
 }

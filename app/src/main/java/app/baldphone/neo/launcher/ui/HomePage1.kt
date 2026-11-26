@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import app.baldphone.neo.R
 import app.baldphone.neo.activities.DialerActivity
 import app.baldphone.neo.data.Prefs
+import app.baldphone.neo.data.UserKeyFormat
 import app.baldphone.neo.databinding.FragmentHomePage1Binding
 import app.baldphone.neo.features.calls.ui.RecentCallsActivity
 import app.baldphone.neo.features.contacts.ui.list.ContactsActivity
@@ -157,10 +158,10 @@ class HomePage1 : HomeView {
     }
 
     /** Stores [component] as the custom app of [slot] and updates that button. */
-    fun setCustomApp(slot: HomeSlot, component: ComponentName) {
+    fun setCustomApp(slot: HomeSlot, component: ComponentName, userId: Long) {
         val flattened = component.flattenToString()
-        Prefs.setCustomApp(slot, flattened)
-        val app = AppsRepository.findByComponentName(flattened)
+        Prefs.setCustomApp(slot, flattened, userId)
+        val app = AppsRepository.findByComponentName(flattened, userId)
         val state = if (app != null) HomeSlotState.Custom(app) else HomeSlotState.Default
         applySlotState(slot, state)
     }
@@ -414,7 +415,11 @@ class HomePage1 : HomeView {
                     }
 
                     else -> {
-                        val app = apps.firstOrNull { it.componentName == stored && it.userId == 0L }
+                        val (componentName, userId) = UserKeyFormat.parse(stored)
+                        val app =
+                            apps.firstOrNull {
+                                it.componentName == componentName && it.userId == userId
+                            }
                         if (app != null) Custom(app) else Default
                     }
                 }

@@ -125,6 +125,7 @@ class AppsActivity : BaseActivity() {
             Intent().apply {
                 component = app.component
                 putExtra(CHOOSE_MODE, chooseKey)
+                putExtra(EXTRA_USER_ID, app.userId)
             }
         )
         finish()
@@ -146,5 +147,6 @@ class AppsActivity : BaseActivity() {
         private const val TAG = "AppsActivity"
 
         const val CHOOSE_MODE = "CHOOSE_MODE"
+        const val EXTRA_USER_ID = "EXTRA_USER_ID"
     }
 }
