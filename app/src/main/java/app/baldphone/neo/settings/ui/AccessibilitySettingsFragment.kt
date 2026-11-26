@@ -7,6 +7,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 
+import androidx.core.view.isVisible
+
 import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.settings.BaseSettingsFragment
@@ -14,6 +16,8 @@ import app.baldphone.neo.settings.views.SettingsButtonView
 import app.baldphone.neo.settings.views.SettingsChoice
 import app.baldphone.neo.settings.views.SettingsChoiceView
 import app.baldphone.neo.settings.views.SettingsSwitchButtonView
+import app.baldphone.neo.utils.isOrientationLockSupported
+import app.baldphone.neo.utils.setPortraitLock
 
 import com.bald.uriah.baldphone.activities.AccessibilityLevelChangerActivity
 
@@ -34,6 +38,8 @@ class AccessibilitySettingsFragment : BaseSettingsFragment(R.layout.fragment_acc
             }
         }
 
+        setupLockPortrait(view.findViewById(R.id.bt_lock_portrait))
+
         setupDominantHand(view.findViewById(R.id.choice_strong_hand))
     }
 
@@ -42,6 +48,20 @@ class AccessibilitySettingsFragment : BaseSettingsFragment(R.layout.fragment_acc
         // Level is changed in legacy AccessibilityLevelChangerActivity -> recreate to rebuild views.
         if (initialLevel != Prefs.accessibilityLevel) {
             requireActivity().recreate()
+        }
+    }
+
+    private fun setupLockPortrait(switchView: SettingsSwitchButtonView) {
+        if (!requireContext().isOrientationLockSupported()) {
+            // Prefs.lockPortrait is left untouched, so the lock resumes if the device can honor it again (e.g. folded).
+            switchView.isVisible = false
+            return
+        }
+
+        switchView.setChecked(Prefs.lockPortrait)
+        switchView.setOnCheckedChangeListener { isChecked ->
+            Prefs.lockPortrait = isChecked
+            requireActivity().setPortraitLock(isChecked)
         }
     }
 

@@ -150,6 +150,9 @@ object Prefs {
      */
     var useAccidentalGuard: Boolean by booleanPref(PrefKeys.KEY_USE_ACCIDENTAL_GUARD, true)
 
+    /** Try keeping the app's screens in portrait orientation. When false, orientation follows the system. */
+    var lockPortrait: Boolean by booleanPref(PrefKeys.KEY_LOCK_PORTRAIT, false)
+
     // Communication (Calls & Dialer) related preferences.
 
     /**

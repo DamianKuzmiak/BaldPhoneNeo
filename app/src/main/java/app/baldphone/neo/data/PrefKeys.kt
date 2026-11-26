@@ -34,6 +34,7 @@ object PrefKeys {
     const val KEY_COMBINE_DUPLICATE_CALLS = "combine_duplicate_calls"
 
     // System / UI
+    const val KEY_LOCK_PORTRAIT = "lock_portrait"
     const val KEY_SETTINGS_LOCK_ENABLED = "settings_lock_enabled"
     const val KEY_SETTINGS_LOCK_PIN = "settings_lock_pin"
     const val KEY_STATUS_BAR = "status_bar_mode"

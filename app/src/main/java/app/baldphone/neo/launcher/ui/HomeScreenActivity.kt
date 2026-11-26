@@ -345,14 +345,16 @@ class HomeScreenActivity : BaseActivity() {
     private data class PrefsSnapshot(
         val accessibilityLevel: Int,
         val hiddenTopBarItems: Set<TopBarItem>,
-        val statusBarMode: StatusBarMode
+        val statusBarMode: StatusBarMode,
+        val lockPortrait: Boolean
     ) {
         companion object {
             fun capture() =
                 PrefsSnapshot(
                     accessibilityLevel = Prefs.accessibilityLevel.value,
                     hiddenTopBarItems = Prefs.hiddenTopBarItems,
-                    statusBarMode = Prefs.statusBarMode
+                    statusBarMode = Prefs.statusBarMode,
+                    lockPortrait = Prefs.lockPortrait
                 )
         }
     }

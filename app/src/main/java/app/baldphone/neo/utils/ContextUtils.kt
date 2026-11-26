@@ -19,6 +19,8 @@ import androidx.core.text.HtmlCompat
 import app.baldphone.neo.R
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
 
+private const val LARGE_SCREEN_MIN_WIDTH_DP = 600
+
 /**
  * Copies a given text to the system clipboard.
  *
@@ -84,3 +86,11 @@ fun Context.hasPermission(permission: String): Boolean =
  * would show a Sound icon that cannot work.
  */
 fun Context.hasAdjustableVolume(): Boolean = getSystemService<AudioManager>()?.isVolumeFixed == false
+
+/**
+ * Returns `false` when the system ignores [android.app.Activity.setRequestedOrientation] for this app.
+ * When the app run on Android 16+ cannot lock orientation on large screens.
+ */
+fun Context.isOrientationLockSupported(): Boolean =
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA ||
+        resources.configuration.smallestScreenWidthDp < LARGE_SCREEN_MIN_WIDTH_DP

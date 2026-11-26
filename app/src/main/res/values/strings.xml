@@ -93,6 +93,9 @@
     <string name="settings_accessibility_touch_guard_title">Accidental touch protection</string>
     <string name="settings_accessibility_touch_guard_desc_on">The phone ignores accidental touches in a pocket or bag.</string>
     <string name="settings_accessibility_touch_guard_desc_off">The phone responds to every touch. Turn on if it acts on its own in your pocket.</string>
+    <string name="settings_accessibility_lock_portrait_title">Lock screen rotation</string>
+    <string name="settings_accessibility_lock_portrait_desc_on">The screen stays upright when you turn the phone. Other apps may still rotate.</string>
+    <string name="settings_accessibility_lock_portrait_desc_off">The screen can rotate with the phone.</string>
     <string name="settings_security">Security</string>
     <string name="settings_security_protect_title">Protect Settings</string>
     <string name="settings_security_protect_desc_on">A PIN is required to access settings.</string>

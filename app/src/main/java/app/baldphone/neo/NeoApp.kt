@@ -38,6 +38,7 @@ import app.baldphone.neo.launcher.apps.sync.LauncherAppsReceiver
 import app.baldphone.neo.launcher.ui.HomeScreenActivity
 import app.baldphone.neo.utils.LocaleUtils
 import app.baldphone.neo.utils.MediaStoreThumbnailFetcher
+import app.baldphone.neo.utils.setPortraitLock
 
 import com.bald.uriah.baldphone.databases.alarms.AlarmScheduler
 import com.bald.uriah.baldphone.databases.reminders.ReminderScheduler
@@ -88,6 +89,8 @@ class NeoApp : Application(), SingletonImageLoader.Factory {
                 if (activity is AppCompatActivity) {
                     setupStatusBar(activity)
                 }
+
+                activity.setPortraitLock(Prefs.lockPortrait)
 
                 AssistTouchInjector.inject(activity)
             }
