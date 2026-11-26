@@ -60,8 +60,11 @@
     <string name="cache_cleared_successfully">Cache succesvol gewist!</string>
     <string name="call">Bel</string>
     <string name="calling">Aan het bellen</string>
-
     <string name="call_log">Oproepgeschiedenis</string>
+
+    <string name="settings_home_customize_buttons_title">Knoppen op startscherm aanpassen</string>
+    <string name="settings_home_customize_buttons_desc">Selecteer een knop in het voorbeeld om een aangepaste actie toe te wijzen</string>
+
     <string name="camera">Camera</string>
     <string name="cancel">Annuleren</string>
     <string name="change_pills_time">Verander tijd van de medicijnen</string>

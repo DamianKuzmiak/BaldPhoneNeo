@@ -94,6 +94,8 @@
     <string name="settings_home_phone_number_desc_on">Shown on the home screen</string>
     <string name="settings_home_phone_number_desc_off">Hidden from the home screen</string>
     <string name="settings_home_phone_number_hint">Phone Number</string>
+    <string name="settings_home_customize_buttons_title">Customize home screen buttons</string>
+    <string name="settings_home_customize_buttons_desc">Select a button in the preview to assign a custom action</string>
 
     <string name="camera">Camera</string>
     <string name="cancel">Cancel</string>

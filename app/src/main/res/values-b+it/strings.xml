@@ -94,6 +94,8 @@
     <string name="settings_home_phone_number_desc_on">Visibile nella schermata principale</string>
     <string name="settings_home_phone_number_desc_off">Nascosto dalla schermata principale</string>
     <string name="settings_home_phone_number_hint">Numero di telefono</string>
+    <string name="settings_home_customize_buttons_title">Personalizza i pulsanti della schermata Home</string>
+    <string name="settings_home_customize_buttons_desc">Seleziona un pulsante nell\'anteprima per assegnare un\'azione personalizzata</string>
 
     <string name="camera">Fotocamera</string>
     <string name="cancel">Annulla</string>

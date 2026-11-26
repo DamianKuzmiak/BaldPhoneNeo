@@ -93,6 +93,8 @@
     <string name="settings_home_phone_number_desc_on">Widoczny na ekranie głównym</string>
     <string name="settings_home_phone_number_desc_off">Ukryty na ekranie głównym</string>
     <string name="settings_home_phone_number_hint">Numer telefonu</string>
+    <string name="settings_home_customize_buttons_title">Dostosuj przyciski ekranu głównego</string>
+    <string name="settings_home_customize_buttons_desc">Wybierz przycisk na podglądzie, aby przypisać własną akcję</string>
 
     <string name="camera">Aparat</string>
     <string name="cancel">Anuluj</string>

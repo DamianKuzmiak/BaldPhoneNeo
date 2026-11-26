@@ -27,7 +27,15 @@
         android:name="app.baldphone.neo.settings.ui.HomeSettingsFragment"
         android:label="@string/edit_home_screen">
         <deepLink app:uri="myapp://settings/home" />
+        <action
+            android:id="@+id/action_home_to_page1_editor"
+            app:destination="@id/page1EditorFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/page1EditorFragment"
+        android:name="app.baldphone.neo.settings.ui.Page1EditorFragment"
+        android:label="@string/edit_home_screen" />
 
     <!-- CALLS -->
     <fragment

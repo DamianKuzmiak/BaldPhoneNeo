@@ -264,10 +264,6 @@
             android:name="com.bald.uriah.baldphone.activities.pills.PillTimeSetterActivity"
             android:exported="false"
             android:label="@string/change_pills_time" />
-        <activity
-            android:name="com.bald.uriah.baldphone.activities.Page1EditorActivity"
-            android:exported="false"
-            android:label="@string/edit_home_screen" />
 
         <service
             android:name="com.bald.uriah.baldphone.keyboard.BaldInputMethodService"

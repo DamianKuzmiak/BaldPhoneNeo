@@ -6,6 +6,8 @@ package app.baldphone.neo.settings.ui
 import android.os.Bundle
 import android.view.View
 
+import androidx.navigation.fragment.findNavController
+
 import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.databinding.ContentCustomPhoneBinding
@@ -25,31 +27,19 @@ class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_setting
         super.onViewCreated(view, savedInstanceState)
 
         val binding = FragmentHomeSettingsBinding.bind(view).also { this.binding = it }
-        val contentView = binding.btCustomPhoneSwitch.setContentView(R.layout.content_custom_phone)
-        val content = ContentCustomPhoneBinding.bind(contentView).also { contentBinding = it }
-
-        binding.btCustomPhoneSwitch.setChecked(Prefs.isHomePhoneNumberEnabled)
-        binding.btCustomPhoneSwitch.setContentVisible(Prefs.isHomePhoneNumberEnabled)
-        content.etCustomPhoneNumber.setText(Prefs.homePhoneNumber.orEmpty())
-
-        binding.btCustomPhoneSwitch.setOnCheckedChangeListener { isChecked ->
-            Prefs.isHomePhoneNumberEnabled = isChecked
-            binding.btCustomPhoneSwitch.setContentVisible(isChecked)
+        binding.btEditHomeScreen.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_page1_editor)
         }
 
-        // Format the input visually when focus is lost; the number is persisted on view exit.
-        content.etCustomPhoneNumber.setOnFocusChangeListener { _, hasFocus ->
-            if (!hasFocus) {
-                formatPhoneNumberInput(content)
-            }
-        }
+        setupCustomPhoneSwitch(binding)
     }
 
     override fun onPause() {
         super.onPause()
         contentBinding?.let { content ->
+            // Persist the number.
             val formatted = formatPhoneNumberInput(content)
-            persistPhoneNumber(formatted)
+            Prefs.homePhoneNumber = formatted.ifEmpty { null }
 
             // An empty number means there is nothing to display, so disable the feature.
             if (formatted.isEmpty()) {
@@ -64,6 +54,29 @@ class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_setting
         super.onDestroyView()
         binding = null
         contentBinding = null
+    }
+
+    // --- Private ---
+
+    private fun setupCustomPhoneSwitch(binding: FragmentHomeSettingsBinding) {
+        val contentView = binding.btCustomPhoneSwitch.setContentView(R.layout.content_custom_phone)
+        val content = ContentCustomPhoneBinding.bind(contentView).also { contentBinding = it }
+
+        binding.btCustomPhoneSwitch.setChecked(Prefs.isHomePhoneNumberEnabled)
+        binding.btCustomPhoneSwitch.setContentVisible(Prefs.isHomePhoneNumberEnabled)
+        content.etCustomPhoneNumber.setText(Prefs.homePhoneNumber.orEmpty())
+
+        binding.btCustomPhoneSwitch.setOnCheckedChangeListener { isChecked ->
+            Prefs.isHomePhoneNumberEnabled = isChecked
+            binding.btCustomPhoneSwitch.setContentVisible(isChecked)
+        }
+
+        // Format the input visually when focus is lost.
+        content.etCustomPhoneNumber.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                formatPhoneNumberInput(content)
+            }
+        }
     }
 
     private fun formatPhoneNumberInput(content: ContentCustomPhoneBinding): String {
@@ -82,12 +95,5 @@ class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_setting
             etNumber.setText(formatted)
         }
         return formatted
-    }
-
-    /**
-     * Persists the phone number: a non-empty value is stored as-is, an empty value clears the preference.
-     */
-    private fun persistPhoneNumber(value: String) {
-        Prefs.homePhoneNumber = value.ifEmpty { null }
     }
 }

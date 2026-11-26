@@ -5,6 +5,7 @@ package app.baldphone.neo.launcher.ui
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -69,10 +70,16 @@ class HomePage1 : HomeView {
     private val isEditor: Boolean
         get() = homeScreen == null
 
-    @Suppress("unused")
+    /**
+     * Called when the user chooses a custom app for a slot, in the Editor mode.
+     * The caller picks the app and sends it back with [setCustomApp].
+     */
+    var onCustomAppRequested: ((HomeSlot) -> Unit)? = null
+
     constructor(context: Context, attrs: AttributeSet? = null) : super(
         context as? HomeScreenActivity,
-        context as Activity
+        context as Activity,
+        attrs
     )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup): View {
@@ -147,6 +154,15 @@ class HomePage1 : HomeView {
         if (visibility == VISIBLE) {
             updatePhoneNumber()
         }
+    }
+
+    /** Stores [component] as the custom app of [slot] and updates that button. */
+    fun setCustomApp(slot: HomeSlot, component: ComponentName) {
+        val flattened = component.flattenToString()
+        Prefs.setCustomApp(slot, flattened)
+        val app = AppsRepository.findByComponentName(flattened)
+        val state = if (app != null) HomeSlotState.Custom(app) else HomeSlotState.Default
+        applySlotState(slot, state)
     }
 
     private fun updatePhoneNumber() {
@@ -305,10 +321,7 @@ class HomePage1 : HomeView {
                 Prefs.setCustomApp(slot, null)
                 applySlotState(slot, HomeSlotState.Default)
             }.setNeutralButton(activity.getText(R.string.dialog_home_slot_option_custom)) {
-                activity.startActivityForResult(
-                    Intent(activity, AppsActivity::class.java).putExtra(AppsActivity.CHOOSE_MODE, slot.key),
-                    0
-                )
+                onCustomAppRequested?.invoke(slot)
             }.setNegativeButton(R.string.empty) {
                 Prefs.setSlotEmpty(slot)
                 applySlotState(slot, HomeSlotState.Empty)
