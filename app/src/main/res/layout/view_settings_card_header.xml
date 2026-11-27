@@ -8,7 +8,7 @@
 
     <TextView
         android:id="@+id/tv_title"
-        style="@style/ButtonsText.Large"
+        style="@style/ButtonsText.Medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="start"
@@ -24,7 +24,7 @@
         style="@style/ButtonsText.Medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:gravity="start"
         android:textAlignment="viewStart"
         android:textColor="@color/bald_hint_on_settings_item"

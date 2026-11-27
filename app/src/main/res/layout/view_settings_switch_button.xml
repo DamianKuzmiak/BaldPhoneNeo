@@ -8,7 +8,7 @@
 
     <TextView
         android:id="@+id/tv_title"
-        style="@style/ButtonsText.Large"
+        style="@style/ButtonsText.Medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
@@ -28,6 +28,8 @@
         android:layout_height="wrap_content"
         android:clickable="false"
         android:focusable="false"
+        android:saveEnabled="false"
+        android:minHeight="0dp"
         app:layout_constraintBottom_toBottomOf="@+id/tv_title"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/tv_title" />
@@ -37,9 +39,8 @@
         style="@style/ButtonsText.Medium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:gravity="start"
-        android:minLines="2"
         android:textAlignment="viewStart"
         android:textColor="@color/bald_hint_on_settings_item"
         app:layout_constraintBottom_toTopOf="@+id/content_slot"
@@ -52,7 +53,7 @@
         android:id="@+id/content_slot"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
+        android:layout_marginTop="12dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

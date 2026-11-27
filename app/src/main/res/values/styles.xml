@@ -352,7 +352,6 @@
     <!-- Shared look of the Settings items: SettingsChoiceView, SettingsSwitchButtonView, and so on -->
     <style name="SettingsCard">
         <item name="android:background">@drawable/bg_settings_item_card</item>
-        <item name="android:minHeight">@dimen/settings_switch_min_height</item>
         <item name="android:paddingStart">@dimen/settings_switch_padding_horizontal</item>
         <item name="android:paddingTop">@dimen/settings_switch_padding_vertical</item>
         <item name="android:paddingEnd">@dimen/settings_switch_padding_horizontal</item>

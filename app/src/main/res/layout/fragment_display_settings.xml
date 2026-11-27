@@ -12,7 +12,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingHorizontal="@dimen/padding_default"
+        android:paddingTop="@dimen/padding_default">
 
         <app.baldphone.neo.settings.views.SettingsChoiceView
             android:id="@+id/choice_theme"

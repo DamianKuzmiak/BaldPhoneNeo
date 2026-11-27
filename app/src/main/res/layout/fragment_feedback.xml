@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
-    android:padding="16dp"
+    android:paddingHorizontal="@dimen/padding_default"
+    android:paddingTop="@dimen/padding_default"
     android:tag="edgeToEdge">
 
     <LinearLayout

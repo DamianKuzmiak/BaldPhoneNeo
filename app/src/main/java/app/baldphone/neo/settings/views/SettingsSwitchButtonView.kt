@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
 
 import androidx.annotation.LayoutRes
+import androidx.annotation.StringRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.withStyledAttributes
 import androidx.core.view.AccessibilityDelegateCompat
@@ -101,6 +102,17 @@ class SettingsSwitchButtonView
             // Notify accessibility services that the node content changed due to programmatic state changes
             sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
         }
+
+        /** Enables or disables the whole switch. A disabled switch is dimmed and ignores clicks. */
+        fun setSwitchEnabled(enabled: Boolean) {
+            isEnabled = enabled
+            alpha = if (enabled) ALPHA_ENABLED else ALPHA_DISABLED
+        }
+
+        /** Overrides the current description text. Call after [setChecked]! */
+        fun setDescription(
+            @StringRes descriptionRes: Int
+        ) = setDescription(context.getString(descriptionRes))
 
         /** Sets a listener to be invoked when the switch state changes. */
         fun setOnCheckedChangeListener(listener: (Boolean) -> Unit) {
