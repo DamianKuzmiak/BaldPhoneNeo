@@ -6,14 +6,18 @@ package app.baldphone.neo.utils
 import android.content.Context
 import android.text.format.DateUtils
 
+import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Date
-import java.util.concurrent.TimeUnit
+import java.util.Locale
 
 import app.baldphone.neo.R
 
 // Utility functions for formatting date and time.
+
+private const val RECENT_THRESHOLD_HOURS = 6L
+private const val RECENT_THRESHOLD_MILLIS = RECENT_THRESHOLD_HOURS * 60 * 60 * 1000L
 
 /**
  * Formats a duration in seconds into an elapsed time string (e.g., "05:23").
@@ -49,11 +53,7 @@ fun Long.formatDayAwareTimestamp(context: Context): String {
 
                 diffMs < DateUtils.HOUR_IN_MILLIS -> {
                     val minutes = (diffMs / DateUtils.MINUTE_IN_MILLIS).toInt()
-                    context.resources.getQuantityString(
-                        R.plurals.relative_minutes_ago,
-                        minutes,
-                        minutes
-                    )
+                    context.resources.getQuantityString(R.plurals.relative_minutes_ago, minutes, minutes)
                 }
 
                 else -> {
@@ -63,12 +63,8 @@ fun Long.formatDayAwareTimestamp(context: Context): String {
         }
 
         // Yesterday
-        today.minusDays(1) -> {
-            context.getString(
-                R.string.text_pair_combined,
-                context.getString(R.string.yesterday),
-                formattedTime
-            )
+        today.minusDays(1L) -> {
+            context.getString(R.string.text_pair_combined, context.getString(R.string.yesterday), formattedTime)
         }
 
         // Older
@@ -101,14 +97,10 @@ fun Long.formatRecentTimestamp(context: Context): String {
 
             in DateUtils.MINUTE_IN_MILLIS until DateUtils.HOUR_IN_MILLIS -> {
                 val minutes = (diff / DateUtils.MINUTE_IN_MILLIS).toInt()
-                context.resources.getQuantityString(
-                    R.plurals.relative_minutes_ago,
-                    minutes,
-                    minutes,
-                )
+                context.resources.getQuantityString(R.plurals.relative_minutes_ago, minutes, minutes)
             }
 
-            in DateUtils.HOUR_IN_MILLIS until TimeUnit.HOURS.toMillis(6) -> {
+            in DateUtils.HOUR_IN_MILLIS until RECENT_THRESHOLD_MILLIS -> {
                 val hours = (diff / DateUtils.HOUR_IN_MILLIS).toInt()
                 context.resources.getQuantityString(R.plurals.relative_hours_ago, hours, hours)
             }
@@ -142,8 +134,15 @@ fun Long.isSameDayAs(otherMillis: Long, zoneId: ZoneId = ZoneId.systemDefault())
 }
 
 /**
- * Formats a given timestamp into a relative date string
- * (e.g., "Today", "Yesterday", "October 21 2026").
+ * Formats the timestamp into a precise date-time string (e.g., "2026-03-27 10:44:46.123").
+ */
+fun Long.toFullDateTimeString(includeMillis: Boolean = false): String {
+    val pattern = if (includeMillis) "yyyy-MM-dd HH:mm:ss.SSS" else "yyyy-MM-dd HH:mm:ss"
+    return SimpleDateFormat(pattern, Locale.US).format(Date(this))
+}
+
+/**
+ * Formats a given timestamp into a relative date string (e.g., "Today", "Yesterday", "October 21 2026").
  */
 fun Long.toRelativeDateString(): String = toRelativeDateString(System.currentTimeMillis())
 
@@ -157,5 +156,5 @@ fun Long.toRelativeDateString(now: Long): String =
             this,
             now,
             DateUtils.DAY_IN_MILLIS,
-            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR,
+            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR
         ).toString()
