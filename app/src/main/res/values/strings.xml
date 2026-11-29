@@ -545,4 +545,9 @@
     <string name="credit_task_sv">The Swedish translations</string>
     <string name="credit_task_tr">The Turkish translations</string>
     <string name="credit_task_zh">The Chinese translations</string>
+
+    <!-- Legacy Android notice: temporary, remove together with the minSdk 23 bump. -->
+    <string name="dialog_legacy_title">End of support for Android 5!</string>
+    <string name="dialog_legacy_message">Starting in 2027, new versions of BaldPhone Neo will only be available for Android 6 and later.\nYour current version will remain active on your device, but you will no longer be able to install future updates.</string>
+    <string name="dialog_legacy_confirm">I understand</string>
 </resources>

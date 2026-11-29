@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.speech.RecognizerIntent
 import android.util.Log
 import android.view.View
+import android.view.WindowManager
 
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
@@ -20,6 +21,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +38,7 @@ import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.extensions.ensureValidSurface
 import app.baldphone.neo.features.notifications.ui.NotificationsActivity
 import app.baldphone.neo.launcher.apps.data.AppsRepository
+import app.baldphone.neo.launcher.reminder.LegacyAndroidNotice
 import app.baldphone.neo.launcher.ui.topbar.BatteryIconView
 import app.baldphone.neo.launcher.ui.topbar.FlashlightButton
 import app.baldphone.neo.launcher.ui.topbar.NotificationsButton
@@ -43,6 +46,7 @@ import app.baldphone.neo.launcher.ui.topbar.SoundButton
 import app.baldphone.neo.permissions.PermissionManager
 import app.baldphone.neo.permissions.PermissionRepository
 import app.baldphone.neo.settings.ui.SettingsActivity
+import app.baldphone.neo.ui.dialogs.BaldDialog
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
 import app.baldphone.neo.ui.dialogs.showErrorSnackbar
 import app.baldphone.neo.utils.HomeAppUtils
@@ -76,6 +80,7 @@ class HomeScreenActivity : BaseActivity() {
     private var permissionBannerDismissed = false
     private var permissionBanner: View? = null
     private var initialPrefsSnapshot: PrefsSnapshot? = null
+    private var legacyAndroidNoticeDialog: BaldDialog? = null
 
     override val useTransparentNavBar: Boolean
         get() = true
@@ -124,6 +129,13 @@ class HomeScreenActivity : BaseActivity() {
             }
         } else {
             showPermissionBanner()
+        }
+
+        lifecycleScope.launch {
+            if (LegacyAndroidNotice.shouldShow(this@HomeScreenActivity)) {
+                lifecycle.withStarted { showLegacyAndroidNoticeDialog() }
+                return@launch
+            }
         }
     }
 
@@ -338,6 +350,27 @@ class HomeScreenActivity : BaseActivity() {
         } else if (!permissionBannerDismissed) {
             banner.visibility = View.VISIBLE
         }
+    }
+
+    private fun showLegacyAndroidNoticeDialog() {
+        if (legacyAndroidNoticeDialog != null || isFinishing || isDestroyed) return
+
+        legacyAndroidNoticeDialog =
+            try {
+                BaldDialog
+                    .Builder(this)
+                    .setIcon(R.drawable.ic_android)
+                    .setTitle(R.string.dialog_legacy_title)
+                    .setMessage(R.string.dialog_legacy_message)
+                    .setPositiveButton(R.string.dialog_legacy_confirm) {
+                        LegacyAndroidNotice.acknowledge(this)
+                    }.setNegativeButton(R.string.cancel)
+                    .setOnDismissListener { legacyAndroidNoticeDialog = null }
+                    .show()
+            } catch (e: WindowManager.BadTokenException) {
+                Log.e(TAG, "Failed to show legacy Android notice dialog", e)
+                null
+            }
     }
 
     /** Snapshot for detecting background preference changes */
