@@ -37,6 +37,7 @@ import app.baldphone.neo.permissions.PermissionManager
 import app.baldphone.neo.permissions.model.SpecialPermission
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
 import app.baldphone.neo.ui.menu.showActionMenu
+import app.baldphone.neo.utils.hasAdjustableVolume
 
 class SoundButton
     @JvmOverloads
@@ -62,7 +63,11 @@ class SoundButton
         @OptIn(FlowPreview::class)
         private val ringerModeFlow =
             callbackFlow {
-                val am = audioManager ?: return@callbackFlow
+                val am = audioManager
+                if (am == null) {
+                    awaitClose()
+                    return@callbackFlow
+                }
                 val receiver =
                     object : BroadcastReceiver() {
                         override fun onReceive(context: Context, intent: Intent) {
@@ -88,14 +93,14 @@ class SoundButton
             }.debounce(100.milliseconds)
                 .distinctUntilChanged()
 
+        /** Whether the ringer mode can be controlled. See [hasAdjustableVolume]. */
+        fun isSupported(): Boolean = context.hasAdjustableVolume()
+
         fun bind(lifecycleOwner: LifecycleOwner) {
-            val am = audioManager
-            if (am?.isVolumeFixed != false) {
-                Log.w(TAG, "AudioManager is null or volume is fixed - hiding sound button")
-                visibility = GONE
+            if (!isSupported()) {
+                Log.w(TAG, "AudioManager is null or volume is fixed.")
                 return
             }
-            visibility = VISIBLE
 
             bindJob?.cancel()
             bindJob =

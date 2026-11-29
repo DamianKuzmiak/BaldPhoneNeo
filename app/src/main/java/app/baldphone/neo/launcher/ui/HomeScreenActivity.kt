@@ -39,10 +39,7 @@ import app.baldphone.neo.extensions.ensureValidSurface
 import app.baldphone.neo.features.notifications.ui.NotificationsActivity
 import app.baldphone.neo.launcher.apps.data.AppsRepository
 import app.baldphone.neo.launcher.reminder.LegacyAndroidNotice
-import app.baldphone.neo.launcher.ui.topbar.BatteryIconView
-import app.baldphone.neo.launcher.ui.topbar.FlashlightButton
-import app.baldphone.neo.launcher.ui.topbar.NotificationsButton
-import app.baldphone.neo.launcher.ui.topbar.SoundButton
+import app.baldphone.neo.launcher.ui.topbar.TopBarView
 import app.baldphone.neo.permissions.PermissionManager
 import app.baldphone.neo.permissions.PermissionRepository
 import app.baldphone.neo.settings.ui.SettingsActivity
@@ -293,35 +290,35 @@ class HomeScreenActivity : BaseActivity() {
     }
 
     private fun setupTopBarButtons() {
-        val battery = findViewById<BatteryIconView>(R.id.battery)
-        val flash = findViewById<FlashlightButton>(R.id.flash)
-        val sound = findViewById<SoundButton>(R.id.sound)
-        val notifications = findViewById<NotificationsButton>(R.id.notifications)
+        findViewById<TopBarView>(R.id.top_bar).bind(
+            lifecycleOwner = this,
+            actions =
+                object : TopBarView.Actions {
+                    override fun requestCameraPermission(onGranted: () -> Unit) {
+                        PermissionManager.checkOrRequest(
+                            this@HomeScreenActivity,
+                            PermissionManager.CAMERA
+                        ) { result ->
+                            if (result == PermissionManager.GRANTED) {
+                                onGranted()
+                            }
+                        }
+                    }
 
-        battery.observeBatteryState(this)
-        battery.setOnClickListener {
-            BaldSnackbar.show(
-                this,
-                battery.detailedContentDescription,
-                BaldSnackbar.TYPE_INFO,
-                BaldSnackbar.LENGTH_LONG
-            )
-        }
+                    override fun onBatteryClick(detailedDescription: String) {
+                        BaldSnackbar.show(
+                            this@HomeScreenActivity,
+                            detailedDescription,
+                            BaldSnackbar.TYPE_INFO,
+                            BaldSnackbar.LENGTH_LONG
+                        )
+                    }
 
-        flash.bind(this) { onGranted ->
-            PermissionManager.checkOrRequest(this, PermissionManager.CAMERA) { result ->
-                if (result == PermissionManager.GRANTED) {
-                    onGranted.run()
+                    override fun onNotificationsClick() {
+                        startActivitySafe(Intent(this@HomeScreenActivity, NotificationsActivity::class.java))
+                    }
                 }
-            }
-        }
-
-        sound.bind(this)
-
-        notifications.bind(this)
-        notifications.setOnClickListener {
-            startActivitySafe(Intent(this, NotificationsActivity::class.java))
-        }
+        )
     }
 
     private fun setupPermissionBanner() {

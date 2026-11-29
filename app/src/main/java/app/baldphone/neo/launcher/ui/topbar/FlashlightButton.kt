@@ -28,24 +28,22 @@ class FlashlightButton
         attrs: AttributeSet? = null,
         defStyleAttr: Int = android.R.attr.imageButtonStyle
     ) : AppCompatImageButton(context, attrs, defStyleAttr) {
+        /** Whether this device has a flashlight. */
+        fun isSupported(): Boolean = FlashLightController.isFlashHardwarePresent(context)
+
         fun bind(
             lifecycleOwner: LifecycleOwner,
-            requestPermission: (Runnable) -> Unit
+            requestPermission: (onGranted: () -> Unit) -> Unit
         ) {
             val flashlight = FlashLightController.getInstance(context)
             if (flashlight == null) {
-                Log.i("FlashlightButton", "Flashlight instance is null - hiding toggle icon")
-                visibility = GONE
+                Log.w("FlashlightButton", "Flashlight instance is null")
                 return
             }
 
             contentDescription = context.getString(R.string.flashlight_off)
             setOnClickListener {
-                requestPermission(
-                    Runnable {
-                        flashlight.toggle()
-                    }
-                )
+                requestPermission { flashlight.toggle() }
             }
 
             lifecycleOwner.lifecycleScope.launch {

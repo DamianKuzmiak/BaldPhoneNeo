@@ -8,6 +8,7 @@ import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.os.Build
 
 import androidx.annotation.StringRes
@@ -73,3 +74,13 @@ fun Context.dpToPx(dp: Int): Int =
  */
 fun Context.hasPermission(permission: String): Boolean =
     ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+
+/**
+ * Returns `false` when the device uses a fixed volume policy OR [AudioManager] is unavailable.
+ * Per the [AudioManager.setRingerMode] docs, that method has no effect on such devices,
+ * so ringer-mode UI would do nothing there.
+ *
+ * Fixed volume it's expected to be extremely rare on phones, but keep this check - removing it
+ * would show a Sound icon that cannot work.
+ */
+fun Context.hasAdjustableVolume(): Boolean = getSystemService<AudioManager>()?.isVolumeFixed == false
