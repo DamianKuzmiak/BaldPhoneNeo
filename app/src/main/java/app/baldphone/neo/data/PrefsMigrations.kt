@@ -5,9 +5,12 @@ package app.baldphone.neo.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 import android.util.Log
 
 import androidx.core.content.edit
+
+import app.baldphone.neo.data.pinned.LegacyPredefinedPins
 
 import com.bald.uriah.baldphone.utils.BPrefs
 
@@ -15,7 +18,10 @@ internal object PrefsMigrations {
     private const val TAG = "PrefsMigrations"
 
     /** Current prefs schema version. Bump it together with adding a new migration step. */
-    private const val CURRENT_PREFS_VERSION = 2
+    private const val CURRENT_PREFS_VERSION = 3
+
+    private const val LEGACY_PINNED_PREFS = "predefined_pinned_apps"
+    private const val LEGACY_PINNED_KEY = "pinned"
 
     /**
      * Upgrades stored data from the version saved in [storage] to [CURRENT_PREFS_VERSION].
@@ -26,6 +32,8 @@ internal object PrefsMigrations {
      * - v2: [Prefs.noteVisible] now defaults to false (it was true). The key is kept (as `true`)
      *       only for users with a saved note who never changed the setting or enabled Notes.
      *       Otherwise (no saved note, or Notes turned off) the key is removed, so Notes are hidden.
+     * - v3: pinned items moved from legacy files into [Prefs]:
+     *     - pinned predefined apps (from "predefined_pinned_apps"), stored as stable keys instead of component names
      */
     fun migrate(context: Context, storage: SharedPreferences) {
         val oldVersion = storage.getInt(PrefKeys.PREFS_VERSION_KEY, 0)
@@ -33,7 +41,8 @@ internal object PrefsMigrations {
 
         Log.i(TAG, "migrate: from v$oldVersion to v$CURRENT_PREFS_VERSION")
 
-        migrate1To2(storage)
+        if (oldVersion < 2) migrate1To2(storage)
+        migrate2To3(context)
 
         storage.edit { putInt(PrefKeys.PREFS_VERSION_KEY, CURRENT_PREFS_VERSION) }
     }
@@ -53,6 +62,25 @@ internal object PrefsMigrations {
             !hasUserChoice -> storage.edit { putBoolean(PrefKeys.KEY_NOTE_VISIBLE, true) }
 
             // Has a note and Notes explicitly enabled -> keep the stored `true`.
+        }
+    }
+
+    private fun migrate2To3(context: Context) {
+        // Pinned apps: copies pinned predefined apps from the legacy "predefined_pinned_apps.xml" file
+        // into [Prefs] and removes the legacy file. Also converts component names to stable keys.
+        val legacyPinnedAppsPrefs = context.getSharedPreferences(LEGACY_PINNED_PREFS, Context.MODE_PRIVATE)
+        val legacyPinnedApps = legacyPinnedAppsPrefs.getStringSet(LEGACY_PINNED_KEY, null)?.toList().orEmpty()
+        if (legacyPinnedApps.isNotEmpty()) {
+            val migratedApps = LegacyPredefinedPins.migrate(legacyPinnedApps)
+            if (migratedApps.isNotEmpty()) {
+                Prefs.pinnedApps = migratedApps
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                context.deleteSharedPreferences(LEGACY_PINNED_PREFS)
+            } else {
+                legacyPinnedAppsPrefs.edit { clear() }
+            }
         }
     }
 }

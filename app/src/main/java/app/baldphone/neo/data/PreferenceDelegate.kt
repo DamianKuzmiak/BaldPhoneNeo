@@ -11,14 +11,13 @@ import androidx.core.content.edit
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
-private const val TAG = "Prefs"
+private const val TAG = "PreferenceDelegate"
 
 /**
  * A generic [ReadWriteProperty] delegate backed by [SharedPreferences].
  *
  * All delegates share a single store set once via [bind] (called from Prefs.init).
  */
-
 class PreferenceDelegate<T>(
     private val key: String,
     private val defaultValue: T,
@@ -27,11 +26,11 @@ class PreferenceDelegate<T>(
 ) : ReadWriteProperty<Any?, T> {
     override fun getValue(thisRef: Any?, property: KProperty<*>): T =
         getter(store, key, defaultValue).also {
-            Log.v(TAG, "Read $key: $it")
+            Log.v(TAG, "Get $key=$it")
         }
 
     override fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
-        Log.v(TAG, "Setting $key to $value")
+        Log.v(TAG, "Set $key=$value")
         store.edit { setter(this, key, value) }
     }
 
@@ -109,3 +108,16 @@ internal fun <T> enumSetPref(key: String, toId: (T) -> String, fromId: (String) 
         getter = { p, k, _ -> p.getStringSet(k, null).orEmpty().mapNotNullTo(mutableSetOf(), fromId) },
         setter = { e, k, v -> e.putStringSet(k, v.mapTo(mutableSetOf(), toId)) }
     )
+
+/**
+ * [PreferenceDelegate] for a value [T] stored as a single string.
+ * [decode] receives null when nothing is stored.
+ */
+internal fun <T> encodedStringPref(key: String, default: T, decode: (String?) -> T, encode: (T) -> String) =
+    PreferenceDelegate(
+        key,
+        default,
+        getter = { p, k, _ -> decode(p.getString(k, null)) },
+        setter = { e, k, v -> e.putString(k, encode(v)) }
+    )
+

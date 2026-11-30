@@ -66,7 +66,7 @@ object AppsRepository {
         applicationContext = context.applicationContext
         this.appSync = AppSync(applicationContext, dao)
 
-        PredefinedApps.init(applicationContext)
+        PredefinedApps.init()
 
         appScope.launch {
             allAppsFlow.collect { apps ->
@@ -156,7 +156,7 @@ object AppsRepository {
      */
     fun updatePinned(componentName: String, userId: Long = 0L, pinned: Boolean) {
         if (PredefinedApps.isPredefined(componentName)) {
-            PredefinedApps.setPinned(applicationContext, componentName, pinned)
+            PredefinedApps.setPinned(componentName, pinned)
             return
         }
         val packageName = componentName.substringBefore('/')

@@ -9,6 +9,8 @@ import android.util.Base64
 
 import androidx.core.content.edit
 
+import app.baldphone.neo.data.pinned.PinnedApp
+import app.baldphone.neo.data.pinned.PinnedAppsSerializer
 import app.baldphone.neo.launcher.data.HomeSlot
 import app.baldphone.neo.launcher.data.TopBarItem
 
@@ -131,19 +133,16 @@ object Prefs {
     /**
      * Timeout for short press (longer press) duration in milliseconds.
      */
-    @JvmStatic
     var shortPressTimeoutMs: Int by intPref(PrefKeys.SHORT_PRESS_DURATION_MS_KEY, 300)
 
     /**
      * Timeout for long press duration in milliseconds.
      */
-    @JvmStatic
     var longPressTimeoutMs: Int by intPref(PrefKeys.LONG_PRESS_DURATION_MS_KEY, 1000)
 
     /**
      * Controls whether a hint is shown when a press is released too quickly.
      */
-    @JvmStatic
     var showPressLongerHint: Boolean by booleanPref(PrefKeys.SHOW_PRESS_LONGER_HINT_KEY, true)
 
     /**
@@ -217,6 +216,19 @@ object Prefs {
 
     /** Returns true if the [slot] has a custom app assigned or is empty. */
     fun isCustomized(slot: HomeSlot): Boolean = storage.contains(slot.key)
+
+    // Pinned apps
+
+    /**
+     * Apps pinned to the home screen. Currently holds only predefined (built-in) apps;
+     * installed apps are still pinned via the `app_cache.pinned` column.
+     */
+    var pinnedApps: List<PinnedApp> by encodedStringPref(
+        PrefKeys.KEY_PINNED_APPS,
+        emptyList(),
+        decode = PinnedAppsSerializer::decode,
+        encode = PinnedAppsSerializer::encode
+    )
 
     /**
      * Controls whether the notes page is visible on the home screen.

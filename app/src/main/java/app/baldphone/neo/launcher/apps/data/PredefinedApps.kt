@@ -7,17 +7,17 @@ import android.content.Context
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.core.content.edit
 
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 import app.baldphone.neo.BuildConfig
 import app.baldphone.neo.R
 import app.baldphone.neo.activities.DialerActivity
+import app.baldphone.neo.data.Prefs
+import app.baldphone.neo.data.pinned.PinnedApp
 import app.baldphone.neo.features.calls.ui.RecentCallsActivity
 import app.baldphone.neo.features.contacts.ui.list.ContactsActivity
 import app.baldphone.neo.features.media.ui.browser.MediaActivity
@@ -30,100 +30,100 @@ import com.bald.uriah.baldphone.activities.alarms.AlarmsActivity
 import com.bald.uriah.baldphone.activities.pills.PillsActivity
 
 /**
- * Manager for predefined (built-in) application entries within the BaldPhone launcher.
+ * Manager for predefined (built-in) application entries within the BaldPhoneNeo launcher,
+ * so these can be treated as standard [AppEntry] objects alongside system-installed apps.
  *
- * Handles the mapping of internal activities (such as Alarms, Contacts, and SOS) to their respective resources
- * (icons and labels), so can be treated as standard [AppEntry] objects alongside system-installed apps.
- *
- * It also manages the persistence of "pinned" status for these predefined components
- * using SharedPreferences and exposes the current pinned state via [StateFlow].
+ * It also manages the "pinned" status for these predefined components, persisted in [Prefs.pinnedApps]
+ * under stable keys, so renaming an activity class does not lose pins. The public API still works
+ * with flattened component names.
  */
 object PredefinedApps {
-    private const val PINNED_PREFS = "predefined_pinned_apps"
-    private const val PINNED_KEY = "pinned"
     private const val PACKAGE_NAME = BuildConfig.APPLICATION_ID
+
+    /** Prefix of [PinnedApp.key] for predefined apps. Stored in preferences, *NEVER CHANGE IT*. */
+    private const val PIN_KEY_PREFIX = "predefined:"
 
     /** Matches the activity-alias name in AndroidManifest.xml for the videos media mode. */
     private const val VIDEOS_ALIAS_CLASS = "app.baldphone.neo.features.media.ui.browser.VideosMediaAlias"
 
-    private lateinit var applicationContext: Context
+    private val _pinnedApps = MutableStateFlow<List<PinnedApp>>(emptyList())
 
-    private val _pinnedApps = MutableStateFlow<Set<String>>(emptySet())
-    val pinnedApps: Flow<List<AppEntry>> =
-        _pinnedApps.map { names ->
-            names.mapNotNull { getAppEntry(applicationContext, it) }
-        }
+    /**
+     * Pinned predefined apps in pin order. Emits on every pin change,
+     * use [getApps] to build the [AppEntry] objects.
+     */
+    val pinnedApps: StateFlow<List<PinnedApp>> = _pinnedApps.asStateFlow()
 
     private data class AppInfo(
+        val id: String,
         val className: String,
         @DrawableRes val iconResId: Int,
         @StringRes val labelResId: Int
-    )
+    ) {
+        val componentName: String = "$PACKAGE_NAME/$className"
+        val pinKey: String = "$PIN_KEY_PREFIX$id"
+    }
 
     /** Used as default app for `HomeSlot.LOCK_SCREEN` for Android 8- */
     private val APPS_DRAWER_INFO =
-        AppInfo(AppsActivity::class.java.name, R.drawable.apps_on_background, R.string.apps)
+        AppInfo("apps", AppsActivity::class.java.name, R.drawable.apps_on_background, R.string.apps)
 
     private val APPS =
         listOf(
-            AppInfo(AlarmsActivity::class.java.name, R.drawable.clock_on_background, R.string.alarms),
+            AppInfo("alarms", AlarmsActivity::class.java.name, R.drawable.clock_on_background, R.string.alarms),
             APPS_DRAWER_INFO,
-            AppInfo(ContactsActivity::class.java.name, R.drawable.human_on_background, R.string.contacts),
-            AppInfo(DialerActivity::class.java.name, R.drawable.phone_on_background, R.string.dialer),
-            AppInfo(MediaActivity::class.java.name, R.drawable.photo_on_background, R.string.photos),
-            AppInfo(PillsActivity::class.java.name, R.drawable.pill, R.string.pills),
-            AppInfo(RecentCallsActivity::class.java.name, R.drawable.history_on_background, R.string.recent),
-            AppInfo(SOSActivity::class.java.name, R.drawable.emergency, R.string.sos),
-            AppInfo(VIDEOS_ALIAS_CLASS, R.drawable.movie_on_background, R.string.videos)
+            AppInfo("contacts", ContactsActivity::class.java.name, R.drawable.human_on_background, R.string.contacts),
+            AppInfo("dialer", DialerActivity::class.java.name, R.drawable.phone_on_background, R.string.dialer),
+            AppInfo("photos", MediaActivity::class.java.name, R.drawable.photo_on_background, R.string.photos),
+            AppInfo("pills", PillsActivity::class.java.name, R.drawable.pill, R.string.pills),
+            AppInfo("recent", RecentCallsActivity::class.java.name, R.drawable.history_on_background, R.string.recent),
+            AppInfo("sos", SOSActivity::class.java.name, R.drawable.emergency, R.string.sos),
+            AppInfo("videos", VIDEOS_ALIAS_CLASS, R.drawable.movie_on_background, R.string.videos)
         )
 
     /** Keyed by the flattened string format "package/class" for fast lookup. */
-    private val APPS_MAP = APPS.associateBy { "$PACKAGE_NAME/${it.className}" }
+    private val BY_COMPONENT: Map<String, AppInfo> = APPS.associateBy { it.componentName }
 
-    fun init(context: Context) {
-        applicationContext = context.applicationContext
-        val prefs = applicationContext.getSharedPreferences(PINNED_PREFS, Context.MODE_PRIVATE)
-        _pinnedApps.value = prefs.getStringSet(PINNED_KEY, emptySet()) ?: emptySet()
+    /** All pin keys of predefined apps, as stored in preferences. */
+    internal val pinKeys: Set<String> = APPS.associateBy { it.pinKey }.keys
+
+    /** Returns the pin key stored in preferences for [componentName], or null if it is not predefined. */
+    internal fun pinKeyOf(componentName: String): String? = BY_COMPONENT[componentName]?.pinKey
+
+    /** Must be called after [Prefs.init]! */
+    fun init() {
+        _pinnedApps.value = Prefs.pinnedApps
     }
 
-    /**
-     * Returns a list of all predefined applications as [AppEntry] objects.
-     */
     fun getApps(context: Context): List<AppEntry> =
-        APPS_MAP.map { (flatName, info) ->
-            info.toAppEntry(context.localized(), _pinnedApps.value.contains(flatName))
-        }
-
-    fun getPinnedApps(context: Context): List<AppEntry> =
-        _pinnedApps.value.mapNotNull { getAppEntry(context, it) }
-
-    fun getAppEntry(context: Context, componentName: String): AppEntry? =
-        APPS_MAP[componentName]?.toAppEntry(context, _pinnedApps.value.contains(componentName))
+        APPS.map { info -> info.toAppEntry(context.localized(), pinned = isPinned(info.pinKey)) }
 
     fun getAppsActivityEntry(context: Context): AppEntry =
-        APPS_DRAWER_INFO.toAppEntry(context.localized(), false) // temporary false
+        APPS_DRAWER_INFO.toAppEntry(context.localized(), pinned = false) // Temporary false
 
-    fun getIconResId(componentName: String): Int? =
-        APPS_MAP[componentName]?.iconResId
+    fun getIconResId(componentName: String): Int? = BY_COMPONENT[componentName]?.iconResId
 
-    fun isPredefined(componentName: String): Boolean =
-        APPS_MAP.containsKey(componentName)
+    fun isPredefined(componentName: String): Boolean = BY_COMPONENT.containsKey(componentName)
 
-    fun isAppsActivity(componentName: String): Boolean =
-        APPS_MAP[componentName]?.className == AppsActivity::class.java.name
+    fun isAppsActivity(componentName: String): Boolean = componentName == APPS_DRAWER_INFO.componentName
 
-    fun setPinned(context: Context, componentName: String, pinned: Boolean) {
-        val prefs = context.getSharedPreferences(PINNED_PREFS, Context.MODE_PRIVATE)
-
+    /** Pins or unpins a predefined app. New pins are appended at the end of the list. */
+    fun setPinned(componentName: String, pinned: Boolean) {
+        val pinKey = pinKeyOf(componentName) ?: return
         _pinnedApps.update { current ->
-            val newSet =
-                current.toMutableSet().apply {
-                    if (pinned) add(componentName) else remove(componentName)
-                }
-            prefs.edit { putStringSet(PINNED_KEY, newSet) }
-            newSet
+            val isPinned = current.any { it.key == pinKey }
+            when {
+                pinned && !isPinned -> current + PinnedApp(pinKey, 0L)
+                !pinned && isPinned -> current.filterNot { it.key == pinKey }
+                else -> current
+            }
         }
+        Prefs.pinnedApps = _pinnedApps.value
     }
+
+    // Private methods
+
+    private fun isPinned(pinKey: String): Boolean = _pinnedApps.value.any { it.key == pinKey }
 
     private fun AppInfo.toAppEntry(context: Context, pinned: Boolean): AppEntry =
         AppEntry(
