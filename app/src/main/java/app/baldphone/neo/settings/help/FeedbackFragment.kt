@@ -8,10 +8,14 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 
+import androidx.core.view.isVisible
+
 import app.baldphone.neo.Constants
 import app.baldphone.neo.R
+import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.databinding.FragmentFeedbackBinding
 import app.baldphone.neo.settings.BaseSettingsFragment
+import app.baldphone.neo.ui.dialogs.showSuccessSnackbar
 import app.baldphone.neo.ui.dialogs.showWarningSnackbar
 import app.baldphone.neo.utils.getDeviceInfoFull
 import app.baldphone.neo.utils.startActivitySafe
@@ -30,7 +34,23 @@ class FeedbackFragment : BaseSettingsFragment(R.layout.fragment_feedback) {
             }
 
             feedbackSendButton.setOnClickListener { sendFeedback() }
+            feedbackAdvancedToggle.setOnClickListener { toggleAdvanced() }
+
+            // Temporary: emergency restore of the phased-out Notes feature.
+            buttonRestoreNotes.isVisible = !Prefs.hasNoteVisibleSetting()
+            buttonRestoreNotes.setOnClickListener {
+                Prefs.noteVisible = true
+                requireActivity().showSuccessSnackbar(R.string.feedback_restore_notes_done)
+            }
         }
+    }
+
+    private fun toggleAdvanced() {
+        val isExpanded = !binding.feedbackAdvancedSection.isVisible
+        binding.feedbackAdvancedSection.isVisible = isExpanded
+
+        val iconRes = if (isExpanded) R.drawable.drop_up_on_button else R.drawable.drop_down_on_button
+        binding.feedbackAdvancedToggle.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, iconRes, 0)
     }
 
     private fun sendFeedback() {

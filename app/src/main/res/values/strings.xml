@@ -166,6 +166,8 @@
     <string name="feedback_send">Send Email</string>
     <string name="feedback_subtitle">Share feedback or report a problem to help improve BaldPhone Neo.</string>
     <string name="feedback_include_info">Include technical details (recommended)</string>
+    <string name="feedback_restore_notes">Restore Notes</string>
+    <string name="feedback_restore_notes_done">Notes have been restored.</string>
 
     <string name="first_please_select_how_you_want_to_interact_with_buttons">Please choose your preferred accessibility level.</string>
     <string name="font_size">Font Size</string>
@@ -212,6 +214,7 @@
     <string name="no">No</string>
     <string name="note">Note</string>
     <string name="notes">Notes</string>
+    <string name="notes_deprecation_banner">The Notes feature will be disabled soon.\nPlease back up your notes so you don\'t lose them.</string>
     <string name="notes_settings">Notes</string>
     <string name="notes_settings_subtext">Enable or disable the Notes page on the home screen.</string>
     <string name="notifications">Notifications</string>

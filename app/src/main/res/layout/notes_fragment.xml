@@ -19,6 +19,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <TextView
+        android:id="@+id/notes_deprecation_banner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/red"
+        android:gravity="center"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="10dp"
+        android:text="@string/notes_deprecation_banner"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <com.bald.uriah.baldphone.views.BaldPictureTextButton
         android:id="@+id/bt_edit"
         android:layout_width="wrap_content"
@@ -31,7 +46,7 @@
         app:_src="@drawable/edit_on_button"
         app:_text="@string/write"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/notes_deprecation_banner" />
 
     <TextView
         style="@style/BackgroundText.Medium"
@@ -42,7 +57,7 @@
         app:layout_constraintBottom_toTopOf="@+id/scrolling_helper"
         app:layout_constraintEnd_toStartOf="@+id/bt_edit"
         app:layout_constraintStart_toEndOf="@+id/bt_speak"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/notes_deprecation_banner" />
 
     <com.bald.uriah.baldphone.views.BaldPictureTextButton
         android:id="@+id/bt_speak"
@@ -56,7 +71,7 @@
         app:_src="@drawable/voice_on_button"
         app:_text="@string/speak"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/notes_deprecation_banner" />
 
     <com.bald.uriah.baldphone.views.ScrollingHelper
         android:id="@+id/scrolling_helper"

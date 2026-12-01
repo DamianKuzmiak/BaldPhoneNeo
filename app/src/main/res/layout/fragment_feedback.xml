@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
@@ -55,5 +57,35 @@
             style="@style/Bald.Button.FullWidth"
             android:text="@string/feedback_send" />
 
+        <TextView
+            android:id="@+id/feedback_advanced_toggle"
+            style="@style/BackgroundText.Medium.Plus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:drawablePadding="8dp"
+            android:gravity="start|center_vertical"
+            android:paddingVertical="6dp"
+            android:text="@string/feedback_advanced"
+            android:textAlignment="viewStart"
+            android:textStyle="bold"
+            app:drawableEndCompat="@drawable/drop_down_on_button" />
+
+        <LinearLayout
+            android:id="@+id/feedback_advanced_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- Temporary: emergency restore of the phased-out Notes feature. -->
+            <Button
+                android:id="@+id/button_restore_notes"
+                style="@style/Bald.Button.FullWidth"
+                android:text="@string/feedback_restore_notes" />
+
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

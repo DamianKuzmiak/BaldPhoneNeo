@@ -26,10 +26,7 @@ object Prefs {
         // Bind the same store used by the property delegates (see PreferenceDelegate.kt).
         PreferenceDelegate.bind(storage)
 
-        val version = storage.getInt(PrefKeys.PREFS_VERSION_KEY, 0)
-        if (version < PrefKeys.CURRENT_PREFS_VERSION) {
-            storage.edit { putInt(PrefKeys.PREFS_VERSION_KEY, PrefKeys.CURRENT_PREFS_VERSION) }
-        }
+        PrefsMigrations.migrate(applicationContext, storage)
     }
 
     // Appearance and UI related preferences.
@@ -219,7 +216,11 @@ object Prefs {
      * Controls whether the notes page is visible on the home screen.
      */
     @JvmStatic
-    var noteVisible: Boolean by booleanPref(PrefKeys.KEY_NOTE_VISIBLE, BPrefs.NOTE_VISIBLE_DEFAULT_VALUE)
+    var noteVisible: Boolean by booleanPref(PrefKeys.KEY_NOTE_VISIBLE, false)
+
+    /** Temporary, for the Notes phase-out. */
+    @JvmStatic
+    fun hasNoteVisibleSetting(): Boolean = storage.contains(PrefKeys.KEY_NOTE_VISIBLE)
 
     /** Top bar icons hidden by the user. Empty means all icons are shown. */
     var hiddenTopBarItems: Set<TopBarItem> by enumSetPref(

@@ -250,7 +250,9 @@ public class SettingsActivity extends BaldActivity {
                 R.drawable.status_bar_on_button
         ));
 
-        personalizationCategory.add(new BDBSettingsItem(R.string.notes_settings,
+        // The Notes feature is being phased out
+        if (Prefs.hasNoteVisibleSetting()) {
+            personalizationCategory.add(new BDBSettingsItem(R.string.notes_settings,
                 BDB.from(this)
                         .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
                         .setTitle(R.string.notes_settings)
@@ -262,7 +264,9 @@ public class SettingsActivity extends BaldActivity {
                         })
                         .setOptionsStartingIndex(() -> Prefs.getNoteVisible() ? 0 : 1),
                 R.drawable.note_on_button
-        ));
+            ));
+        }
+
         personalizationCategory.add(new BDBSettingsItem(R.string.dialer_sounds,
                 BDB.from(this)
                         .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
