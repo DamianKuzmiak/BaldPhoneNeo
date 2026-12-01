@@ -34,7 +34,6 @@ import androidx.annotation.Nullable;
 
 import app.baldphone.neo.R;
 import com.bald.uriah.baldphone.databases.contacts.MiniContact;
-import com.bald.uriah.baldphone.databases.home_screen_pins.HomeScreenPinHelper;
 import com.bald.uriah.baldphone.utils.BaldToast;
 import com.bald.uriah.baldphone.views.BaldLinearLayoutButton;
 
@@ -49,10 +48,12 @@ import app.baldphone.neo.features.contacts.data.ContactRepository;
 import app.baldphone.neo.features.contacts.ui.list.ContactsActivity;
 import app.baldphone.neo.utils.PhoneNumberUtils;
 
-import static com.bald.uriah.baldphone.databases.home_screen_pins.HomeScreenPinHelper.SHARED_PREFS_KEY;
+import static app.baldphone.neo.data.PrefsMigrations.LEGACY_CONTACTS_PREFS;
 
 public class SOSActivity extends BaldActivity {
     private static final int MAX_PINNED_CONTACTS = 2;
+    private static final String SOS_KEY = "PINNED_CONTACTS_SET_KEY_SOS";
+
     private BaldLinearLayoutButton[] ec;
     private BaldLinearLayoutButton ecReal;
 
@@ -132,8 +133,8 @@ public class SOSActivity extends BaldActivity {
          * @return true if succeeded
          */
         public static boolean pinContact(Context context, String lookupKey) {
-            final SharedPreferences sharedPreferences = context.getSharedPreferences(HomeScreenPinHelper.PinnedContactPreferences.KEY, Context.MODE_PRIVATE);
-            final Set<String> befSet = sharedPreferences.getStringSet(HomeScreenPinHelper.PinnedContactPreferences.SOS_KEY, null);
+            final SharedPreferences sharedPreferences = context.getSharedPreferences(LEGACY_CONTACTS_PREFS, Context.MODE_PRIVATE);
+            final Set<String> befSet = sharedPreferences.getStringSet(SOS_KEY, null);
             final Set<String> newSet;
             if (befSet == null)
                 newSet = new HashSet<>();
@@ -144,25 +145,25 @@ public class SOSActivity extends BaldActivity {
                     newSet = new HashSet<>(befSet);
             }
             newSet.add(lookupKey);
-            sharedPreferences.edit().putStringSet(HomeScreenPinHelper.PinnedContactPreferences.SOS_KEY, newSet).apply();
+            sharedPreferences.edit().putStringSet(SOS_KEY, newSet).apply();
             return true;
         }
 
         public static boolean isPinned(Context context, String lookupKey) {
-            Set<String> set = context.getSharedPreferences(SHARED_PREFS_KEY, Context.MODE_PRIVATE).getStringSet(HomeScreenPinHelper.PinnedContactPreferences.SOS_KEY, null);
+            Set<String> set = context.getSharedPreferences(LEGACY_CONTACTS_PREFS, Context.MODE_PRIVATE).getStringSet(SOS_KEY, null);
             return set != null && set.contains(lookupKey);
         }
 
         public static void removeContact(Context context, String lookupKey) {
-            final SharedPreferences sharedPreferences = context.getSharedPreferences(SHARED_PREFS_KEY, Context.MODE_PRIVATE);
-            final Set<String> befSet = sharedPreferences.getStringSet(HomeScreenPinHelper.PinnedContactPreferences.SOS_KEY, null);
+            final SharedPreferences sharedPreferences = context.getSharedPreferences(LEGACY_CONTACTS_PREFS, Context.MODE_PRIVATE);
+            final Set<String> befSet = sharedPreferences.getStringSet(SOS_KEY, null);
             final Set<String> newSet;
             if (befSet == null)
                 newSet = new HashSet<>();
             else
                 newSet = new HashSet<>(befSet);
             newSet.remove(lookupKey);
-            sharedPreferences.edit().putStringSet(HomeScreenPinHelper.PinnedContactPreferences.SOS_KEY, newSet).apply();
+            sharedPreferences.edit().putStringSet(SOS_KEY, newSet).apply();
         }
 
         /**
@@ -170,7 +171,7 @@ public class SOSActivity extends BaldActivity {
          * @return sorted list of lookup keys
          */
         private static List<MiniContact> getAllPinnedContacts(Context context) {
-            final Set<String> lookupKeys = context.getSharedPreferences(SHARED_PREFS_KEY, Context.MODE_PRIVATE).getStringSet(HomeScreenPinHelper.PinnedContactPreferences.SOS_KEY, null);
+            final Set<String> lookupKeys = context.getSharedPreferences(LEGACY_CONTACTS_PREFS, Context.MODE_PRIVATE).getStringSet(SOS_KEY, null);
             if (lookupKeys == null)
                 return null;
             final List<MiniContact> ret = new ArrayList<>(lookupKeys.size());

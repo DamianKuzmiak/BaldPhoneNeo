@@ -121,3 +121,16 @@ internal fun <T> encodedStringPref(key: String, default: T, decode: (String?) ->
         setter = { e, k, v -> e.putString(k, encode(v)) }
     )
 
+/**
+ * [PreferenceDelegate] for an ordered list of strings, stored as a single string.
+ *
+ * Only for technical identifiers (e.g. contact lookup keys): entries must not contain `\n`
+ * (the separator), blank entries are dropped and duplicates are removed.
+ */
+internal fun stringListPref(key: String) =
+    encodedStringPref(
+        key,
+        emptyList(),
+        decode = StringListSerializer::decode,
+        encode = StringListSerializer::encode
+    )

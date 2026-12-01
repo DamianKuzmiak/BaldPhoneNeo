@@ -61,8 +61,9 @@ object PrefKeys {
     const val KEY_HOME_SLOT_CAMERA = "CUSTOM_CAMERA_KEY"
     const val KEY_HOME_SLOT_LOCK_SCREEN = "CUSTOM_VIDEOS_KEY"
 
-    // Pinned apps
+    // Pinned apps and contacts
     const val KEY_PINNED_APPS = "pinned_apps"
+    const val KEY_PINNED_CONTACTS = "pinned_contacts"
 
     const val KEY_NOTE_VISIBLE = BPrefs.NOTE_VISIBLE_KEY
 }

@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 import app.baldphone.neo.permissions.model.AppPermission
+import app.baldphone.neo.utils.hasPermission
 
 object PermissionRepository {
     private var cachedDeclaredPermissions: List<AppPermission>? = null
@@ -46,6 +47,18 @@ object PermissionRepository {
         val appContext = context.applicationContext
         return refreshTrigger
             .map { isFullyGranted(appContext) }
+            .flowOn(Dispatchers.IO)
+            .distinctUntilChanged()
+    }
+
+    /**
+     * Returns a stream indicating whether a single permission is allowed. It updates automatically
+     * when [refresh] is called and the status changes.
+     */
+    fun isGrantedFlow(context: Context, permission: String): Flow<Boolean> {
+        val appContext = context.applicationContext
+        return refreshTrigger
+            .map { appContext.hasPermission(permission) }
             .flowOn(Dispatchers.IO)
             .distinctUntilChanged()
     }

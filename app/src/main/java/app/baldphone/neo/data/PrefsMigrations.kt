@@ -22,6 +22,9 @@ internal object PrefsMigrations {
 
     private const val LEGACY_PINNED_PREFS = "predefined_pinned_apps"
     private const val LEGACY_PINNED_KEY = "pinned"
+    private const val LEGACY_CONTACTS_SET_KEY = "PINNED_CONTACTS_SET_KEY"
+
+    const val LEGACY_CONTACTS_PREFS = "PINNED_CONTACTS_KEY"
 
     /**
      * Upgrades stored data from the version saved in [storage] to [CURRENT_PREFS_VERSION].
@@ -34,6 +37,7 @@ internal object PrefsMigrations {
      *       Otherwise (no saved note, or Notes turned off) the key is removed, so Notes are hidden.
      * - v3: pinned items moved from legacy files into [Prefs]:
      *     - pinned predefined apps (from "predefined_pinned_apps"), stored as stable keys instead of component names
+     *     - pinned contacts (from "PINNED_CONTACTS_KEY"), stored under [Prefs.pinnedContacts]
      */
     fun migrate(context: Context, storage: SharedPreferences) {
         val oldVersion = storage.getInt(PrefKeys.PREFS_VERSION_KEY, 0)
@@ -81,6 +85,16 @@ internal object PrefsMigrations {
             } else {
                 legacyPinnedAppsPrefs.edit { clear() }
             }
+        }
+
+        // Pinned contacts: copies home-screen pinned contacts from the legacy "PINNED_CONTACTS_KEY" file
+        // into [Prefs.pinnedContacts] and removes the legacy home key.
+        val legacyContactsPrefs = context.getSharedPreferences(LEGACY_CONTACTS_PREFS, Context.MODE_PRIVATE)
+        val legacyPinnedContacts = legacyContactsPrefs.getStringSet(LEGACY_CONTACTS_SET_KEY, null).orEmpty()
+        if (legacyPinnedContacts.isNotEmpty()) {
+            Prefs.pinnedContacts =
+                LinkedHashSet(Prefs.pinnedContacts).apply { addAll(legacyPinnedContacts) }.toList()
+            legacyContactsPrefs.edit { remove(LEGACY_CONTACTS_SET_KEY) }
         }
     }
 }

@@ -27,7 +27,8 @@ import app.baldphone.neo.launcher.apps.AppIconBinder;
 import app.baldphone.neo.launcher.apps.data.db.AppEntry;
 
 import app.baldphone.neo.R;
-import com.bald.uriah.baldphone.databases.contacts.MiniContact;
+import app.baldphone.neo.features.contacts.model.PinnedContact;
+import app.baldphone.neo.features.home.model.HomePinItem;
 import com.bald.uriah.baldphone.utils.S;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
@@ -64,25 +65,27 @@ public class HomeScreenAppView {
         child.setVisibility(visibility);
     }
 
-    public void bind(final Object pinnable) {
-        if (pinnable instanceof AppEntry appEntry) {
+    public void bind(final HomePinItem pinnable) {
+        if (pinnable instanceof HomePinItem.App app) {
+            final AppEntry appEntry = app.getAppEntry();
             setText(appEntry.getLabel());
             AppIconBinder.loadPic(appEntry, iv_icon);
             final ComponentName compName = ComponentName.unflattenFromString(appEntry.getComponentName());
             if (compName != null) {
                 setIntent(compName, appEntry.getUserId());
             }
-        } else if (pinnable instanceof MiniContact contact) {
+        } else if (pinnable instanceof HomePinItem.Contact contactItem) {
+            final PinnedContact contact = contactItem.getPinnedContact();
             if (S.isValidContextForGlide(iv_icon.getContext())) {
                 Glide
-                        .with(iv_icon)
-                        .load(contact.photo)
-                        .apply(new RequestOptions()
-                                .error(R.drawable.face_on_button))
-                        .into(iv_icon);
+                    .with(iv_icon)
+                    .load(contact.getPhotoUri())
+                    .apply(new RequestOptions()
+                        .error(R.drawable.face_on_button))
+                    .into(iv_icon);
             }
-            setText(contact.name);
-            setIntent(contact.lookupKey);
+            setText(contact.getName());
+            setIntent(contact.getLookupKey());
         }
     }
 }

@@ -26,7 +26,7 @@ import app.baldphone.neo.launcher.ui.HomePage1;
 
 import app.baldphone.neo.launcher.ui.HomeScreenActivity;
 import app.baldphone.neo.data.Prefs;
-import com.bald.uriah.baldphone.databases.home_screen_pins.HomeScreenPinHelper;
+import app.baldphone.neo.features.home.model.HomePinItem;
 import com.bald.uriah.baldphone.utils.BPrefs;
 import com.bald.uriah.baldphone.views.home.HomePage2;
 import com.bald.uriah.baldphone.views.home.HomeViewFactory;
@@ -52,8 +52,7 @@ public class BaldPagerAdapter extends BaldViewAdapter {
      * It depends on the value of {@link BPrefs#NOTE_VISIBLE_KEY} in {@link BPrefs}
      */
     public int startingPage;
-    @SuppressWarnings("unchecked")
-    public List<Object> pinnedList = Collections.EMPTY_LIST;
+    public List<HomePinItem> pinnedList = Collections.emptyList();
     private int numItemsBefore, numItems;
     private HomeScreenActivity homeScreen;
 
@@ -63,16 +62,11 @@ public class BaldPagerAdapter extends BaldViewAdapter {
         numItems = numItemsBefore = startingPage + 1;
     }
 
-    /** Loads the pinned items (apps + contacts) off the UI thread. */
-    public List<Object> loadAppList() {
-        return HomeScreenPinHelper.getAll(homeScreen);
-    }
-
     /**
-     * Applies a previously {@link #loadAppList() loaded} list to the adapter.
+     * Applies a pin list (apps + contacts) to the adapter.
      * Mutates adapter state and notifies observers, so it must run on the UI thread.
      */
-    public void obtainAppList(List<Object> list) {
+    public void obtainAppList(List<HomePinItem> list) {
         pinnedList = list;
         numItems =
                 numItemsBefore + (pinnedList.size() / HomeViewFactory.AMOUNT_PER_PAGE + (pinnedList.size() % HomeViewFactory.AMOUNT_PER_PAGE == 0 ? 0 : 1));

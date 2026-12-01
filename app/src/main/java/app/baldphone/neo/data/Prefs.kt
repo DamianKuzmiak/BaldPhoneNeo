@@ -230,6 +230,13 @@ object Prefs {
         encode = PinnedAppsSerializer::encode
     )
 
+    // Pinned contacts
+
+    /**
+     * Home-screen-pinned contact lookup keys, in display/insertion order.
+     */
+    var pinnedContacts: List<String> by stringListPref(PrefKeys.KEY_PINNED_CONTACTS)
+
     /**
      * Controls whether the notes page is visible on the home screen.
      */

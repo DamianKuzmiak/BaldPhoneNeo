@@ -119,9 +119,9 @@ class ContactDetailsViewModel(
     fun toggleHomeScreenPin() {
         val key = lookupKey ?: return
         viewModelScope.launch {
-            if (pinManager.togglePin(key)) {
+            pinManager.togglePin(key).onSuccess { state ->
                 // Home Screen updates do not trigger the contact observer
-                _uiState.update { it.copy(isPinned = !it.isPinned) }
+                _uiState.update { it.copy(isPinned = state) }
             }
         }
     }

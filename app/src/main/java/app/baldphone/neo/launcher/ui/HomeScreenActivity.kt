@@ -25,12 +25,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.withStarted
 
 import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 import app.baldphone.neo.R
 import app.baldphone.neo.activities.BaseActivity
@@ -40,7 +36,6 @@ import app.baldphone.neo.data.StatusBarMode
 import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.extensions.ensureValidSurface
 import app.baldphone.neo.features.notifications.ui.NotificationsActivity
-import app.baldphone.neo.launcher.apps.data.AppsRepository
 import app.baldphone.neo.launcher.data.TopBarItem
 import app.baldphone.neo.launcher.reminder.LegacyAndroidNotice
 import app.baldphone.neo.launcher.ui.topbar.TopBarView
@@ -70,7 +65,6 @@ class HomeScreenActivity : BaseActivity() {
         private set
 
     private var viewPagerHolder: ViewPagerHolder? = null
-    private var updatePagerJob: Job? = null
 
     private val speechRecognizerLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -129,10 +123,9 @@ class HomeScreenActivity : BaseActivity() {
 
         if (isFinishing || isDestroyed) return
 
-        // User may have returned from Settings after granting missing permissions.
-        if (!permissionBannerDismissed) {
-            PermissionRepository.refresh()
-        }
+        // Refreshes the state to determine whether to show or hide the permission banner,
+        // or to display the pinned contacts.
+        PermissionRepository.refresh()
 
         if (isFirstResume) {
             isFirstResume = false
@@ -166,8 +159,6 @@ class HomeScreenActivity : BaseActivity() {
 
     override fun onDestroy() {
         recognizerManager.setHomeScreen(null)
-        updatePagerJob?.cancel()
-        updatePagerJob = null
         viewPagerHolder = null
         baldPagerAdapter = null
         permissionBanner = null
@@ -182,7 +173,11 @@ class HomeScreenActivity : BaseActivity() {
         setIntent(intent)
         val isHomeLaunch = isHomeLaunch(intent)
         if (isHomeLaunch) {
-            updateViewPager(animate = true, resetToHome = true)
+            val adapter = baldPagerAdapter
+            val holder = viewPagerHolder
+            if (adapter != null && holder != null) {
+                holder.viewPager.setCurrentItem(adapter.startingPage, true)
+            }
         }
     }
 
@@ -262,8 +257,12 @@ class HomeScreenActivity : BaseActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    AppsRepository.pinnedAppsFlow.collect {
-                        updateViewPager(animate = false, resetToHome = false)
+                    viewModel.homePins.collect { pinnedItems ->
+                        if (isFinishing || isDestroyed) return@collect
+                        val adapter = baldPagerAdapter ?: return@collect
+                        val holder = viewPagerHolder ?: return@collect
+                        adapter.obtainAppList(pinnedItems)
+                        holder.onDataChanged()
                     }
                 }
                 launch {
@@ -271,33 +270,6 @@ class HomeScreenActivity : BaseActivity() {
                 }
             }
         }
-    }
-
-    /**
-     * Refreshes [baldPagerAdapter] app list.
-     * Optionally resets the visible page to [BaldPagerAdapter.startingPage].
-     */
-    private fun updateViewPager(animate: Boolean, resetToHome: Boolean) {
-        val adapter = baldPagerAdapter ?: return
-
-        // Load off the UI thread; apply on the UI thread.
-        updatePagerJob?.cancel()
-        updatePagerJob =
-            lifecycleScope.launch {
-                val list = withContext(Dispatchers.IO) { adapter.loadAppList() }
-
-                // Back on the main thread: skip if outdated or if the Activity/Adapter was destroyed.
-                ensureActive()
-                if (isFinishing || isDestroyed) return@launch
-                val adapter = baldPagerAdapter ?: return@launch
-                val holder = viewPagerHolder ?: return@launch
-
-                adapter.obtainAppList(list)
-                if (resetToHome) {
-                    holder.viewPager.setCurrentItem(adapter.startingPage, animate)
-                }
-                holder.onDataChanged()
-            }
     }
 
     private fun setupTopBarButtons() {
