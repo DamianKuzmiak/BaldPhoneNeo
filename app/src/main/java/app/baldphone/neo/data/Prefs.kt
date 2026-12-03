@@ -10,6 +10,7 @@ import android.util.Base64
 import androidx.core.content.edit
 
 import app.baldphone.neo.launcher.data.HomeSlot
+import app.baldphone.neo.launcher.data.TopBarItem
 
 import com.bald.uriah.baldphone.utils.BPrefs
 
@@ -219,6 +220,20 @@ object Prefs {
      */
     @JvmStatic
     var noteVisible: Boolean by booleanPref(PrefKeys.KEY_NOTE_VISIBLE, BPrefs.NOTE_VISIBLE_DEFAULT_VALUE)
+
+    /** Top bar icons hidden by the user. Empty means all icons are shown. */
+    var hiddenTopBarItems: Set<TopBarItem> by enumSetPref(
+        PrefKeys.KEY_HOME_TOPBAR_HIDDEN_ITEMS,
+        toId = TopBarItem::id,
+        fromId = TopBarItem::fromId
+    )
+
+    /** Updates the visibility of the specified top bar icon. */
+    fun setTopBarItemVisible(item: TopBarItem, visible: Boolean) {
+        hiddenTopBarItems = if (visible) hiddenTopBarItems - item else hiddenTopBarItems + item
+    }
+
+    fun isTopBarItemVisible(item: TopBarItem): Boolean = item !in hiddenTopBarItems
 
     /**
      * Controls whether the user's phone number is displayed in the notification area on the home screen.

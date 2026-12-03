@@ -97,3 +97,15 @@ internal fun obfuscatedStringPref(
     getter = { p, k, d -> p.getString(k, null)?.let(onDecode) ?: d },
     setter = { e, k, v -> e.putString(k, v?.let(onEncode)) }
 )
+
+/**
+ * [PreferenceDelegate] for a set of items [T], stored as a string set of identifiers.
+ * Unknown ids (e.g. of removed items) are ignored on read and dropped on the next write.
+ */
+internal fun <T> enumSetPref(key: String, toId: (T) -> String, fromId: (String) -> T?) =
+    PreferenceDelegate<Set<T>>(
+        key,
+        emptySet(),
+        getter = { p, k, _ -> p.getStringSet(k, null).orEmpty().mapNotNullTo(mutableSetOf(), fromId) },
+        setter = { e, k, v -> e.putStringSet(k, v.mapTo(mutableSetOf(), toId)) }
+    )

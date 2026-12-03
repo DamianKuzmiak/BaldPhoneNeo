@@ -71,4 +71,5 @@
     <dimen name="settings_switch_min_height">64dp</dimen>
     <dimen name="settings_switch_padding_horizontal">16dp</dimen>
     <dimen name="settings_switch_padding_vertical">12dp</dimen>
+    <dimen name="settings_choice_option_min_height">56dp</dimen>
 </resources>

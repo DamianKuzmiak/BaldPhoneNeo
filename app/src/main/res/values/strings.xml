@@ -94,6 +94,8 @@
     <string name="settings_home_phone_number_desc_on">Shown on the home screen</string>
     <string name="settings_home_phone_number_desc_off">Hidden from the home screen</string>
     <string name="settings_home_phone_number_hint">Phone Number</string>
+    <string name="settings_home_top_bar_icons_title">Top bar icons</string>
+    <string name="settings_home_top_bar_icons_desc">Uncheck icons to hide them</string>
     <string name="settings_home_customize_buttons_title">Customize home screen buttons</string>
     <string name="settings_home_customize_buttons_desc">Select a button in the preview to assign a custom action</string>
 
@@ -341,6 +343,7 @@
     <string name="no_app_was_found">No matching app was found!</string>
     <string name="alarm">Alarm</string>
     <string name="no_new_notifications">No New Notifications</string>
+    <string name="sound_mode">Sound mode</string>
     <string name="sound">Sound</string>
     <string name="mute">Mute</string>
     <string name="vibrate">Vibrate</string>
@@ -495,6 +498,7 @@
     <string name="battery_time_h_m_tts">%1$d hours and %2$d minutes</string>
     <string name="battery_time_m_tts">%1$d minutes</string>
     <string name="battery_unavailable">Battery. Status unknown.</string>
+    <string name="flashlight">Flashlight</string>
     <string name="flashlight_off">Flashlight. Off.</string>
     <string name="flashlight_on">Flashlight. On.</string>
     <string name="sound_mode_mute">Sound mode. Muted.</string>

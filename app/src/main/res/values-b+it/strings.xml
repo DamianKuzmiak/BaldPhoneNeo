@@ -94,6 +94,8 @@
     <string name="settings_home_phone_number_desc_on">Visibile nella schermata principale</string>
     <string name="settings_home_phone_number_desc_off">Nascosto dalla schermata principale</string>
     <string name="settings_home_phone_number_hint">Numero di telefono</string>
+    <string name="settings_home_top_bar_icons_title">Icone barra superiore</string>
+    <string name="settings_home_top_bar_icons_desc">Deseleziona quelle da nascondere</string>
     <string name="settings_home_customize_buttons_title">Personalizza i pulsanti della schermata Home</string>
     <string name="settings_home_customize_buttons_desc">Seleziona un pulsante nell\'anteprima per assegnare un\'azione personalizzata</string>
 
@@ -338,6 +340,7 @@
     <string name="no_app_was_found">Nessuna app corrispondente trovata!</string>
     <string name="alarm">Sveglia</string>
     <string name="no_new_notifications">Nessuna nuova notifica</string>
+    <string name="sound_mode">Modalità audio</string>
     <string name="sound">Suono</string>
     <string name="mute">Silenzioso</string>
     <string name="vibrate">Vibrazione</string>
@@ -491,6 +494,7 @@
     <string name="battery_time_h_m_tts">%1$d ore e %2$d minuti</string>
     <string name="battery_time_m_tts">%1$d minuti</string>
     <string name="battery_unavailable">Batteria. Stato sconosciuto.</string>
+    <string name="flashlight">Torcia</string>
     <string name="flashlight_off">Torcia. Spenta.</string>
     <string name="flashlight_on">Torcia. Accesa.</string>
     <string name="sound_mode_mute">Modalità audio. Silenzioso.</string>

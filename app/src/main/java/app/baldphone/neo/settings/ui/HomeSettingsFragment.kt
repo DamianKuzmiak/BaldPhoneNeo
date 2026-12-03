@@ -6,15 +6,20 @@ package app.baldphone.neo.settings.ui
 import android.os.Bundle
 import android.view.View
 
+import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
 
 import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.databinding.ContentCustomPhoneBinding
 import app.baldphone.neo.databinding.FragmentHomeSettingsBinding
+import app.baldphone.neo.flashlight.FlashLightController
+import app.baldphone.neo.launcher.data.TopBarItem
 import app.baldphone.neo.settings.BaseSettingsFragment
+import app.baldphone.neo.settings.views.SettingsCheckOption
 import app.baldphone.neo.utils.PhoneNumberUtils
 import app.baldphone.neo.utils.getDeviceRegion
+import app.baldphone.neo.utils.hasAdjustableVolume
 
 class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_settings) {
     private var binding: FragmentHomeSettingsBinding? = null
@@ -31,6 +36,7 @@ class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_setting
             findNavController().navigate(R.id.action_home_to_page1_editor)
         }
 
+        setupTopBarIconSettings(binding)
         setupCustomPhoneSwitch(binding)
     }
 
@@ -57,6 +63,39 @@ class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_setting
     }
 
     // --- Private ---
+
+    private fun setupTopBarIconSettings(binding: FragmentHomeSettingsBinding) {
+        val context = requireContext()
+        val options =
+            TopBarItem.entries.mapNotNull { item ->
+                val (labelRes, iconRes) =
+                    when (item) {
+                        TopBarItem.FLASHLIGHT -> {
+                            if (!FlashLightController.isFlashHardwarePresent(context)) return@mapNotNull null
+                            R.string.flashlight to R.drawable.flashlight_on_background
+                        }
+
+                        TopBarItem.SOUND -> {
+                            if (!context.hasAdjustableVolume()) return@mapNotNull null
+                            R.string.sound_mode to R.drawable.sound_on_background
+                        }
+                    }
+
+                SettingsCheckOption(
+                    labelRes = labelRes,
+                    iconRes = iconRes,
+                    isChecked = Prefs.isTopBarItemVisible(item),
+                    onCheckedChanged = { isChecked -> Prefs.setTopBarItemVisible(item, isChecked) }
+                )
+            }
+
+        if (options.isEmpty()) {
+            binding.checkTopBarIcons.isVisible = false
+            return
+        }
+
+        binding.checkTopBarIcons.setOptions(options)
+    }
 
     private fun setupCustomPhoneSwitch(binding: FragmentHomeSettingsBinding) {
         val contentView = binding.btCustomPhoneSwitch.setContentView(R.layout.content_custom_phone)

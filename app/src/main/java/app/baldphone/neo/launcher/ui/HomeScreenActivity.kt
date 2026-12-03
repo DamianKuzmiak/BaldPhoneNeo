@@ -38,6 +38,7 @@ import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.extensions.ensureValidSurface
 import app.baldphone.neo.features.notifications.ui.NotificationsActivity
 import app.baldphone.neo.launcher.apps.data.AppsRepository
+import app.baldphone.neo.launcher.data.TopBarItem
 import app.baldphone.neo.launcher.reminder.LegacyAndroidNotice
 import app.baldphone.neo.launcher.ui.topbar.TopBarView
 import app.baldphone.neo.permissions.PermissionManager
@@ -145,16 +146,6 @@ class HomeScreenActivity : BaseActivity() {
             delay(SURFACE_CHECK_DELAY.milliseconds)
             ensureValidSurface()
         }
-    }
-
-    override fun onPause() {
-        Log.d(TAG, "onPause")
-        super.onPause()
-    }
-
-    override fun onStop() {
-        Log.d(TAG, "onStop")
-        super.onStop()
     }
 
     override fun onDestroy() {
@@ -292,6 +283,7 @@ class HomeScreenActivity : BaseActivity() {
     private fun setupTopBarButtons() {
         findViewById<TopBarView>(R.id.top_bar).bind(
             lifecycleOwner = this,
+            hiddenItems = Prefs.hiddenTopBarItems,
             actions =
                 object : TopBarView.Actions {
                     override fun requestCameraPermission(onGranted: () -> Unit) {
@@ -373,12 +365,14 @@ class HomeScreenActivity : BaseActivity() {
     /** Snapshot for detecting background preference changes */
     private data class PrefsSnapshot(
         val accessibilityLevel: Int,
+        val hiddenTopBarItems: Set<TopBarItem>,
         val noteVisible: Boolean
     ) {
         companion object {
-            fun capture(): PrefsSnapshot =
+            fun capture() =
                 PrefsSnapshot(
                     accessibilityLevel = Prefs.accessibilityLevel.value,
+                    hiddenTopBarItems = Prefs.hiddenTopBarItems,
                     noteVisible = Prefs.noteVisible
                 )
         }

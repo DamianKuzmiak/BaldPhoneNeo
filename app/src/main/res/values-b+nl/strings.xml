@@ -62,6 +62,8 @@
     <string name="calling">Aan het bellen</string>
     <string name="call_log">Oproepgeschiedenis</string>
 
+    <string name="settings_home_top_bar_icons_title">Pictogrammen bovenste balk</string>
+    <string name="settings_home_top_bar_icons_desc">Vink uit om geselecteerde te verbergen</string>
     <string name="settings_home_customize_buttons_title">Knoppen op startscherm aanpassen</string>
     <string name="settings_home_customize_buttons_desc">Selecteer een knop in het voorbeeld om een aangepaste actie toe te wijzen</string>
 
@@ -266,8 +268,9 @@ Deel het met hen!\"</string>
     <string name="no_app_was_found">Er is geen overeenkomende app gevonden!</string>
     <string name="alarm">Alarm</string>
     <string name="no_new_notifications">Geen Nieuwe Notificaties</string>
+    <string name="sound_mode">Geluidsmodus</string>
     <string name="sound">Geluid</string>
-    <string name="mute">Geluid dempen</string>
+    <string name="mute">Stil</string>
     <string name="vibrate">Trillen</string>
     <string name="your_phone_doesnt_have_assistant_installed">Er is geen assistent op uw apparaat geïnstalleerd.</string>
 
@@ -339,4 +342,5 @@ Deel het met hen!\"</string>
 
     <bool name="is_right_to_left">false</bool>
 
+    <string name="flashlight">Zaklamp</string>
 </resources>

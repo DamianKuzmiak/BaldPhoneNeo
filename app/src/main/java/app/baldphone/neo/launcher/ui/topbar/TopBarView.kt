@@ -12,6 +12,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleOwner
 
 import app.baldphone.neo.R
+import app.baldphone.neo.launcher.data.TopBarItem
 
 /**
  * Home screen top bar. Owns the battery, flashlight, sound and notifications icons.
@@ -23,14 +24,6 @@ class TopBarView
         attrs: AttributeSet? = null,
         defStyleAttr: Int = 0
     ) : ConstraintLayout(context, attrs, defStyleAttr) {
-        /** Defines which items are hidden by user preferences. */
-        data class HiddenItems(
-            val battery: Boolean = false,
-            val flashlight: Boolean = false,
-            val sound: Boolean = false,
-            val notifications: Boolean = false
-        )
-
         interface Actions {
             /** Runs [onGranted] once the camera permission is available. */
             fun requestCameraPermission(onGranted: () -> Unit)
@@ -63,7 +56,7 @@ class TopBarView
 
         fun bind(
             lifecycleOwner: LifecycleOwner,
-            hiddenItems: HiddenItems = HiddenItems(),
+            hiddenItems: Set<TopBarItem> = emptySet(),
             actions: Actions
         ) {
             if (isBound) {
@@ -72,37 +65,31 @@ class TopBarView
             }
             isBound = true
 
-            val showBattery = !hiddenItems.battery
-            battery.isVisible = showBattery
-            if (showBattery) {
-                battery.observeBatteryState(lifecycleOwner)
-                battery.setOnClickListener { actions.onBatteryClick(battery.detailedContentDescription) }
-                actions.onBatteryLongClick?.let { onLongClick ->
-                    battery.setOnLongClickListener {
-                        onLongClick()
-                        true
-                    }
+            // Battery and notifications are always shown.
+
+            battery.observeBatteryState(lifecycleOwner)
+            battery.setOnClickListener { actions.onBatteryClick(battery.detailedContentDescription) }
+            actions.onBatteryLongClick?.let { onLongClick ->
+                battery.setOnLongClickListener {
+                    onLongClick()
+                    true
                 }
             }
 
-            val showFlashlight = !hiddenItems.flashlight && flashlight.isSupported()
+            val showFlashlight = TopBarItem.FLASHLIGHT !in hiddenItems && flashlight.isSupported()
             flashlight.isVisible = showFlashlight
             if (showFlashlight) {
                 flashlight.bind(lifecycleOwner, actions::requestCameraPermission)
             }
 
-            val showSound = !hiddenItems.sound && sound.isSupported()
+            val showSound = TopBarItem.SOUND !in hiddenItems && sound.isSupported()
             sound.isVisible = showSound
             if (showSound) {
                 sound.bind(lifecycleOwner)
             }
 
-            val showNotifications = !hiddenItems.notifications
-            notifications.isVisible = showNotifications
-            if (showNotifications) {
-                notifications.bind(lifecycleOwner)
-                notifications.setOnClickListener { actions.onNotificationsClick() }
-            }
+            notifications.bind(lifecycleOwner)
+            notifications.setOnClickListener { actions.onNotificationsClick() }
         }
 
         private companion object {

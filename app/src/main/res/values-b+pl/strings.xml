@@ -93,6 +93,8 @@
     <string name="settings_home_phone_number_desc_on">Widoczny na ekranie głównym</string>
     <string name="settings_home_phone_number_desc_off">Ukryty na ekranie głównym</string>
     <string name="settings_home_phone_number_hint">Numer telefonu</string>
+    <string name="settings_home_top_bar_icons_title">Ikony na górnym pasku</string>
+    <string name="settings_home_top_bar_icons_desc">Odznacz wybrane, aby je ukryć</string>
     <string name="settings_home_customize_buttons_title">Dostosuj przyciski ekranu głównego</string>
     <string name="settings_home_customize_buttons_desc">Wybierz przycisk na podglądzie, aby przypisać własną akcję</string>
 
@@ -323,6 +325,7 @@
     <string name="no_app_was_found">Nie znaleziono aplikacji!</string>
     <string name="alarm">Alarm</string>
     <string name="no_new_notifications">Brak nowych powiadomień</string>
+    <string name="sound_mode">Tryb dźwięku</string>
     <string name="sound">Dźwięk</string>
     <string name="mute">Wycisz</string>
     <string name="vibrate">Wibracje</string>
@@ -453,6 +456,7 @@
     <string name="battery_time_h_m_tts">%1$d godzin i %2$d minut</string>
     <string name="battery_time_m_tts">%1$d minut</string>
     <string name="battery_unavailable">Bateria. Status nieznany.</string>
+    <string name="flashlight">Latarka</string>
     <string name="flashlight_off">Latarka. Wyłączona.</string>
     <string name="flashlight_on">Latarka. Włączona.</string>
     <string name="notifications_accessibility_none">Powiadomienia. Brak.</string>
