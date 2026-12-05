@@ -34,5 +34,6 @@ val CREDITS =
         Credit(R.string.credit_name_sl, R.string.credit_task_sl),
         Credit(R.string.credit_name_sv, R.string.credit_task_sv),
         Credit(R.string.credit_name_tr, R.string.credit_task_tr),
-        Credit(R.string.credit_name_zh, R.string.credit_task_zh)
+        Credit(R.string.credit_name_zh, R.string.credit_task_zh),
+        Credit(R.string.credit_name_gl, R.string.credit_task_gl)
     )

@@ -27,6 +27,7 @@ If you encounter any problems, please [open an issue](https://github.com/DamianK
 - [Estonian](https://github.com/DamianKuzmiak/BaldPhoneNeo/blob/master/app/src/main/res/values-b+et/strings.xml)
 - [Finnish](https://github.com/DamianKuzmiak/BaldPhoneNeo/blob/master/app/src/main/res/values-b+fi/strings.xml)
 - [French](https://github.com/DamianKuzmiak/BaldPhoneNeo/blob/master/app/src/main/res/values-b+fr/strings.xml) - translated by [Primokorn](https://github.com/Primokorn)
+- [Galician](https://github.com/DamianKuzmiak/BaldPhoneNeo/blob/master/app/src/main/res/values-b+gl/strings.xml) - translated by [samisies-lang](https://github.com/samisies-lang)
 - [Georgian](https://github.com/DamianKuzmiak/BaldPhoneNeo/blob/master/app/src/main/res/values-b+ka/strings.xml)
 - [German](https://github.com/DamianKuzmiak/BaldPhoneNeo/blob/master/app/src/main/res/values-b+de/strings.xml) - translated by [Caibot](https://github.com/Caibot)
 - [Greek](https://github.com/DamianKuzmiak/BaldPhoneNeo/blob/master/app/src/main/res/values-b+el/strings.xml) - translated by Zafeiris Ganas

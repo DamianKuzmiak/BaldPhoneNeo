@@ -1,0 +1,486 @@
+<resources>
+    <!-- Wizard -->
+    <string name="onb_welcome_title">Benvida!</string>
+    <string name="onb_welcome_subtitle">Imos deixalo todo listo en&#160;poucos pasos.</string>
+    <string name="onb_action_skip_all">Agora non</string>
+    <string name="onb_action_start_setup">Comezar</string>
+    <string name="onb_permissions_done">✓ Todos os permisos concedidos</string>
+
+    <string name="about">Acerca de</string>
+    <string name="accessibility_level">Nivel de accesibilidade</string>
+    <string name="accessibility_settings">Accesibilidade</string>
+    <string name="accidental_touches">Protección contra toques</string>
+    <string name="accidental_touches_settings_subtext">Esta protección evita toques cando o teléfono está tapado. Se che dá problemas, podes desactivala.</string>
+    <string name="pocket_mode_guard_title">Protección contra toques sen querer.</string>
+    <string name="pocket_mode_guard_subtitle">A pantalla bloqueouse un momento.</string>
+    <string name="pocket_mode_guard_instruction">Destapa a parte de arriba do teléfono para desbloquear a pantalla.</string>
+    <string name="acknowledgments">Agradecementos</string>
+    <string name="action_close">Pechar</string>
+    <string name="action_dismiss">Descartar</string>
+    <string name="action_go_to_settings">Ir aos axustes</string>
+    <string name="action_pin_to_home">Na pantalla de inicio</string>
+    <string name="action_toggle_favorite">En favoritos</string>
+    <string name="add_alarm">Engadir alarma</string>
+    <string name="add_alarm_quickly">Engadir temporizador</string>
+    <string name="add_contact">Engadir contacto</string>
+    <string name="add_new_contact">Engadir contacto novo</string>
+    <string name="add_emergency_contact">Engadir</string>
+    <string name="add_pill">Engadir pastilla</string>
+    <string name="add_shortcut">Engadir atallo</string>
+    <string name="add_as_an_emergency_contact">Queres engadir a %s como contacto de emerxencia SOS?</string>
+    <string name="address">Enderezo</string>
+    <string name="advanced_options">Opcións avanzadas</string>
+    <string name="afternoon">Tarde</string>
+    <string name="airplane_mode">Modo avión</string>
+    <string name="alarm_name">Nome da alarma</string>
+    <string name="alarm_volume">Volume da alarma</string>
+    <string name="alarm_volume_subtext">Escolle o volume das alarmas.\nO volume sobe de esquerda a dereita.</string>
+    <string name="alarms">Alarmas</string>
+
+    <string name="alarms_repeats_every">A alarma repítese cada</string>
+    <string name="all_alarms">Todas as alarmas</string>
+    <string name="allow">Permitir</string>
+    <string name="already_setted">Xa está posto!\nToca aquí para cambiar a el.</string>
+    <string name="an_error_has_occurred">Produciuse un erro!</string>
+
+    <string name="app_info">Información da aplicación</string>
+    <string name="apps">Aplicacións</string>
+    <string name="are_you_sure_you_want_to_delete___">Seguro que queres borrar %s?</string>
+    <string name="assistant">Asistente</string>
+    <string name="at_least_one_day_must_be_selected">Hai que escoller polo menos un día!</string>
+    <string name="backspace">borrar</string>
+    <string name="blocked">Bloqueada</string>
+    <string name="bluetooth">Bluetooth</string>
+
+    <string name="call">Chamar</string>
+    <string name="call_log">Chamadas:</string>
+    <string name="call_dialog_title">Chamar?</string>
+    <string name="call_dialog_confirm">Chamar agora</string>
+
+    <string name="settings_calls_section">Chamadas</string>
+    <string name="settings_calls_confirm_calls_title">Confirmar antes de chamar</string>
+    <string name="settings_calls_confirm_calls_desc_on">Preguntarache antes de comezar a chamada</string>
+    <string name="settings_calls_confirm_calls_desc_off">Chama ao momento, sen preguntar</string>
+    <string name="settings_calls_dual_sim_desc_on">Antes de cada chamada poderás escoller a SIM</string>
+    <string name="settings_calls_dual_sim_desc_off">Usarase sempre a SIM principal</string>
+    <string name="settings_home_phone_number_title">Mostrar o meu número</string>
+    <string name="settings_home_phone_number_desc_on">Aparece na pantalla de inicio</string>
+    <string name="settings_home_phone_number_desc_off">Non aparece na pantalla de inicio</string>
+    <string name="settings_home_phone_number_hint">Número de teléfono</string>
+    <string name="settings_home_top_bar_icons_title">Iconas da barra superior</string>
+    <string name="settings_home_top_bar_icons_desc">Desmarca as iconas que queiras agochar</string>
+    <string name="settings_home_customize_buttons_title">Personalizar os botóns de inicio</string>
+    <string name="settings_home_customize_buttons_desc">Toca un botón na vista previa para escoller o que abre</string>
+
+    <string name="camera">Cámara</string>
+    <string name="cancel">Cancelar</string>
+    <string name="change_pills_time">Cambiar hora das pastillas</string>
+    <string name="choose_friday">Ven</string>
+    <string name="choose_monday">Lun</string>
+    <string name="choose_saturday">Sáb</string>
+    <string name="choose_sunday">Dom</string>
+    <string name="choose_thursday">Xov</string>
+    <string name="choose_tuesday">Mar</string>
+    <string name="choose_wednesday">Mér</string>
+    <string name="combine_duplicated_calls">Xuntar chamadas iguais</string>
+    <string name="coming_soon">Moi pronto!</string>
+    <string name="connection_settings">Conexións</string>
+
+    <string name="contact_added_to_favorites">Contacto engadido a favoritos</string>
+    <string name="contact_added_to_home">Contacto engadido á pantalla de inicio</string>
+    <string name="contact_details">Contacto</string>
+    <string name="contact_has_no_phone_number">%s non ten número de teléfono</string>
+    <string name="contact_must_has_name">O contacto ten que ter un nome</string>
+    <string name="contact_not_created">Non se creou o contacto</string>
+    <string name="contact_not_deleted">Non se puido borrar o contacto</string>
+    <string name="contact_not_updated">Non se puido gardar o contacto</string>
+    <string name="contact_removed_from_favorites">Contacto quitado de favoritos</string>
+    <string name="contact_removed_from_home">Contacto quitado da pantalla de inicio</string>
+    <string name="contacts">Contactos</string>
+
+    <string name="search_contact">Buscar contacto polo nome</string>
+    <string name="copied_to_clipboard">Copiado</string>
+    <string name="crash">Algo saíu mal.\nReiniciando nuns segundos…</string>
+    <string name="current_time">Hora actual</string>
+    <string name="dark">Escuro</string>
+    <string name="delete">Borrar</string>
+    <string name="delete___">Borrar %s?</string>
+    <string name="dialog_delete_media_message">Borrarase do teléfono: %s.</string>
+    <string name="delete_all_alarms">Borrar todas as alarmas</string>
+    <string name="dialer">Marcador</string>
+
+    <string name="dialog_delete_contact_title">Borrar este contacto?</string>
+    <string name="dialog_delete_contact_message">%1$s borrarase dos teus contactos.</string>
+    <string name="dialog_delete_contact_confirm">Borrar</string>
+    <string name="dialog_delete_contact_cancel">Cancelar</string>
+
+    <string name="display_settings">Pantalla e aparencia</string>
+    <string name="done">Feito</string>
+    <string name="down">Abaixo</string>
+    <string name="edit">Editar</string>
+    <string name="enter">Intro</string>
+    <string name="evening">Noite</string>
+    <string name="example_of_different_text_sizes">"Exemplo de tamaños de letra.\nDebe lerse ben e caber enteiro."</string>
+    <string name="favorites">Favoritos</string>
+
+    <string name="feedback">Opinións e axuda</string>
+    <string name="feedback_advanced">Avanzado</string>
+    <string name="feedback_cannot_be_empty">Escribe a túa mensaxe antes de enviala.</string>
+    <string name="feedback_choose_email_app">Escolle unha aplicación de correo</string>
+    <string name="feedback_email_subject">Opinión sobre %s</string>
+    <string name="feedback_hint">Escribe aquí a túa mensaxe…</string>
+    <string name="feedback_no_email_app_found">Non hai ningunha aplicación para enviar correo.</string>
+    <string name="feedback_send">Enviar correo</string>
+    <string name="feedback_subtitle">Dinos que opinas ou avisa dun problema para mellorar BaldPhone Neo.</string>
+    <string name="feedback_include_info">Incluír datos técnicos (recomendado)</string>
+
+    <string name="first_please_select_how_you_want_to_interact_with_buttons">Escolle o nivel de accesibilidade que prefiras.</string>
+    <string name="font_size">Tamaño da letra</string>
+    <string name="friday">Venres</string>
+    <string name="have_hard_time_using_the_phone_s_keyboard_use_baldphone_s_big_keyboard_instead">Cústache usar o teclado do teléfono?\nProba o teclado GRANDE de BaldPhone!</string>
+    <string name="hide">Ocultar</string>
+    <string name="high_level">Nivel alto</string>
+    <string name="hour">Hora</string>
+    <string name="huge">Moi grande</string>
+    <string name="internet">Internet</string>
+    <string name="invoked_in">Usado en:</string>
+    <string name="it_s_highly_recommended_to_use_baldphone_s_home_screen_as_the_default_home_launcher">Recomendámosche moito poñer BaldPhone como pantalla de inicio principal.</string>
+    <string name="language">Idioma</string>
+    <string name="follow_system_language">Igual que o teléfono</string>
+    <string name="large">Grande</string>
+    <string name="left_handed">Zurda</string>
+    <string name="light">Claro</string>
+    <string name="location">Localización</string>
+    <string name="emergency_services">Emerxencias</string>
+    <string name="mail">Correo</string>
+    <string name="maps">Mapas</string>
+
+    <string name="medium">Mediano</string>
+    <string name="medium_level">Nivel medio</string>
+    <string name="message">Mensaxe</string>
+    <string name="messages">Mensaxes</string>
+    <string name="minute">Minuto</string>
+    <string name="minutes">Minutos</string>
+    <string name="missed">Perdida</string>
+
+    <string name="monday">Luns</string>
+    <string name="morning">Mañá</string>
+    <string name="named__">chamada</string>
+    <string name="new_alarm___was_created">creouse a alarma nova %s!</string>
+    <string name="nfc">NFC</string>
+    <string name="no">Non</string>
+    <string name="note">Nota</string>
+    <string name="notes">Notas</string>
+    <string name="notes_settings">Notas</string>
+    <string name="notes_settings_subtext">Mostrar ou ocultar a páxina de Notas na pantalla de inicio.</string>
+    <string name="notifications">Avisos</string>
+
+    <string name="of">de</string>
+    <string name="off">Apagado</string>
+    <string name="ok">Aceptar</string>
+    <string name="on">Acendido</string>
+    <string name="only_once">Só unha vez</string>
+    <string name="open">Abrir</string>
+    <string name="outgoing">Feita</string>
+    <string name="page">Páxina</string>
+    <string name="permissions_part">Permisos</string>
+    <string name="personalization_settings">Personalizar</string>
+    <string name="photo">Foto</string>
+    <string name="photos">Fotos</string>
+    <string name="photos_and_videos">Fotos e vídeos</string>
+    <string name="pill_added">Pastilla engadida</string>
+    <string name="pill_name">Nome da pastilla</string>
+    <string name="pills">Pastillas</string>
+    <string name="press_back_again_to_exit">Preme Atrás outra vez para saír</string>
+    <string name="press_longer">Preme máis tempo!</string>
+    <string name="timer">Temporizador</string>
+    <string name="received">Recibida</string>
+    <string name="recent">Recentes</string>
+    <string name="recent_calls">Chamadas recentes</string>
+    <string name="regular_level">Nivel normal</string>
+
+    <string name="remove_shortcut">Quitar atallo</string>
+    <string name="removed_all_alarms">Borráronse todas as alarmas!</string>
+    <string name="repeats_every_day">Todos os días</string>
+    <string name="right_handed">Destra</string>
+
+    <string name="saturday">Sábado</string>
+    <string name="save">Gardar</string>
+    <string name="send">Enviar</string>
+    <string name="set_home_screen">Pantalla de inicio</string>
+    <string name="set_keyboard">Escoller teclado</string>
+    <string name="setting_does_not_exist">Este axuste non existe</string>
+    <string name="settings">Axustes</string>
+    <string name="neo_settings">Axustes de Neo</string>
+    <string name="settings_system">Máis opcións</string>
+    <string name="share">Compartir</string>
+    <string name="share_actual_text">Ola! Estou usando unha aplicación chamada “BaldPhone” que fai o teléfono moito máis doado de usar.\nÉ de balde. Mira:\nhttps://baldphone.com
+    </string>
+    <string name="share_bald_phone_subtext">Coñeces a alguén a quen lle podería vir ben BaldPhone?\nCompárteo con el!</string>
+    <string name="share_baldphone">Compartir BaldPhone</string>
+    <string name="share_via_app">Compartir cunha aplicación</string>
+    <string name="shift">maiúsc.</string>
+    <string name="show">Mostrar</string>
+    <string name="small">Pequeno</string>
+    <string name="snooze">Adiar</string>
+    <string name="sos">SOS</string>
+    <string name="speak">Falar</string>
+    <string name="speech_to_text">Ditar</string>
+    <string name="strong_hand">Man habitual</string>
+    <string name="strong_hand_subtext">Escolle a man que máis usas para axustar a pantalla.</string>
+    <string name="submit">enviar</string>
+    <string name="sunday">Domingo</string>
+    <string name="technical_information">Información técnica</string>
+    <string name="theme_settings">Tema</string>
+    <string name="theme_settings_subtext">Escolle un tema</string>
+    <string name="theme_system_default">Igual que o teléfono</string>
+
+    <string name="thursday">Xoves</string>
+    <string name="time_changer">Cambiar hora das pastillas</string>
+    <string name="tiny">Moi pequeno</string>
+    <string name="to___days_and___hours_from_now">para dentro de %1$d días e %2$d horas</string>
+    <string name="to___hours_and___minutes_from_now">para dentro de %1$d horas e %2$d minutos</string>
+    <string name="to___minuets_from_now">para dentro de %d minutos</string>
+    <string name="today">Hoxe</string>
+    <string name="now">Agora</string>
+    <plurals name="relative_minutes_ago">
+        <item quantity="one">hai 1 minuto</item>
+        <item quantity="other">hai %d minutos</item>
+    </plurals>
+    <plurals name="relative_hours_ago">
+        <item quantity="one">hai 1 hora</item>
+        <item quantity="other">hai %d horas</item>
+    </plurals>
+    <string name="took">Tomada!</string>
+    <string name="tuesday">Martes</string>
+    <string name="uninstall">Desinstalar</string>
+    <string name="up">Arriba</string>
+    <string name="video">Vídeo</string>
+    <string name="video_tutorials">Vídeos de axuda</string>
+    <string name="videos">Vídeos</string>
+
+    <string name="voice_mail">Buzón de voz</string>
+    <string name="wednesday">Mércores</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="wifi">Wifi</string>
+    <string name="will_repeat_only_once">só soará unha vez!</string>
+    <string name="write">Escribir</string>
+    <string name="yes">Si</string>
+    <string name="yesterday">Onte</string>
+    <string name="nothing">Nada</string>
+    <string name="no_contacts_found">Non hai contactos</string>
+    <string name="no_alarms">Non hai alarmas\nCrea unha premendo en\n\"Engadir alarma\"\nou\n\"Engadir temporizador\"</string>
+    <string name="no_pills">Non hai pastillas\nCrea unha premendo en\n\"Engadir pastilla\"</string>
+    <string name="clear_all_notifications">Borrar todos os avisos</string>
+    <string name="what_s_new">Novidades</string>
+    <string name="what_do_you_want_to_do_with___">Que queres facer con %s?</string>
+    <string name="crash_reports">Informes de erros</string>
+
+    <string name="dialog_home_slot_title">Acción do botón</string>
+    <string name="dialog_home_slot_message">Escolle o que debe abrir este botón.</string>
+    <string name="dialog_home_slot_option_custom">Escoller aplicación</string>
+    <string name="dialog_home_slot_option_default">%1$s (predeterminado)</string>
+
+    <string name="empty">Baleiro</string>
+    <string name="unknown">Descoñecido</string>
+    <string name="no_app_was_found">Non se atopou ningunha aplicación!</string>
+    <string name="alarm">Alarma</string>
+    <string name="no_new_notifications">Non hai avisos novos</string>
+    <string name="sound_mode">Modo de son</string>
+    <string name="sound">Son</string>
+    <string name="mute">Silencio</string>
+    <string name="vibrate">Vibrar</string>
+    <string name="your_phone_doesnt_have_assistant_installed">O teu teléfono non ten ningún asistente instalado.</string>
+
+    <string name="status_bar_settings">Barra de estado</string>
+    <string name="status_bar_settings_subtext">Onde queres ver a barra de estado?</string>
+    <string name="only_home_screen">Só na pantalla de inicio</string>
+    <string name="nowhere">En ningures</string>
+    <string name="everywhere">En todas partes</string>
+
+    <string name="choose_language_for_keyboard">Escoller idioma</string>
+    <string name="hebrew">Hebreo</string>
+    <string name="english">Inglés</string>
+
+    <string name="search">Buscar</string>
+    <string name="next">Seguinte</string>
+    <string name="go">Ir</string>
+
+    <string name="dialer_sounds">Sons do marcador</string>
+    <string name="dialer_sounds_subtext">Escolle se queres oír sons ao marcar.</string>
+    <string name="low_battery_alert">Aviso de batería baixa</string>
+
+    <!-- Permissions General UI -->
+    <string name="grant_all_permissions">Dar todos os permisos</string>
+    <string name="banner_home_enable_features_cta">Toca aquí para activalo todo</string>
+    <string name="mandatory_badge">Necesario</string>
+    <string name="grant_contacts_permission">Dar permiso para os contactos</string>
+    <string name="perm_activity_header">Para funcionar ben, a aplicación precisa algúns permisos:</string>
+    <string name="dialog_message_permission_settings">Nos axustes da aplicación, vai a Permisos e dá todos os que fan falta.</string>
+    <string name="grant_permission_for">Dar permiso para:\n%s</string>
+
+    <!-- Runtime Permissions -->
+    <string name="permission_call_phone_title">Chamadas</string>
+    <string name="permission_call_phone_description">Permite chamar directamente desde a aplicación.</string>
+    <string name="permission_camera_title">Cámara</string>
+    <string name="permission_camera_description">Permite usar a luz da cámara como lanterna.</string>
+    <string name="permission_contacts_title">Contactos</string>
+    <string name="permission_contacts_description">Permite ver e editar os teus contactos.</string>
+    <string name="permission_phone_title">Teléfono e chamadas</string>
+    <string name="permission_phone_description">Xestiona as chamadas e recoñece os números de emerxencia.</string>
+    <string name="permission_post_notifications_title">Avisos</string>
+    <string name="permission_post_notifications_description">Permite enviar avisos e lembretes importantes.</string>
+    <string name="permission_read_call_log_title">Rexistro de chamadas</string>
+    <string name="permission_read_call_log_description">Permite ver as chamadas recentes.</string>
+    <string name="permission_read_media_title">Fotos e vídeos</string>
+    <string name="permission_read_media_description">Permite ver e gardar fotos e vídeos.</string>
+    <string name="permission_read_phone_state_title">Estado do teléfono</string>
+    <string name="permission_read_phone_state_description">Axuda a xestionar as chamadas e as dúas SIM.</string>
+
+    <!-- Special Permissions -->
+    <string name="permission_accessibility_service_title">Accesibilidade</string>
+    <string name="accessibility_service_description">Permite bloquear a pantalla cun só toque, sen usar os botóns do lado.</string>
+    <string name="permission_dnd_access_title">Acceso a Non molestar</string>
+    <string name="permission_dnd_access_description">Permite pór o teléfono en silencio.</string>
+    <string name="permission_overlay_title">Mostrar sobre outras aplicacións</string>
+    <string name="permission_overlay_description">Permite mostrar lembretes por riba doutras aplicacións.</string>
+    <string name="permission_system_notifications_title">Avisos do teléfono e das aplicacións</string>
+    <string name="permission_system_notifications_description">Permite avisos máis completos e números nas iconas.</string>
+    <string name="permission_write_settings_title">Cambiar axustes do teléfono</string>
+    <string name="permission_write_settings_description">Permite cambiar axustes como o brillo e o tamaño da letra.</string>
+
+    <!-- Notification Service -->
+    <string name="notification_service_label">Avisos fáciles</string>
+    <string name="notification_service_description">Permite avisos máis completos e números nas iconas.</string>
+
+    <!-- Accessibility -->
+    <string name="label_lock_screen_short">Bloquear pantalla</string>
+    <string name="accessibility_permission_check_title">Comprobar permiso de accesibilidade</string>
+    <string name="accessibility_permission_check_message">Reinicia o permiso: apaga o servizo BaldPhone Neo e despois volve acendelo.</string>
+    <string name="dialog_button_not_now">Agora non</string>
+    <string name="dialog_button_enable">Activar nos axustes</string>
+
+    <!-- About -->
+    <string name="about_overview_section">Saber máis</string>
+    <string name="about_tag_line">Unha pantalla de inicio sinxela que xunta chamadas, mensaxes e as cousas de cada día nun só lugar, fácil de usar.</string>
+    <string name="about_version_title">Versión %s</string>
+    <string name="about_source_code">Código fonte</string>
+    <string name="about_support_title">Axuda</string>
+    <string name="about_support_send_feedback">Contacta connosco / informa dun problema</string>
+    <string name="about_credits_title">Créditos</string>
+    <string name="about_credits">Colaboradores e tradutores</string>
+    <string name="about_legal_title">Licenzas e privacidade</string>
+    <string name="about_licenses">Licenzas de código aberto</string>
+    <string name="about_app_license">Licenza da aplicación</string>
+    <string name="about_privacy_policy">Política de privacidade</string>
+
+    <!--For Tests:-->
+    <string name="medication_1">Eltroxin 100</string>
+    <string name="medication_2">Eltroxin 150</string>
+    <string name="private_number">Número privado</string>
+    <string name="swipe_left_or_right">Pasa o dedo á esquerda ou á dereita</string>
+    <string name="press_next_or_back_buton">Preme a frecha de seguinte ou atrás</string>
+    <string name="click_delay">Tempo de pulsación</string>
+    <string name="no_delay">Sen espera</string>
+    <string name="scrolling">Desprazamento</string>
+    <string name="arrows">Frechas</string>
+    <string name="swipe">Pasar o dedo</string>
+    <string name="_long">Longo</string>
+    <string name="_short">Curto</string>
+    <string name="discard">Descartar cambios</string>
+    <string name="discard_changes_title">Descartar cambios?</string>
+    <string name="discard_changes_message">Perderanse os cambios sen gardar.</string>
+    <string name="no_recent_calls">Non hai chamadas recentes</string>
+
+    <string name="edit_home_screen">Editar pantalla de inicio</string>
+    <string name="dual_sim">Dúas SIM</string>
+    <string name="choose_sim">Escoller SIM</string>
+    <string name="choose_sim_subtext">Escolle a SIM coa que queres chamar</string>
+
+    <string-array name="names_for_screenshots">
+        <item>Rosalía de Castro</item>
+        <item>Castelao</item>
+        <item>Manuel Antonio</item>
+        <item>Emilia Pardo Bazán</item>
+        <item>Curros Enríquez</item>
+        <item>Concepción Arenal</item>
+    </string-array>
+
+    <bool name="is_right_to_left">false</bool>
+
+    <string name="t9_key_2">abc</string>
+    <string name="t9_key_3">def</string>
+    <string name="t9_key_4">ghi</string>
+    <string name="t9_key_5">jkl</string>
+    <string name="t9_key_6">mno</string>
+    <string name="t9_key_7">pqrs</string>
+    <string name="t9_key_8">tuv</string>
+    <string name="t9_key_9">wxyz</string>
+
+    <!-- Content descriptions -->
+    <string name="battery_charging">%1$d%%. Cargando.</string>
+    <string name="battery_charging_with_time">%1$d%%. Cargando. Faltan %2$s para encher.</string>
+    <string name="battery_full">Batería chea.</string>
+    <string name="battery_remaining">Batería. %1$d%%.</string>
+    <string name="battery_time_h_m_tts">%1$d horas e %2$d minutos</string>
+    <string name="battery_time_m_tts">%1$d minutos</string>
+    <string name="battery_unavailable">Batería. Estado descoñecido.</string>
+    <string name="flashlight">Lanterna</string>
+    <string name="flashlight_off">Lanterna. Apagada.</string>
+    <string name="flashlight_on">Lanterna. Acendida.</string>
+    <string name="sound_mode_mute">Son. Silencio.</string>
+    <string name="sound_mode_normal">Son. Normal.</string>
+    <string name="sound_mode_vibrate">Son. Vibración.</string>
+    <string name="notifications_accessibility_none">Avisos. Ningún.</string>
+    <plurals name="notifications_accessibility_plural">
+        <item quantity="one">Avisos. Un novo.</item>
+        <item quantity="other">Avisos. %d novos.</item>
+    </plurals>
+
+    <string name="content_desc_gallery_photo_thumbnail">Miniatura de foto</string>
+    <string name="content_desc_gallery_video_thumbnail">Miniatura de vídeo</string>
+
+    <!-- Sound mode messages (Toasts) -->
+    <string name="toast_mode_normal">Son ACENDIDO. Oirás as chamadas e os avisos.</string>
+    <string name="toast_mode_vibrate">Só vibración. O teléfono non soará.</string>
+    <string name="toast_mode_silent">Silencio total. Nin sons nin vibración.</string>
+
+    <!-- Add / Edit contact -->
+    <string name="add_photo">Engadir foto</string>
+    <string name="edit_contact">Editar contacto</string>
+    <string name="edit_in_contacts_app">Editar na app de Contactos</string>
+    <string name="first_name">Nome</string>
+    <string name="last_name">Apelidos</string>
+    <string name="phone_number">Número de teléfono</string>
+    <string name="phone_number_optional">Segundo número de teléfono</string>
+    <string name="remove_photo">Quitar foto</string>
+
+    <!-- Credits tasks -->
+    <string name="credit_task_uriah">Por crear as bases deste proxecto</string>
+    <string name="credit_task_ido_sharon">O probador máis antigo e que máis axudou, asesor gráfico</string>
+    <string name="credit_task_nadav">O logotipo tan bonito</string>
+    <string name="credit_task_cs">A tradución ao checo</string>
+    <string name="credit_task_de">A tradución ao alemán</string>
+    <string name="credit_task_el">A tradución ao grego</string>
+    <string name="credit_task_es">A tradución ao castelán</string>
+    <string name="credit_task_fr">A tradución ao francés</string>
+    <string name="credit_task_gl">A tradución ao galego</string>
+    <string name="credit_task_id">A tradución ao indonesio</string>
+    <string name="credit_task_it">A tradución ao italiano</string>
+    <string name="credit_task_ka">A tradución ao xeorxiano</string>
+    <string name="credit_task_ko">A tradución ao coreano</string>
+    <string name="credit_task_pl">A tradución ao polaco</string>
+    <string name="credit_task_pt">A tradución ao portugués</string>
+    <string name="credit_task_pt_br">A tradución ao portugués do Brasil</string>
+    <string name="credit_task_ro">A tradución ao romanés</string>
+    <string name="credit_task_ru">A tradución ao ruso</string>
+    <string name="credit_task_sl">A tradución ao esloveno</string>
+    <string name="credit_task_sv">A tradución ao sueco</string>
+    <string name="credit_task_tr">A tradución ao turco</string>
+    <string name="credit_task_zh">A tradución ao chinés</string>
+
+    <!-- Legacy Android notice: temporary, remove together with the minSdk 23 bump. -->
+    <string name="dialog_legacy_title">Fin da compatibilidade con Android 5!</string>
+    <string name="dialog_legacy_message">A partir de 2027, as novas versións de BaldPhone Neo só estarán dispoñibles para Android 6 ou posterior.\nA túa versión actual seguirá funcionando no teu dispositivo, pero xa non poderás instalar actualizacións futuras.</string>
+    <string name="dialog_legacy_confirm">Entendo</string>
+</resources>
