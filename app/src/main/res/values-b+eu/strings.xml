@@ -216,14 +216,6 @@ letra-tipoaren tamaina eta distira aldatzeko.</string>
     <string name="videos">Bideo tutorialak</string>
     <string name="choose_sim">Aukeratu sima</string>
     <string name="choose_sim_subtext">Aukeratu zein sim erabili nahi duzun deia egiteko</string>
-    <string-array name="names_for_screenshots">
-        <item>The Godfather</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
 
     <bool name="is_right_to_left">false</bool>
 

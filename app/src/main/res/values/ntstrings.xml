@@ -51,13 +51,4 @@
     <string name="credit_name_sv" translatable="false">Patrik Bogren</string>
     <string name="credit_name_tr" translatable="false">Samii571</string>
     <string name="credit_name_zh" translatable="false">thomassth</string>
-
-    <string-array name="phone_numbers_for_tests">
-        <item>783–412–4475</item>
-        <item>(879)507–6254</item>
-        <item>+1–202–555–0120</item>
-        <item>(479)220–1841</item>
-        <item>+1–306–585–0196</item>
-        <item>(229)230–1751</item>
-    </string-array>
 </resources>

@@ -331,16 +331,6 @@
     <string name="appear_on_top">出现在顶部</string>
     <string name="appear_on_top_subtext">在新版本的安卓系统上需要此权限，以便在屏幕处于关闭状态时显示警报和提醒</string>
 
-
-    <string-array name="names_for_screenshots">
-        <item>教父</item>
-        <item>亞伯拉罕·林肯</item>
-        <item>保羅·麥卡尼</item>
-        <item>提利昂·蘭尼斯特</item>
-        <item>巨石強森</item>
-        <item>小羅拔·唐尼</item>
-    </string-array>
-
     <bool name="is_right_to_left">false</bool>
 
 </resources>

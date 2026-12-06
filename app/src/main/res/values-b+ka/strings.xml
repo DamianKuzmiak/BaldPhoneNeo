@@ -323,14 +323,6 @@
     <string name="choose_sim">აირჩიეთ სიმ ბარათი</string>
     <string name="choose_sim_subtext">აირჩიეთ სიმ ბარათი,რომლიდანაც გსურთ დარეკვა</string>
     <string name="website">ვებსაიტი</string>
-    <string-array name="names_for_screenshots">
-        <item>რიჩარდ მეთიუ სტოლმანი</item>
-        <item>ლინუს ტორვალდსი</item>
-        <item>ბილ გეიტსი</item>
-        <item>სტივენ ვულფი</item>
-        <item>ცოტნე დადიანი</item>
-        <item>ფარსმან სპარსი</item>
-    </string-array>
 
     <bool name="is_right_to_left">false</bool>
 

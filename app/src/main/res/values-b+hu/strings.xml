@@ -320,14 +320,6 @@ https://baldphone.com</string>
     <string name="show_options">Lehetőségek megjelenítése</string>
     <string name="choose_sim">SIM választása</string>
     <string name="choose_sim_subtext">Válaszd ki melyik SIM kártyáról akarsz hívni.</string>
-    <string-array name="names_for_screenshots">
-        <item>Keresztapa</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
 
     <bool name="is_right_to_left">false</bool>
 

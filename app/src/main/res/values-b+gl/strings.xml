@@ -397,15 +397,6 @@
     <string name="choose_sim">Escoller SIM</string>
     <string name="choose_sim_subtext">Escolle a SIM coa que queres chamar</string>
 
-    <string-array name="names_for_screenshots">
-        <item>Rosalía de Castro</item>
-        <item>Castelao</item>
-        <item>Manuel Antonio</item>
-        <item>Emilia Pardo Bazán</item>
-        <item>Curros Enríquez</item>
-        <item>Concepción Arenal</item>
-    </string-array>
-
     <bool name="is_right_to_left">false</bool>
 
     <string name="t9_key_2">abc</string>

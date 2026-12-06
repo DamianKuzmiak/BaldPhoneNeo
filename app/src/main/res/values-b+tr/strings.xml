@@ -319,16 +319,6 @@
     <string name="no_recent_calls">Yeni çağrı yok</string>
     <string name="edit_home_screen">Ana sayfayı düzenle</string>
 
-
-    <string-array name="names_for_screenshots">
-        <item>The Godfather</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
-
     <bool name="is_right_to_left">false</bool>
 
 </resources>

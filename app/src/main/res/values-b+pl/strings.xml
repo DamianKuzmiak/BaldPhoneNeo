@@ -434,15 +434,9 @@
     <string name="discard_changes_message">Niezapisane zmiany zostaną utracone.</string>
     <string name="no_recent_calls">Brak ostatnich połączeń</string>
     <string name="edit_home_screen">Edytuj ekran główny</string>
-    <string-array name="names_for_screenshots">
-        <item>The Godfather</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
+
     <bool name="is_right_to_left">false</bool>
+
     <string name="choose_sim">Wybierz kartę SIM</string>
     <string name="dual_sim">Dwie karty SIM</string>
     <string name="choose_sim_subtext">Wybierz kartę SIM do rozmowy</string>

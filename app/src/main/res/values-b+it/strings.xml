@@ -466,15 +466,6 @@
 
     <string name="get_involved">Partecipa</string>
 
-    <string-array name="names_for_screenshots">
-        <item>The Godfather</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
-
     <bool name="is_right_to_left">false</bool>
 
     <string name="t9_key_2">abc</string>

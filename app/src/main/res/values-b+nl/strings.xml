@@ -331,16 +331,6 @@ Deel het met hen!\"</string>
     <string name="appear_on_top">Bovenaan tonen</string>
     <string name="appear_on_top_subtext">Deze bevoegdheid is vereist op de nieuwe versie van Android om alarmen en herinneringen weer te geven wanneer het scherm uit staat.</string>
 
-
-    <string-array name="names_for_screenshots">
-        <item>De Peetvader</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
-
     <bool name="is_right_to_left">false</bool>
 
     <string name="flashlight">Zaklamp</string>

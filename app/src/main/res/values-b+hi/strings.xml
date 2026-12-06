@@ -339,16 +339,6 @@
     <string name="appear_on_top">शीर्ष पर दिखाई दें</string>
     <string name="appear_on_top_subtext">स्क्रीन बंद होने पर अलार्म और रिमाइंडर दिखाने के लिए एंड्रॉइड के नए संस्करण पर यह अनुमति आवश्यक है</string>
 
-
-    <string-array name="names_for_screenshots">
-        <item>The Godfather</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
-
     <bool name="is_right_to_left">false</bool>
 
 </resources>

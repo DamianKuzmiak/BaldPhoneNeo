@@ -9,10 +9,3 @@ local.properties
 # Gradle
 .gradle/
 /build/
-
-# Kotlin
-.kotlin/
-
-# Generated files and artifacts
-/captures/
-/screenshots/

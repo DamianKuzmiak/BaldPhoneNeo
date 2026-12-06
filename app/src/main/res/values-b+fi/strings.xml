@@ -339,16 +339,6 @@ ja muuttaa kirkkautta.</string>
     <string name="appear_on_top">Näkyy ylhäällä</string>
     <string name="appear_on_top_subtext">Tätä lupaa tarvitaan uudelle Android-versiolle, jotta hälytykset ja muistutukset voidaan näyttää, kun näyttö on suljettu</string>
 
-
-    <string-array name="names_for_screenshots">
-        <item>The Godfather</item>
-        <item>Abraham Lincoln</item>
-        <item>Paul McCartney</item>
-        <item>Tyrion Lannister</item>
-        <item>The Rock</item>
-        <item>Robert Downey Jr.</item>
-    </string-array>
-
     <bool name="is_right_to_left">false</bool>
 
 </resources>
