@@ -7,10 +7,18 @@
     android:padding="16dp"
     android:paddingTop="8dp">
 
+    <app.baldphone.neo.settings.views.SettingsButtonView
+        android:id="@+id/bt_accessibility_level"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardDescription="@string/settings_accessibility_level_desc"
+        app:cardTitle="@string/accessibility_level" />
+
     <app.baldphone.neo.settings.views.SettingsSwitchButtonView
         android:id="@+id/bt_accidental_touches"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         app:switchDescriptionOff="@string/settings_accessibility_touch_guard_desc_off"
         app:switchDescriptionOn="@string/settings_accessibility_touch_guard_desc_on"
         app:switchTitle="@string/settings_accessibility_touch_guard_title" />

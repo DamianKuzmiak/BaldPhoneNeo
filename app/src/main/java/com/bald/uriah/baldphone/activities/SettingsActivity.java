@@ -50,7 +50,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import app.baldphone.neo.core.assisttouch.ViewExtensionsKt;
-import app.baldphone.neo.data.AccessibilityLevel;
 import app.baldphone.neo.data.Prefs;
 import app.baldphone.neo.extensions.ViewExtensions;
 import app.baldphone.neo.utils.HomeAppUtils;
@@ -81,9 +80,8 @@ public class SettingsActivity extends BaldActivity {
     private final Category
             mainCategory = new Category(R.string.settings, R.drawable.settings_on_button, -1),
             connectionCategory = new Category(R.string.connection_settings, R.drawable.wifi_on_button, 0),
-            accessibilityCategory = new Category(R.string.accessibility_settings, R.drawable.accessibility_on_button, 1),
             personalizationCategory = new Category(R.string.personalization_settings, R.drawable.brush_on_button, 3);
-    private final Category[] categoriesArray = new Category[]{mainCategory, connectionCategory, accessibilityCategory, personalizationCategory};
+    private final Category[] categoriesArray = new Category[]{mainCategory, connectionCategory, personalizationCategory};
     private final SparseArray<Category> categorySparseArray;
     private Category currentCategory = mainCategory;
 
@@ -91,7 +89,6 @@ public class SettingsActivity extends BaldActivity {
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor editor;
     private RecyclerView recyclerView;
-    private AccessibilityLevel snapshotAccessibilityLevel;
     private TitleBarView titleBarView;
 
     {
@@ -108,7 +105,6 @@ public class SettingsActivity extends BaldActivity {
 
         setContentView(R.layout.activity_settings);
         sharedPreferences = getSharedPreferences(D.BALD_PREFS, MODE_PRIVATE);
-        snapshotAccessibilityLevel = Prefs.getAccessibilityLevel();
         editor = sharedPreferences.edit();
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -144,13 +140,6 @@ public class SettingsActivity extends BaldActivity {
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
-        if (snapshotAccessibilityLevel != Prefs.getAccessibilityLevel())
-            recreate();
-    }
-
-    @Override
     protected void onStop() {
         super.onStop();
         if (ringtone != null)
@@ -179,7 +168,6 @@ public class SettingsActivity extends BaldActivity {
                         R.drawable.settings_on_button));
 
         mainCategory.add(connectionCategory);
-        mainCategory.add(accessibilityCategory);
         mainCategory.add(personalizationCategory);
 
         mainCategory.add(
@@ -191,12 +179,8 @@ public class SettingsActivity extends BaldActivity {
         mainCategory.add(new RunnableSettingsItem(R.string.advanced_options, v -> startActivity(new Intent(Settings.ACTION_SETTINGS)), R.drawable.settings_on_button));
 
         final SettingsItem keyboard = new RunnableSettingsItem(R.string.set_keyboard, v -> startActivity(new Intent(this, KeyboardChangerActivity.class)), R.drawable.keyboard_on_button);
-        accessibilityCategory.add(keyboard);
-
         personalizationCategory.add(keyboard);
         personalizationCategory.add(new RunnableSettingsItem(R.string.time_changer, v -> startActivity(new Intent(this, PillTimeSetterActivity.class)), R.drawable.pill));
-
-        accessibilityCategory.add(new RunnableSettingsItem(R.string.accessibility_level, v -> startActivity(new Intent(this, AccessibilityLevelChangerActivity.class)), R.drawable.accessibility_on_button));
 
         // The Notes feature is being phased out
         if (Prefs.hasNoteVisibleSetting()) {
@@ -232,7 +216,6 @@ public class SettingsActivity extends BaldActivity {
 
         SettingsItem fontSettingsItem = new RunnableSettingsItem(R.string.font_size, v -> startActivity(new Intent(this, FontChangerActivity.class)), R.drawable.font_on_button);
         personalizationCategory.add(fontSettingsItem);
-        accessibilityCategory.add(fontSettingsItem);
 
         setupAlarmVolume();
 

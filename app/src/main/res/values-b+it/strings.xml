@@ -100,6 +100,7 @@
     <string name="settings_home_customize_buttons_desc">Seleziona un pulsante nell\'anteprima per assegnare un\'azione personalizzata</string>
     <string name="settings_theme_title">Modalità di visualizzazione</string>
     <string name="settings_theme_desc">Scegli uno sfondo chiaro o scuro</string>
+    <string name="settings_accessibility_level_desc">Modifica la gestione di gesti e tocchi</string>
     <string name="settings_accessibility_touch_guard_title">Protezione dai tocchi accidentali</string>
     <string name="settings_accessibility_touch_guard_desc_on">Il telefono ignora i tocchi accidentali quando è in tasca o in borsa.</string>
     <string name="settings_accessibility_touch_guard_desc_off">Il telefono risponde a ogni tocco. Attivala se si comporta da solo quando è in tasca.</string>

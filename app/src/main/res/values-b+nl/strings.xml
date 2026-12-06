@@ -68,6 +68,7 @@
     <string name="settings_home_customize_buttons_desc">Selecteer een knop in het voorbeeld om een aangepaste actie toe te wijzen</string>
     <string name="settings_theme_title">Weergavemodus</string>
     <string name="settings_theme_desc">Wissel tussen een lichte en donkere achtergrond</string>
+    <string name="settings_accessibility_level_desc">Pas aan hoe gebaren en aanrakingen worden verwerkt</string>
 
     <string name="camera">Camera</string>
     <string name="cancel">Annuleren</string>

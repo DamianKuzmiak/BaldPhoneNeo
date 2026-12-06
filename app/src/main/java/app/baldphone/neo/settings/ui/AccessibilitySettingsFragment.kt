@@ -3,22 +3,29 @@
 
 package app.baldphone.neo.settings.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 
 import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.settings.BaseSettingsFragment
+import app.baldphone.neo.settings.views.SettingsButtonView
 import app.baldphone.neo.settings.views.SettingsChoice
 import app.baldphone.neo.settings.views.SettingsChoiceView
 import app.baldphone.neo.settings.views.SettingsSwitchButtonView
 
+import com.bald.uriah.baldphone.activities.AccessibilityLevelChangerActivity
+
 class AccessibilitySettingsFragment : BaseSettingsFragment(R.layout.fragment_accessibility_settings) {
-    override fun onViewCreated(
-        view: View,
-        savedInstanceState: Bundle?
-    ) {
+    private val initialLevel = Prefs.accessibilityLevel
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        view.findViewById<SettingsButtonView>(R.id.bt_accessibility_level).setOnClickListener {
+            startActivity(Intent(requireContext(), AccessibilityLevelChangerActivity::class.java))
+        }
 
         view.findViewById<SettingsSwitchButtonView>(R.id.bt_accidental_touches).apply {
             setChecked(Prefs.useAccidentalGuard)
@@ -28,6 +35,14 @@ class AccessibilitySettingsFragment : BaseSettingsFragment(R.layout.fragment_acc
         }
 
         setupDominantHand(view.findViewById(R.id.choice_strong_hand))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Level is changed in legacy AccessibilityLevelChangerActivity -> recreate to rebuild views.
+        if (initialLevel != Prefs.accessibilityLevel) {
+            requireActivity().recreate()
+        }
     }
 
     private fun setupDominantHand(choiceView: SettingsChoiceView) {

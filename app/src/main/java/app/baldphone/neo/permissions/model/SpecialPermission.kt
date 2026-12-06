@@ -103,7 +103,7 @@ sealed class SpecialPermission(
     data object Accessibility : SpecialPermission(
         titleRes = R.string.permission_accessibility_service_title,
         messageRes = R.string.accessibility_service_description,
-        iconRes = R.drawable.ic_settings_accessibility
+        iconRes = R.drawable.accessibility_on_button
     ) {
         override fun isDeclared(packageInfo: PackageInfo): Boolean {
             val hasService =

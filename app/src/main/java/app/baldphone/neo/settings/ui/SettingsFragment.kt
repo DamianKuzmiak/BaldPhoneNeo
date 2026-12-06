@@ -23,7 +23,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_list) {
         listOf(
             Item(SettingId.Home, R.string.edit_home_screen, R.drawable.home_on_button),
             Item(SettingId.Display, R.string.display_settings, R.drawable.screen_on_button),
-            Item(SettingId.Accessibility, R.string.accessibility_settings, R.drawable.accessibility_on_button),
+            Item(SettingId.Accessibility, R.string.accessibility_settings, R.drawable.ic_settings_accessibility),
             Item(SettingId.Calls, R.string.settings_calls_section, R.drawable.phone_on_button),
             Item(SettingId.System, R.string.settings_system, R.drawable.settings_on_button),
             Item(SettingId.Help, R.string.about, R.drawable.ic_info)

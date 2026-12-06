@@ -89,6 +89,7 @@
     <string name="settings_home_customize_buttons_desc">Select a button in the preview to assign a custom action</string>
     <string name="settings_theme_title">Display mode</string>
     <string name="settings_theme_desc">Switch between a light and dark background</string>
+    <string name="settings_accessibility_level_desc">Adjust how gestures and taps are handled</string>
     <string name="settings_accessibility_touch_guard_title">Accidental touch protection</string>
     <string name="settings_accessibility_touch_guard_desc_on">The phone ignores accidental touches in a pocket or bag.</string>
     <string name="settings_accessibility_touch_guard_desc_off">The phone responds to every touch. Turn on if it acts on its own in your pocket.</string>
