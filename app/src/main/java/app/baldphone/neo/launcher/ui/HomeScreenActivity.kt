@@ -48,6 +48,7 @@ import app.baldphone.neo.settings.ui.SettingsActivity
 import app.baldphone.neo.ui.dialogs.BaldDialog
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
 import app.baldphone.neo.ui.dialogs.showErrorSnackbar
+import app.baldphone.neo.ui.menu.showActionMenu
 import app.baldphone.neo.utils.HomeAppUtils
 import app.baldphone.neo.utils.startActivitySafe
 
@@ -309,6 +310,20 @@ class HomeScreenActivity : BaseActivity() {
 
                     override fun onNotificationsClick() {
                         startActivitySafe(Intent(this@HomeScreenActivity, NotificationsActivity::class.java))
+                    }
+
+                    override fun onShowSettingsMenu(anchor: View) {
+                        showActionMenu(anchor) {
+                            option(iconRes = R.drawable.ic_dashboard_customize, labelRes = R.string.edit_home_screen) {
+                                startActivity(
+                                    Intent(this@HomeScreenActivity, SettingsActivity::class.java)
+                                        .setData("myapp://settings/home".toUri())
+                                )
+                            }
+                            option(iconRes = R.drawable.ic_settings, labelRes = R.string.settings) {
+                                startActivity(Intent(this@HomeScreenActivity, SettingsActivity::class.java))
+                            }
+                        }
                     }
                 }
         )

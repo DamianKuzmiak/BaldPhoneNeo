@@ -16,11 +16,25 @@
 
 <app.baldphone.neo.launcher.ui.topbar.TopBarView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/home_screen_top_bar_background"
     android:elevation="8dp"
-    android:paddingHorizontal="@dimen/home_screen_padding">
+    android:paddingEnd="32dp"
+    tools:ignore="RtlSymmetry">
+
+    <ImageButton
+        android:id="@+id/more"
+        android:layout_width="32dp"
+        android:layout_height="70dp"
+        android:background="@drawable/style_for_buttons_transparent"
+        android:contentDescription="@string/settings"
+        android:src="@drawable/ic_more_vert_fat"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="?attr/bald_decoration_on_background" />
 
     <app.baldphone.neo.launcher.ui.topbar.BatteryIconView
         android:id="@+id/battery"
@@ -32,7 +46,7 @@
         android:padding="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/flash"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/more"
         app:layout_constraintTop_toTopOf="parent" />
 
     <app.baldphone.neo.launcher.ui.topbar.FlashlightButton

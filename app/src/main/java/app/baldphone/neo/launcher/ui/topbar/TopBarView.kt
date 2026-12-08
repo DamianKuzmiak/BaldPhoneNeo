@@ -6,6 +6,7 @@ package app.baldphone.neo.launcher.ui.topbar
 import android.content.Context
 import android.util.AttributeSet
 import android.util.Log
+import android.view.View
 
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
@@ -15,7 +16,7 @@ import app.baldphone.neo.R
 import app.baldphone.neo.launcher.data.TopBarItem
 
 /**
- * Home screen top bar. Owns the battery, flashlight, sound and notifications icons.
+ * Home screen top bar. Owns the more, battery, flashlight, sound and notifications icons.
  */
 class TopBarView
     @JvmOverloads
@@ -36,23 +37,12 @@ class TopBarView
                 get() = null
 
             fun onNotificationsClick()
+
+            fun onShowSettingsMenu(anchor: View)
         }
 
         // The icons do not cancel their collectors, so a second bind() would duplicate them.
         private var isBound = false
-
-        private val battery by lazy(LazyThreadSafetyMode.NONE) {
-            findViewById<BatteryIconView>(R.id.battery)
-        }
-        private val flashlight by lazy(LazyThreadSafetyMode.NONE) {
-            findViewById<FlashlightButton>(R.id.flash)
-        }
-        private val sound by lazy(LazyThreadSafetyMode.NONE) {
-            findViewById<SoundButton>(R.id.sound)
-        }
-        private val notifications by lazy(LazyThreadSafetyMode.NONE) {
-            findViewById<NotificationsButton>(R.id.notifications)
-        }
 
         fun bind(
             lifecycleOwner: LifecycleOwner,
@@ -65,8 +55,15 @@ class TopBarView
             }
             isBound = true
 
-            // Battery and notifications are always shown.
+            val battery = findViewById<BatteryIconView>(R.id.battery)
+            val flashlight = findViewById<FlashlightButton>(R.id.flash)
+            val more = findViewById<View>(R.id.more)
+            val notifications = findViewById<NotificationsButton>(R.id.notifications)
+            val sound = findViewById<SoundButton>(R.id.sound)
 
+            more.setOnClickListener { anchor -> actions.onShowSettingsMenu(anchor) }
+
+            // Battery always shown
             battery.observeBatteryState(lifecycleOwner)
             battery.setOnClickListener { actions.onBatteryClick(battery.detailedContentDescription) }
             actions.onBatteryLongClick?.let { onLongClick ->
@@ -88,6 +85,7 @@ class TopBarView
                 sound.bind(lifecycleOwner)
             }
 
+            // Notifications always shown
             notifications.bind(lifecycleOwner)
             notifications.setOnClickListener { actions.onNotificationsClick() }
         }

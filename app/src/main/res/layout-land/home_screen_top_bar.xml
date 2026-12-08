@@ -66,8 +66,21 @@
         android:clickable="true"
         android:focusable="true"
         android:padding="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/more"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/flash" />
+
+    <ImageButton
+        android:id="@+id/more"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:background="@drawable/style_for_buttons_transparent"
+        android:contentDescription="@string/settings"
+        android:padding="0dp"
+        android:src="@drawable/ic_more_vert_fat"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="?attr/bald_decoration_on_background" />
 </app.baldphone.neo.launcher.ui.topbar.TopBarView>
