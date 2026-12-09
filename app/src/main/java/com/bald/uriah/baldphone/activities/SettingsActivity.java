@@ -52,7 +52,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import app.baldphone.neo.core.assisttouch.ViewExtensionsKt;
 import app.baldphone.neo.data.Prefs;
 import app.baldphone.neo.extensions.ViewExtensions;
-import app.baldphone.neo.utils.HomeAppUtils;
 import app.baldphone.neo.views.TitleBarView;
 
 import app.baldphone.neo.R;
@@ -169,12 +168,6 @@ public class SettingsActivity extends BaldActivity {
 
         mainCategory.add(connectionCategory);
         mainCategory.add(personalizationCategory);
-
-        mainCategory.add(
-                new RunnableSettingsItem(R.string.set_home_screen,
-                        v -> HomeAppUtils.requestDefaultLauncher(this)
-                        , R.drawable.home_on_button)
-        );
 
         mainCategory.add(new RunnableSettingsItem(R.string.advanced_options, v -> startActivity(new Intent(Settings.ACTION_SETTINGS)), R.drawable.settings_on_button));
 

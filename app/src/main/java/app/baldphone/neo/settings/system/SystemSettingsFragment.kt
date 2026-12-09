@@ -8,35 +8,63 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.navigation.fragment.findNavController
 
 import app.baldphone.neo.R
 import app.baldphone.neo.core.assisttouch.enableAssistTouchHierarchy
 import app.baldphone.neo.extensions.setClickableAccessibilityRole
 import app.baldphone.neo.settings.BaseSettingsFragment
+import app.baldphone.neo.utils.DefaultLauncher
 
 class SystemSettingsFragment : BaseSettingsFragment(R.layout.fragment_system_settings) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        view.findViewById<View>(R.id.btn_permissions).apply {
-            findViewById<TextView>(R.id.title).setText(R.string.permissions_part)
-            findViewById<ImageView>(R.id.icon).setImageResource(R.drawable.grant_all_permissions_on_button)
-            contentDescription = context.getString(R.string.permissions_part)
-            setOnClickListener {
-                findNavController().navigate(R.id.action_system_to_permissions)
-            }
-            setClickableAccessibilityRole()
-            enableAssistTouchHierarchy()
+        bindSettingItem(
+            view.findViewById(R.id.btn_permissions),
+            R.string.permissions_part,
+            R.drawable.grant_all_permissions_on_button
+        ) {
+            findNavController().navigate(R.id.action_system_to_permissions)
         }
 
-        view.findViewById<View>(R.id.btn_language).apply {
-            findViewById<TextView>(R.id.title).setText(R.string.language)
-            findViewById<ImageView>(R.id.icon).setImageResource(R.drawable.translate_on_button)
-            contentDescription = context.getString(R.string.language)
-            setOnClickListener {
-                findNavController().navigate(R.id.action_system_to_language)
+        bindSettingItem(
+            view.findViewById(R.id.btn_language),
+            R.string.language,
+            R.drawable.translate_on_button
+        ) {
+            findNavController().navigate(R.id.action_system_to_language)
+        }
+
+        bindSettingItem(
+            view.findViewById(R.id.btn_set_home_screen),
+            R.string.set_home_screen,
+            R.drawable.home_on_button,
+            endIconRes = R.drawable.link_external // this button opens an external app
+        ) {
+            DefaultLauncher.request(requireActivity())
+        }
+    }
+
+    private fun bindSettingItem(
+        item: View,
+        @StringRes titleRes: Int,
+        @DrawableRes iconRes: Int,
+        @DrawableRes endIconRes: Int? = null,
+        onClick: () -> Unit
+    ) {
+        item.apply {
+            findViewById<TextView>(R.id.title).setText(titleRes)
+            findViewById<ImageView>(R.id.icon).setImageResource(iconRes)
+            endIconRes?.let {
+                findViewById<ImageView>(R.id.arrow).setImageResource(it)
             }
+            contentDescription = context.getString(titleRes)
+
+            setOnClickListener { onClick() }
+
             setClickableAccessibilityRole()
             enableAssistTouchHierarchy()
         }
