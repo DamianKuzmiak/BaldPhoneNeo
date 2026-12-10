@@ -73,7 +73,7 @@
     <string name="blocked">Bloccato</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Cache svuotata correttamente!</string>
-
+    <string name="calendar">Calendario</string>
     <string name="call">Chiama</string>
     <string name="calling">Chiamata in corso…</string>
     <string name="call_log">Registro chiamate:</string>

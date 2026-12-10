@@ -72,7 +72,7 @@
     <string name="blocked">Zablokowane</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Pamięć podręczna została wyczyszczona</string>
-
+    <string name="calendar">Kalendarz</string>
     <string name="call">Zadzwoń</string>
     <string name="calling">Dzwonienie…</string>
     <string name="call_log">Rejestr połączeń:</string>

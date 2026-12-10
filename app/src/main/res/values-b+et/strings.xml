@@ -59,6 +59,7 @@
     <string name="blocked">Keelatud</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Vahemälu on kustutatud.</string>
+    <string name="calendar">Kalender</string>
     <string name="call">Helista</string>
     <string name="calling">Helistamine</string>
 

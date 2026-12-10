@@ -58,6 +58,7 @@
     <string name="blocked">ბლოკირებულია</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">ქეში გასუფთავდა წარმატებით!</string>
+    <string name="calendar">კალენდარი</string>
     <string name="call">დარეკვა</string>
     <string name="calling">რეკავს</string>
 

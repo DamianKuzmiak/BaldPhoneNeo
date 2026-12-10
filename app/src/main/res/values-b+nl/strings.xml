@@ -58,6 +58,7 @@
     <string name="blocked">Geblokkeerd</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Cache succesvol gewist!</string>
+    <string name="calendar">Agenda</string>
     <string name="call">Bel</string>
     <string name="calling">Aan het bellen</string>
     <string name="call_log">Oproepgeschiedenis</string>

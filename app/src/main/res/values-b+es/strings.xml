@@ -58,6 +58,7 @@
     <string name="blocked">Bloqueado</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Se ha vaciado la memoria caché correctamente.</string>
+    <string name="calendar">Calendario</string>
     <string name="call">Llamar</string>
     <string name="calling">Llamadas telefónicas</string>
 

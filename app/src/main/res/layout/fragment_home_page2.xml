@@ -31,7 +31,7 @@
         android:orientation="vertical">
 
         <com.bald.uriah.baldphone.views.BaldLinearLayoutButton
-            android:id="@+id/bt_settings"
+            android:id="@+id/bt_calendar"
             style="@android:style/Widget.Button"
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -43,6 +43,7 @@
             android:gravity="center">
 
             <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/iv_calendar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxWidth="64dp"
@@ -50,13 +51,14 @@
                 android:scaleType="fitCenter"
                 android:padding="8dp"
                 android:layout_marginBottom="4dp"
-                app:srcCompat="@drawable/settings_on_button" />
+                app:srcCompat="@drawable/ic_calendar_month" />
 
             <TextView
+                android:id="@+id/tv_calendar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/settings"
+                android:text="@string/calendar"
                 android:textColor="?bald_text_on_button"
                 android:textSize="@dimen/huge" />
         </com.bald.uriah.baldphone.views.BaldLinearLayoutButton>

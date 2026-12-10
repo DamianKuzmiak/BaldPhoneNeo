@@ -67,7 +67,7 @@
     <string name="backspace">backspace</string>
     <string name="blocked">Blocked</string>
     <string name="bluetooth">Bluetooth</string>
-
+    <string name="calendar">Calendar</string>
     <string name="call">Call</string>
     <string name="call_log">Call Log:</string>
     <string name="call_dialog_title">Make a call?</string>

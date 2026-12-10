@@ -57,6 +57,7 @@
     <string name="blocked">잠금</string>
     <string name="bluetooth">블루투스</string>
     <string name="cache_cleared_successfully">캐시가 성공적으로 삭제되었습니다!</string>
+    <string name="calendar">캘린더</string>
     <string name="call">전화</string>
     <string name="calling">통화중</string>
 

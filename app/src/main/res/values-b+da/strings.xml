@@ -57,6 +57,7 @@
     <string name="blocked">Blokeret</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Midlertidig hukommelse blev ryddet op!</string>
+    <string name="calendar">Kalender</string>
     <string name="call">Opkald</string>
     <string name="calling">Ringer op</string>
 

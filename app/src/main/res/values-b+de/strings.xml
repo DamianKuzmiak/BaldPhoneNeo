@@ -58,6 +58,7 @@
     <string name="blocked">Blockiert</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Der Cache wurde erfolgreich geleert!</string>
+    <string name="calendar">Kalender</string>
     <string name="call">Anrufen</string>
     <string name="calling">Anrufen</string>
 

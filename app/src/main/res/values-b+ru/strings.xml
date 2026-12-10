@@ -58,6 +58,7 @@
     <string name="blocked">Заблокирован</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Кэш успешно удален!</string>
+    <string name="calendar">Календарь</string>
     <string name="call">Позвонить</string>
     <string name="calling">Звоню</string>
 

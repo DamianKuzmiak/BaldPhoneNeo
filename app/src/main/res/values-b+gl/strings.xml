@@ -51,7 +51,7 @@
     <string name="backspace">borrar</string>
     <string name="blocked">Bloqueada</string>
     <string name="bluetooth">Bluetooth</string>
-
+    <string name="calendar">Calendario</string>
     <string name="call">Chamar</string>
     <string name="call_log">Chamadas:</string>
     <string name="call_dialog_title">Chamar?</string>

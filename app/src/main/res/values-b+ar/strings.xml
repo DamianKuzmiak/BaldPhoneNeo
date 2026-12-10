@@ -51,6 +51,7 @@
     <string name="blocked">محظور</string>
     <string name="bluetooth">بلوتوث</string>
     <string name="cache_cleared_successfully">تم تنظيف الذاكرة المؤقتة بنجاح!</string>
+    <string name="calendar">التقويم</string>
     <string name="call">إتصل</string>
     <string name="calling">يتم الإتصال</string>
 

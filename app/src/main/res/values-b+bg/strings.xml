@@ -59,6 +59,7 @@
     <string name="blocked">Блокиран</string>
     <string name="bluetooth">Bluetooth</string>
     <string name="cache_cleared_successfully">Кеш паметта е почистена успешно!</string>
+    <string name="calendar">Календар</string>
     <string name="call">Разговор</string>
     <string name="calling">Позвъняване</string>
 

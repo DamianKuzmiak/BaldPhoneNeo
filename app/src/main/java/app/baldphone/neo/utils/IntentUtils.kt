@@ -31,6 +31,9 @@ import app.baldphone.neo.ui.dialogs.BaldSnackbar
 
 private const val TAG = "IntentUtils"
 
+fun Intent.canResolve(context: Context): Boolean =
+    resolveActivity(context.packageManager) != null
+
 /**
  * Launches the system voice assistant (ACTION_VOICE_COMMAND).
  */
