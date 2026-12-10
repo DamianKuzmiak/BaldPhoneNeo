@@ -251,8 +251,8 @@
     <string name="set_keyboard">Ustaw klawiaturę</string>
     <string name="setting_does_not_exist">Ustawienie nie istnieje</string>
     <string name="settings">Ustawienia</string>
-    <string name="neo_settings">Ustawienia Neo</string>
     <string name="settings_system">Inne opcje</string>
+    <string name="settings_old">Stare ustawienia</string>
     <string name="settings_permission">Uprawnienia</string>
     <string name="share">Udostępnij</string>
     <string name="share_actual_text">Cześć, używam aplikacji BaldPhone, która sprawia, że interfejs telefonu jest duży, prosty i przyjazny.\nZainteresowany/a?\nTa aplikacja jest darmowa!\nKliknij poniższy link, aby dowiedzieć się więcej:\nhttps://baldphone.com</string>

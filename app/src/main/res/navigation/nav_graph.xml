@@ -6,7 +6,7 @@
     <fragment
         android:id="@+id/settingsFragment"
         android:name="app.baldphone.neo.settings.ui.SettingsFragment"
-        android:label="@string/neo_settings">
+        android:label="@string/settings">
         <action
             android:id="@+id/action_settings_to_home"
             app:destination="@id/homeSettingsFragment" />

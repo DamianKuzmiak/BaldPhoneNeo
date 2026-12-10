@@ -78,9 +78,8 @@ public class SettingsActivity extends BaldActivity {
 
     private final Category
             mainCategory = new Category(R.string.settings, R.drawable.settings_on_button, -1),
-            connectionCategory = new Category(R.string.connection_settings, R.drawable.wifi_on_button, 0),
-            personalizationCategory = new Category(R.string.personalization_settings, R.drawable.brush_on_button, 3);
-    private final Category[] categoriesArray = new Category[]{mainCategory, connectionCategory, personalizationCategory};
+            connectionCategory = new Category(R.string.connection_settings, R.drawable.wifi_on_button, 0);
+    private final Category[] categoriesArray = new Category[]{mainCategory, connectionCategory};
     private final SparseArray<Category> categorySparseArray;
     private Category currentCategory = mainCategory;
 
@@ -160,24 +159,19 @@ public class SettingsActivity extends BaldActivity {
     }
 
     private void populateSettingsList() {
-        mainCategory.add(
-                new RunnableSettingsItem(
-                        R.string.neo_settings,
-                        v -> startActivity(new Intent(this, app.baldphone.neo.settings.ui.SettingsActivity.class)),
-                        R.drawable.settings_on_button));
-
         mainCategory.add(connectionCategory);
-        mainCategory.add(personalizationCategory);
-
-        mainCategory.add(new RunnableSettingsItem(R.string.advanced_options, v -> startActivity(new Intent(Settings.ACTION_SETTINGS)), R.drawable.settings_on_button));
 
         final SettingsItem keyboard = new RunnableSettingsItem(R.string.set_keyboard, v -> startActivity(new Intent(this, KeyboardChangerActivity.class)), R.drawable.keyboard_on_button);
-        personalizationCategory.add(keyboard);
-        personalizationCategory.add(new RunnableSettingsItem(R.string.time_changer, v -> startActivity(new Intent(this, PillTimeSetterActivity.class)), R.drawable.pill));
+        mainCategory.add(keyboard);
+
+        SettingsItem fontSettingsItem = new RunnableSettingsItem(R.string.font_size, v -> startActivity(new Intent(this, FontChangerActivity.class)), R.drawable.font_on_button);
+        mainCategory.add(fontSettingsItem);
+
+        mainCategory.add(new RunnableSettingsItem(R.string.time_changer, v -> startActivity(new Intent(this, PillTimeSetterActivity.class)), R.drawable.pill));
 
         // The Notes feature is being phased out
         if (Prefs.hasNoteVisibleSetting()) {
-            personalizationCategory.add(new BDBSettingsItem(R.string.notes_settings,
+            mainCategory.add(new BDBSettingsItem(R.string.notes_settings,
                 BDB.from(this)
                         .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
                         .setTitle(R.string.notes_settings)
@@ -192,7 +186,7 @@ public class SettingsActivity extends BaldActivity {
             ));
         }
 
-        personalizationCategory.add(new BDBSettingsItem(R.string.dialer_sounds,
+        mainCategory.add(new BDBSettingsItem(R.string.dialer_sounds,
                 BDB.from(this)
                         .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
                         .setTitle(R.string.dialer_sounds)
@@ -200,15 +194,11 @@ public class SettingsActivity extends BaldActivity {
                         .setOptions(R.string.yes, R.string.no)
                         .setPositiveButtonListener(params -> {
                             editor.putBoolean(BPrefs.DIALER_SOUNDS_KEY, (Integer) params[0] == 0).apply();
-                            this.recreate();
                             return true;
                         })
                         .setOptionsStartingIndex(() -> sharedPreferences.getBoolean(BPrefs.DIALER_SOUNDS_KEY, BPrefs.DIALER_SOUNDS_DEFAULT_VALUE) ? 0 : 1),
                 R.drawable.phone_on_button
         ));
-
-        SettingsItem fontSettingsItem = new RunnableSettingsItem(R.string.font_size, v -> startActivity(new Intent(this, FontChangerActivity.class)), R.drawable.font_on_button);
-        personalizationCategory.add(fontSettingsItem);
 
         setupAlarmVolume();
 
@@ -231,29 +221,6 @@ public class SettingsActivity extends BaldActivity {
                 }
             }, R.drawable.nfc_on_button));
         connectionCategory.add(new RunnableSettingsItem(R.string.location, v -> startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)), R.drawable.location_on_button));
-
-        // TODO: [Crash Reporting] Restore crash reporting setting.
-        // Temporarily disabled pending implementation of a new logging/error reporting system.
-//        mainCategory.add(
-//                new BDBSettingsItem(R.string.crash_reports,
-//                        BDB.from(this)
-//                                .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL).setTitle(R.string.crash_reports)
-//                                .setSubText(R.string.crash_reports_subtext)
-//                                .setOptions(R.string.on, R.string.off)
-//                                .setPositiveButtonListener(params -> {
-//                                    editor.putBoolean(BPrefs.CRASH_REPORTS_KEY, params[0].equals(0)).apply();
-//                                    this.recreate();
-//                                    return true;
-//                                })
-//                                .setOptionsStartingIndex(() -> sharedPreferences.getBoolean(BPrefs.CRASH_REPORTS_KEY, BPrefs.CRASH_REPORTS_DEFAULT_VALUE) ? 0 : 1),
-//                        R.drawable.upload_on_button));
-
-        mainCategory.add(
-                new RunnableSettingsItem(R.string.about,
-                        v -> startActivity(new Intent(this, app.baldphone.neo.settings.ui.SettingsActivity.class)
-                                .setData(android.net.Uri.parse("myapp://settings/about"))),
-                        R.drawable.ic_info)
-        );
     }
 
     /**
@@ -318,8 +285,7 @@ public class SettingsActivity extends BaldActivity {
                         .setExtraView(volumeSeekBar), R.drawable.clock_on_background
 
         );
-        personalizationCategory.add(alarmVolumeSettingsItem);
-
+        mainCategory.add(alarmVolumeSettingsItem);
     }
 
     public class SettingsRecyclerViewAdapter extends ModularRecyclerView.ModularAdapter<SettingsRecyclerViewAdapter.ViewHolder> {

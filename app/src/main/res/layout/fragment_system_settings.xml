@@ -8,20 +8,14 @@
 
     <include
         android:id="@+id/btn_permissions"
-        layout="@layout/item_setting"
-        android:layout_width="match_parent"
-        android:layout_height="80dp" />
+        layout="@layout/item_setting" />
 
     <include
         android:id="@+id/btn_language"
-        layout="@layout/item_setting"
-        android:layout_width="match_parent"
-        android:layout_height="80dp" />
+        layout="@layout/item_setting" />
 
     <include
         android:id="@+id/btn_set_home_screen"
-        layout="@layout/item_setting"
-        android:layout_width="match_parent"
-        android:layout_height="80dp" />
+        layout="@layout/item_setting" />
 
 </LinearLayout>

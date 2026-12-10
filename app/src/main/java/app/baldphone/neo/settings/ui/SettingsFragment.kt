@@ -3,6 +3,7 @@
 
 package app.baldphone.neo.settings.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 
@@ -21,11 +22,12 @@ import app.baldphone.neo.settings.SettingsAdapter
 class SettingsFragment : Fragment(R.layout.fragment_settings_list) {
     private val items =
         listOf(
-            Item(SettingId.Home, R.string.edit_home_screen, R.drawable.home_on_button),
+            Item(SettingId.Home, R.string.edit_home_screen, R.drawable.ic_dashboard_customize),
             Item(SettingId.Display, R.string.display_settings, R.drawable.screen_on_button),
             Item(SettingId.Accessibility, R.string.accessibility_settings, R.drawable.ic_settings_accessibility),
-            Item(SettingId.Calls, R.string.settings_calls_section, R.drawable.phone_on_button),
-            Item(SettingId.System, R.string.settings_system, R.drawable.settings_on_button),
+            Item(SettingId.Calls, R.string.settings_calls_section, R.drawable.ic_settings_phone),
+            Item(SettingId.System, R.string.settings_system, R.drawable.ic_manufacturing),
+            Item(SettingId.Legacy, R.string.settings_old, R.drawable.ic_settings_application),
             Item(SettingId.Help, R.string.about, R.drawable.ic_info)
         )
 
@@ -49,8 +51,12 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_list) {
     }
 
     private fun handleSettingClick(id: SettingId) {
-        @IdRes
-        val actionId =
+        if (id is SettingId.Legacy) {
+            startActivity(Intent(requireContext(), com.bald.uriah.baldphone.activities.SettingsActivity::class.java))
+            return
+        }
+
+        @IdRes val actionId =
             when (id) {
                 is SettingId.Home -> R.id.action_settings_to_home
                 is SettingId.Display -> R.id.action_settings_to_display
@@ -58,6 +64,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_list) {
                 is SettingId.Calls -> R.id.action_settings_to_calls
                 is SettingId.System -> R.id.action_settings_to_system
                 is SettingId.Help -> R.id.action_settings_to_suppport
+                is SettingId.Legacy -> return
             }
         findNavController().navigate(actionId)
     }

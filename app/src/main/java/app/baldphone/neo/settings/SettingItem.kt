@@ -16,6 +16,8 @@ sealed class SettingId {
 
     object Home : SettingId()
 
+    object Legacy : SettingId()
+
     object System : SettingId()
 }
 

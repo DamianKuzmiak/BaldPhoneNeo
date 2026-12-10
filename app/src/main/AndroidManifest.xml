@@ -188,7 +188,7 @@
         <activity
             android:name=".settings.ui.SettingsActivity"
             android:exported="false"
-            android:label="@string/neo_settings" />
+            android:label="@string/settings" />
         <activity
             android:name=".features.notifications.ui.NotificationsActivity"
             android:exported="false"
