@@ -333,10 +333,7 @@ class HomeScreenActivity : BaseActivity() {
                                 } else {
                                     getString(R.string.settings)
                                 }
-                            option(
-                                iconRes = R.drawable.ic_settings,
-                                label = settingsLabel
-                            ) {
+                            option(settingsLabel, R.drawable.ic_settings) {
                                 val openSettings = {
                                     startActivity(Intent(this@HomeScreenActivity, SettingsActivity::class.java))
                                 }

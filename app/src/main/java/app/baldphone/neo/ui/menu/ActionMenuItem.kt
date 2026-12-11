@@ -20,16 +20,17 @@ sealed interface ActionMenuItem {
     val iconTint: Int?
 
     data class Option(
-        val icon: MenuIcon? = null,
         val label: MenuLabel,
+        val icon: MenuIcon,
         @param:ColorInt override val iconTint: Int? = null,
         override var enabled: Boolean = true,
+        val dismissOnClick: Boolean = true,
         val onClick: (() -> Unit)? = null
     ) : ActionMenuItem
 
     data class Toggle(
-        @param:DrawableRes val iconRes: Int = R.drawable.check_on_button,
         @param:StringRes val labelRes: Int,
+        @param:DrawableRes val iconRes: Int = R.drawable.check_on_button,
         var checked: Boolean,
         @param:ColorInt override val iconTint: Int? = null,
         override var enabled: Boolean = true,

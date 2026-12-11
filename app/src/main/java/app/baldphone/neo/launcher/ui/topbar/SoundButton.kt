@@ -137,7 +137,7 @@ class SoundButton
                 showCancel = false
                 availableRingerModes.forEach { mode ->
                     val info = getRingerModeUiInfo(mode)
-                    option(info.iconRes, info.menuLabelRes) {
+                    option(info.menuLabelRes, info.iconRes) {
                         setRingerMode(mode)
                     }
                 }

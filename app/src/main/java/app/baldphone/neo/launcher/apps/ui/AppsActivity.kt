@@ -75,14 +75,14 @@ class AppsActivity : BaseActivity() {
     }
 
     private fun showDropDown(view: View, app: AppEntry) {
-        val appIconDrawable = view.findViewById<ImageView>(R.id.app_icon)?.drawable
+        val appIconDrawable = view.findViewById<ImageView>(R.id.app_icon)?.drawable ?: packageManager.defaultActivityIcon
 
         showActionMenu(view) {
             showCancel = false
             onDismiss = { adapter.deselect() }
 
             option(
-                iconDrawable = appIconDrawable,
+                icon = appIconDrawable,
                 labelRes = R.string.open
             ) {
                 startComponentName(app)
