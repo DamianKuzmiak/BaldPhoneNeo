@@ -55,9 +55,7 @@ jobs:
                     } > app/keystore.properties
 
             -   name: Build release apk
-                run: |
-                    chmod +x gradlew
-                    ./gradlew assembleRelease
+                run: ./gradlew assembleRelease
 
             -   name: Attach apk to draft release
                 env:
