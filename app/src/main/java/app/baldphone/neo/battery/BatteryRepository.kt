@@ -31,9 +31,7 @@ import kotlinx.coroutines.flow.stateIn
 /**
  * Singleton repository providing reactive and one-shot access to the Android battery state.
  */
-class BatteryRepository private constructor(
-    context: Context,
-) {
+class BatteryRepository private constructor(context: Context) {
     private val applicationContext = context.applicationContext
     private val batteryManager = ContextCompat.getSystemService(applicationContext, BatteryManager::class.java)
 
@@ -46,7 +44,7 @@ class BatteryRepository private constructor(
                 object : BroadcastReceiver() {
                     override fun onReceive(
                         context: Context,
-                        intent: Intent,
+                        intent: Intent
                     ) {
                         if (intent.action == Intent.ACTION_BATTERY_CHANGED) {
                             trySend(intent.toBatteryState())
@@ -59,7 +57,7 @@ class BatteryRepository private constructor(
                     applicationContext,
                     receiver,
                     IntentFilter(Intent.ACTION_BATTERY_CHANGED),
-                    ContextCompat.RECEIVER_NOT_EXPORTED,
+                    ContextCompat.RECEIVER_NOT_EXPORTED
                 )
             // Emit the sticky intent immediately if available
             stickyIntent?.let { trySend(it.toBatteryState()) }
@@ -78,7 +76,7 @@ class BatteryRepository private constructor(
             .stateIn(
                 scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
                 started = SharingStarted.WhileSubscribed(5000),
-                initialValue = readCurrentState(),
+                initialValue = readCurrentState()
             )
 
     /**
@@ -91,11 +89,34 @@ class BatteryRepository private constructor(
      */
     fun freshSnapshot(): BatteryState = readCurrentState()
 
+    /**
+     * Returns the estimated minutes until the battery is fully charged, or -1 if unknown.
+     *
+     * Note: `computeChargeTimeRemaining()` might read a file inside this Binder call. When it does,
+     * it takes ~50-200ms to complete.
+     *
+     * TODO: Make this a suspend method; it is currently called on the main thread.
+     */
+    fun minutesUntilCharged(): Long {
+        val remainingMillis =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                batteryManager?.computeChargeTimeRemaining() ?: -1L
+            } else {
+                -1L
+            }
+        return if (remainingMillis >= 0) {
+            // Round up to the nearest minute so it doesn't show "0 min" when it's almost full
+            (remainingMillis + MILLIS_PER_MINUTE - 1) / MILLIS_PER_MINUTE
+        } else {
+            -1L
+        }
+    }
+
     private fun readCurrentState(): BatteryState =
         applicationContext
             .registerReceiver(
                 null,
-                IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+                IntentFilter(Intent.ACTION_BATTERY_CHANGED)
             ).toBatteryState()
 
     private fun Intent?.toBatteryState(): BatteryState {
@@ -122,28 +143,12 @@ class BatteryRepository private constructor(
                 (percentage ?: 100) <= LOW_BATTERY_THRESHOLD && !isCharging
             }
 
-        val chargeTimeRemaining =
-            if (isCharging && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                batteryManager?.computeChargeTimeRemaining() ?: -1L
-            } else {
-                -1L
-            }
-
-        val minutesUntilCharged =
-            if (chargeTimeRemaining >= 0) {
-                // Round up to nearest minute so it doesn't show "0 min" when it's almost full
-                (chargeTimeRemaining + 59_999) / 60_000
-            } else {
-                -1L
-            }
-
         return BatteryState(
             percentage = percentage,
             isCharging = isCharging,
             isFull = isFull,
             isPlugged = isPlugged,
-            isLow = isLow,
-            minutesUntilCharged = minutesUntilCharged,
+            isLow = isLow
         )
     }
 
@@ -151,6 +156,7 @@ class BatteryRepository private constructor(
         private const val TAG = "BatteryRepository"
         private const val LOW_BATTERY_THRESHOLD = 15
         private const val LIVE_DATA_TIMEOUT_MS = 5000L
+        private const val MILLIS_PER_MINUTE = 60_000L
 
         @Volatile
         private var instance: BatteryRepository? = null
@@ -159,7 +165,7 @@ class BatteryRepository private constructor(
         fun get(ctx: Context): BatteryRepository =
             instance ?: synchronized(this) {
                 instance ?: BatteryRepository(
-                    ctx.applicationContext,
+                    ctx.applicationContext
                 ).also { instance = it }
             }
     }

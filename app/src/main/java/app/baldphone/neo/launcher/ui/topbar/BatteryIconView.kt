@@ -113,9 +113,6 @@ class BatteryIconView
 
         private var lastBatteryState: BatteryState? = null
 
-        val detailedContentDescription: String
-            get() = lastBatteryState?.formatInfo(context) ?: ""
-
         init {
             context.withStyledAttributes(attrs, R.styleable.BatteryIconView, defStyleAttr, 0) {
                 colorNormal = getColor(R.styleable.BatteryIconView_batteryNormalColor, DEFAULT_COLOR_NORMAL)
@@ -128,11 +125,30 @@ class BatteryIconView
             handleModeChange()
         }
 
+        /** Binds this view to the [BatteryRepository] */
+        fun observeBatteryState(lifecycleOwner: LifecycleOwner) {
+            lifecycleOwner.lifecycleScope.launch {
+                lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    BatteryRepository.get(context).batteryState.collect { state ->
+                        setBatteryState(state)
+                    }
+                }
+            }
+        }
+
+        /** Builds the detailed battery description, with estimated time to full charge. */
+        fun getDetailedBatteryDescription(): String {
+            val state = lastBatteryState ?: return ""
+            val minutesUntilCharged =
+                if (state.isCharging) BatteryRepository.get(context).minutesUntilCharged() else -1L
+            return state.formatInfo(context, minutesUntilCharged)
+        }
+
         /**
          * Updates the view state based on the provided [BatteryState].
          */
         @UiThread
-        fun setBatteryState(batteryState: BatteryState) {
+        private fun setBatteryState(batteryState: BatteryState) {
             if (lastBatteryState == batteryState) return
 
             lastBatteryState = batteryState
@@ -159,19 +175,6 @@ class BatteryIconView
 
             if (visualChanged) {
                 invalidate()
-            }
-        }
-
-        /**
-         * Binds this view to the [BatteryRepository], automatically updating its state in sync with the lifecycle.
-         */
-        fun observeBatteryState(lifecycleOwner: LifecycleOwner) {
-            lifecycleOwner.lifecycleScope.launch {
-                lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    BatteryRepository.get(context).batteryState.collect { state ->
-                        setBatteryState(state)
-                    }
-                }
             }
         }
 

@@ -69,7 +69,7 @@ class TopBarView
 
             // Battery always shown
             battery.observeBatteryState(lifecycleOwner)
-            battery.setOnClickListener { actions.onBatteryClick(battery.detailedContentDescription) }
+            battery.setOnClickListener { actions.onBatteryClick(battery.getDetailedBatteryDescription()) }
             actions.onBatteryLongClick?.let { onLongClick ->
                 battery.setOnLongClickListener {
                     onLongClick()

@@ -19,21 +19,22 @@ import app.baldphone.neo.R
  * @property isFull True if the battery is fully charged (can be false even 100% level).
  * @property isPlugged True if the device is plugged into a power source.
  * @property isLow True if the system is in a low battery state.
- * @property minutesUntilCharged Estimated minutes until fully charged. -1 if unknown.
  */
 data class BatteryState(
     @get:IntRange(from = 0, to = 100) val percentage: Int? = null,
     val isCharging: Boolean = false,
     val isFull: Boolean = false,
     val isPlugged: Boolean = false,
-    val isLow: Boolean = false,
-    val minutesUntilCharged: Long = -1L
+    val isLow: Boolean = false
 ) {
     /**
      * Generates a user-friendly localized string describing the battery status.
      * This logic is used for accessibility (content descriptions) and toasts.
+     *
+     * @param minutesUntilCharged Estimated minutes until fully charged, or a value <= 0 if unknown.
+     *   Only used while charging.
      */
-    fun formatInfo(context: Context): String {
+    fun formatInfo(context: Context, minutesUntilCharged: Long): String {
         val level = percentage ?: return context.getString(R.string.battery_unavailable)
 
         if (isFull) {
