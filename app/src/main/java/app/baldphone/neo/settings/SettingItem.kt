@@ -18,6 +18,8 @@ sealed class SettingId {
 
     object Legacy : SettingId()
 
+    object Security : SettingId()
+
     object System : SettingId()
 }
 

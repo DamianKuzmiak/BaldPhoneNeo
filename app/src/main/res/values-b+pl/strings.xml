@@ -103,6 +103,15 @@
     <string name="settings_accessibility_touch_guard_title">Ochrona przed przypadkowym dotknięciem</string>
     <string name="settings_accessibility_touch_guard_desc_on">Telefon ignoruje przypadkowe dotknięcia w kieszeni lub torbie.</string>
     <string name="settings_accessibility_touch_guard_desc_off">Telefon reaguje na każdy dotyk. Włącz, jeśli działa sam w kieszeni.</string>
+    <string name="settings_security">Zabezpieczenia</string>
+    <string name="settings_security_protect_title">Ochrona ustawień</string>
+    <string name="settings_security_protect_desc_on">Dostęp do ustawień wymaga podania PIN-u.</string>
+    <string name="settings_security_protect_desc_off">Włącz, aby zabezpieczyć ustawienia przed przypadkowym dostępem.</string>
+    <string name="settings_security_pin_helper_hint">Wpisz od %1$d do %2$d cyfr</string>
+    <string name="settings_security_pin_helper_valid">Ochrona jest włączona</string>
+    <string name="dialog_pin_title">Wpisz PIN</string>
+    <string name="dialog_pin_hint">PIN</string>
+    <string name="dialog_pin_incorrect">Nieprawidłowy PIN</string>
 
     <string name="camera">Aparat</string>
     <string name="cancel">Anuluj</string>

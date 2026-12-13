@@ -205,7 +205,16 @@ veranderbaar en kan worden gewijzigd in de instellingen.</string>
     <string name="set_keyboard">Toetsenbord instellen</string>
     <string name="setting_does_not_exist">Instelling bestaat niet</string>
     <string name="settings">Instellingen</string>
-    <string name="settings_permission">Instellingen Bevoegdheid</string>
+    <string name="settings_security">Beveiliging</string>
+    <string name="settings_security_protect_title">Instellingen beveiligen</string>
+    <string name="settings_security_protect_desc_on">Een pincode is vereist om toegang te krijgen tot de instellingen.</string>
+    <string name="settings_security_protect_desc_off">Schakel in om onbedoelde toegang tot de instellingen te voorkomen.</string>
+    <string name="settings_security_pin_helper_hint">Voer %1$d tot %2$d cijfers</string>
+    <string name="settings_security_pin_helper_valid">Beveiliging is ingeschakeld</string>
+    <string name="dialog_pin_title">Pincode invoeren</string>
+    <string name="dialog_pin_hint">Pincode</string>
+    <string name="dialog_pin_incorrect">Onjuiste pincode</string>
+
     <string name="share">Delen</string>
     <string name="share_actual_text">Hallo, ik gebruik een app genaamd \"BaldPhone\" dat de interface van de telefoon vervangt door een grote, eenvoudige en gebruiksvriendelijke interface. \ NGeïnteresseerd? \nJe kan het gratis downloaden! \nklik de link hieronder voor meer informatie: \n\nhttps://baldphone.com</string>
     <string name="share_bald_phone_subtext">Ken je iemand die misschien meer wilt weten over BaldPhone? \n

@@ -20,6 +20,9 @@
             android:id="@+id/action_settings_to_calls"
             app:destination="@id/callsSettingsFragment" />
         <action
+            android:id="@+id/action_settings_to_security"
+            app:destination="@id/securitySettingsFragment" />
+        <action
             android:id="@+id/action_settings_to_system"
             app:destination="@id/systemSettingsFragment" />
         <action
@@ -62,6 +65,14 @@
         android:id="@+id/callsSettingsFragment"
         android:name="app.baldphone.neo.settings.ui.CallsSettingsFragment"
         android:label="@string/settings_calls_section">
+    </fragment>
+
+    <!-- SECURITY -->
+    <fragment
+        android:id="@+id/securitySettingsFragment"
+        android:name="app.baldphone.neo.settings.ui.SecuritySettingsFragment"
+        android:label="@string/settings_security">
+        <deepLink app:uri="baldphone://settings/security" />
     </fragment>
 
     <!-- SYSTEM -->

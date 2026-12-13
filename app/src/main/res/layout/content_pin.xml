@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/til_pin"
+    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/dialog_pin_hint"
+    app:endIconMode="password_toggle"
+    app:errorIconDrawable="@null">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/et_pin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="numberPassword"
+        android:maxLength="8"
+        android:minHeight="56dp"
+        android:textSize="20sp" />
+
+</com.google.android.material.textfield.TextInputLayout>

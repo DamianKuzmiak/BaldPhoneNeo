@@ -104,6 +104,15 @@
     <string name="settings_accessibility_touch_guard_title">Protezione dai tocchi accidentali</string>
     <string name="settings_accessibility_touch_guard_desc_on">Il telefono ignora i tocchi accidentali quando è in tasca o in borsa.</string>
     <string name="settings_accessibility_touch_guard_desc_off">Il telefono risponde a ogni tocco. Attivala se si comporta da solo quando è in tasca.</string>
+    <string name="settings_security">Sicurezza</string>
+    <string name="settings_security_protect_title">Proteggi le impostazioni</string>
+    <string name="settings_security_protect_desc_on">È necessario inserire il PIN per accedere alle impostazioni.</string>
+    <string name="settings_security_protect_desc_off">Attiva per evitare l\'accesso accidentale alle impostazioni.</string>
+    <string name="settings_security_pin_helper_hint">Inserisci da %1$d a %2$d cifre</string>
+    <string name="settings_security_pin_helper_valid">La protezione è attiva</string>
+    <string name="dialog_pin_title">Inserisci il PIN</string>
+    <string name="dialog_pin_hint">PIN</string>
+    <string name="dialog_pin_incorrect">PIN errato</string>
 
     <string name="camera">Fotocamera</string>
     <string name="cancel">Annulla</string>

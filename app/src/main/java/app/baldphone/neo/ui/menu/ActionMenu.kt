@@ -47,8 +47,8 @@ class ActionMenu(
 
     private val cancelItem =
         ActionMenuItem.Option(
-            icon = MenuIcon.Resource(android.R.drawable.ic_menu_close_clear_cancel),
-            labelRes = R.string.action_close
+            icon = MenuIcon.Resource(R.drawable.ic_close),
+            label = MenuLabel.Resource(R.string.action_close)
         )
 
     private val items =
@@ -117,7 +117,10 @@ class ActionMenu(
                     is MenuIcon.Resource -> itemBinding.icon.setImageResource(icon.resId)
                     null -> itemBinding.icon.setImageDrawable(null)
                 }
-                itemBinding.label.setText(item.labelRes)
+                when (val label = item.label) {
+                    is MenuLabel.Resource -> itemBinding.label.setText(label.resId)
+                    is MenuLabel.Text -> itemBinding.label.text = label.text
+                }
                 itemBinding.switchWidget.isVisible = false
                 root.setClickableAccessibilityRole()
             }
@@ -240,42 +243,34 @@ class ActionMenuBuilder {
     var showCancel: Boolean = true
     var onDismiss: (() -> Unit)? = null
 
+    /** Adds an option using a string resource ([labelRes]). */
     fun option(
         @DrawableRes iconRes: Int = 0,
         @StringRes labelRes: Int,
         @ColorInt iconTint: Int? = null,
         enabled: Boolean = true,
         onClick: () -> Unit
-    ) {
-        items.add(
-            ActionMenuItem.Option(
-                icon = if (iconRes != 0) MenuIcon.Resource(iconRes) else null,
-                labelRes = labelRes,
-                iconTint = iconTint,
-                enabled = enabled,
-                onClick = onClick
-            )
-        )
-    }
+    ) = addOption(iconRes.toMenuIcon(), MenuLabel.Resource(labelRes), iconTint, enabled, onClick)
 
+    /** Adds an option using a text [label]. */
+    fun option(
+        @DrawableRes iconRes: Int = 0,
+        label: CharSequence,
+        @ColorInt iconTint: Int? = null,
+        enabled: Boolean = true,
+        onClick: () -> Unit
+    ) = addOption(iconRes.toMenuIcon(), MenuLabel.Text(label), iconTint, enabled, onClick)
+
+    /** Adds an option using a [Drawable] icon and a string resource ([labelRes]). */
     fun option(
         iconDrawable: Drawable?,
         @StringRes labelRes: Int,
         @ColorInt iconTint: Int? = null,
         enabled: Boolean = true,
         onClick: () -> Unit
-    ) {
-        items.add(
-            ActionMenuItem.Option(
-                icon = iconDrawable?.let { MenuIcon.Drawable(it) },
-                labelRes = labelRes,
-                iconTint = iconTint,
-                enabled = enabled,
-                onClick = onClick
-            )
-        )
-    }
+    ) = addOption(iconDrawable?.let { MenuIcon.Drawable(it) }, MenuLabel.Resource(labelRes), iconTint, enabled, onClick)
 
+    /** Adds a toggle item. */
     fun toggle(
         @DrawableRes iconRes: Int,
         @StringRes labelRes: Int,
@@ -284,23 +279,28 @@ class ActionMenuBuilder {
         enabled: Boolean = true,
         onToggle: (Boolean) -> Unit
     ) {
-        items.add(
-            ActionMenuItem.Toggle(
-                iconRes = iconRes,
-                labelRes = labelRes,
-                checked = checked,
-                iconTint = iconTint,
-                enabled = enabled,
-                onToggle = onToggle
-            )
-        )
+        items.add(ActionMenuItem.Toggle(iconRes, labelRes, checked, iconTint, enabled, onToggle))
     }
 
+    /** Adds a visual separator. */
     fun separator() {
         items.add(ActionMenuItem.Separator)
     }
 
+    /** Builds and returns an [ActionMenu] instance. */
     fun build(context: Context): ActionMenu = ActionMenu(context, items, showCancel, onDismissListener = onDismiss)
+
+    private fun addOption(
+        icon: MenuIcon?,
+        label: MenuLabel,
+        @ColorInt iconTint: Int?,
+        enabled: Boolean,
+        onClick: () -> Unit
+    ) {
+        items.add(ActionMenuItem.Option(icon, label, iconTint, enabled, onClick))
+    }
+
+    private fun @receiver:DrawableRes Int.toMenuIcon(): MenuIcon? = if (this != 0) MenuIcon.Resource(this) else null
 }
 
 /** Displays a [ActionMenu] anchored to the specified view. */

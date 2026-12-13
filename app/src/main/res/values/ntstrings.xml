@@ -19,10 +19,12 @@
 
     <string name="not_available_duration" translatable="false">---</string>
 
+    <string name="label_with_symbol" translatable="false">%1$s %2$s</string>
     <string name="text_with_count" translatable="false">%1$s (%2$d)</string>
     <string name="text_pair_combined" translatable="false">%1$s, %2$s</string>
     <string name="text_pair_hyphen" translatable="false">%1$s - %2$s</string>
 
+    <string name="lock_symbol" translatable="false">🔒</string>
     <string name="icon_mobile" translatable="false">📞</string>
     <string name="icon_home" translatable="false">🏠</string>
     <string name="icon_work" translatable="false">💼</string>

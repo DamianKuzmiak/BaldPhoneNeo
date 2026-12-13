@@ -47,6 +47,7 @@ import app.baldphone.neo.permissions.PermissionRepository
 import app.baldphone.neo.settings.ui.SettingsActivity
 import app.baldphone.neo.ui.dialogs.BaldDialog
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
+import app.baldphone.neo.ui.dialogs.PinEntryDialog
 import app.baldphone.neo.ui.dialogs.showErrorSnackbar
 import app.baldphone.neo.ui.menu.showActionMenu
 import app.baldphone.neo.utils.HomeAppUtils
@@ -81,6 +82,7 @@ class HomeScreenActivity : BaseActivity() {
     private var permissionBanner: View? = null
     private var initialPrefsSnapshot: PrefsSnapshot? = null
     private var legacyAndroidNoticeDialog: BaldDialog? = null
+    private var unlockSettingsDialog: BaldDialog? = null
 
     override val useTransparentNavBar: Boolean
         get() = true
@@ -107,6 +109,12 @@ class HomeScreenActivity : BaseActivity() {
             recreate()
             return
         }
+    }
+
+    override fun onStop() {
+        unlockSettingsDialog?.dismiss()
+        unlockSettingsDialog = null
+        super.onStop()
     }
 
     override fun onResume() {
@@ -313,20 +321,45 @@ class HomeScreenActivity : BaseActivity() {
                     }
 
                     override fun onShowSettingsMenu(anchor: View) {
+                        val isSettingsLockActive = Prefs.isSettingsLockActive
                         showActionMenu(anchor) {
-                            option(iconRes = R.drawable.ic_dashboard_customize, labelRes = R.string.edit_home_screen) {
-                                startActivity(
-                                    Intent(this@HomeScreenActivity, SettingsActivity::class.java)
-                                        .setData("myapp://settings/home".toUri())
-                                )
-                            }
-                            option(iconRes = R.drawable.ic_settings, labelRes = R.string.settings) {
-                                startActivity(Intent(this@HomeScreenActivity, SettingsActivity::class.java))
+                            val settingsLabel =
+                                if (isSettingsLockActive) {
+                                    getString(
+                                        R.string.label_with_symbol,
+                                        getString(R.string.settings),
+                                        getString(R.string.lock_symbol)
+                                    )
+                                } else {
+                                    getString(R.string.settings)
+                                }
+                            option(
+                                iconRes = R.drawable.ic_settings,
+                                label = settingsLabel
+                            ) {
+                                val openSettings = {
+                                    startActivity(Intent(this@HomeScreenActivity, SettingsActivity::class.java))
+                                }
+                                if (isSettingsLockActive) {
+                                    showUnlockSettingsDialog(openSettings)
+                                } else {
+                                    openSettings()
+                                }
                             }
                         }
                     }
                 }
         )
+    }
+
+    /** Asks for the PIN and calls [onUnlocked] when it is correct. */
+    private fun showUnlockSettingsDialog(onUnlocked: () -> Unit) {
+        val pin = Prefs.settingsLockPin ?: return
+
+        unlockSettingsDialog?.dismiss()
+        val dialog = PinEntryDialog.show(this, pin) { onUnlocked() }
+        dialog.setOnDismissListener { if (unlockSettingsDialog === dialog) unlockSettingsDialog = null }
+        unlockSettingsDialog = dialog
     }
 
     private fun setupPermissionBanner() {

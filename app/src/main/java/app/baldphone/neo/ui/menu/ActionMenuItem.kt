@@ -21,7 +21,7 @@ sealed interface ActionMenuItem {
 
     data class Option(
         val icon: MenuIcon? = null,
-        @param:StringRes val labelRes: Int,
+        val label: MenuLabel,
         @param:ColorInt override val iconTint: Int? = null,
         override var enabled: Boolean = true,
         val onClick: (() -> Unit)? = null
@@ -52,4 +52,12 @@ sealed interface MenuIcon {
     ) : MenuIcon
 
     data class Drawable(val drawable: android.graphics.drawable.Drawable) : MenuIcon
+}
+
+sealed interface MenuLabel {
+    data class Resource(
+        @StringRes val resId: Int
+    ) : MenuLabel
+
+    data class Text(val text: CharSequence) : MenuLabel
 }

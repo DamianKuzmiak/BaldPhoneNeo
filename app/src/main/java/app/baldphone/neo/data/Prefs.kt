@@ -47,6 +47,16 @@ object Prefs {
         StatusBarMode::value
     )
 
+    /** `True` if the "More" icon in the home screen top bar is locked */
+    var settingsLockEnabled: Boolean by booleanPref(PrefKeys.KEY_SETTINGS_LOCK_ENABLED, false)
+
+    /** PIN that unlocks the "More" icon. Stored in plain text by design */
+    var settingsLockPin: String? by stringPref(PrefKeys.KEY_SETTINGS_LOCK_PIN, null)
+
+    /** Whether the "More" icon lock is currently active (enabled and a valid PIN is set). */
+    val isSettingsLockActive: Boolean
+        get() = settingsLockEnabled && settingsLockPin?.let(PinPolicy::isValidFormat) == true
+
     /**
      * Theme used by the application.
      */

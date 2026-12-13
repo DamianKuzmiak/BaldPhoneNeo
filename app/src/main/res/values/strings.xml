@@ -93,6 +93,15 @@
     <string name="settings_accessibility_touch_guard_title">Accidental touch protection</string>
     <string name="settings_accessibility_touch_guard_desc_on">The phone ignores accidental touches in a pocket or bag.</string>
     <string name="settings_accessibility_touch_guard_desc_off">The phone responds to every touch. Turn on if it acts on its own in your pocket.</string>
+    <string name="settings_security">Security</string>
+    <string name="settings_security_protect_title">Protect Settings</string>
+    <string name="settings_security_protect_desc_on">A PIN is required to access settings.</string>
+    <string name="settings_security_protect_desc_off">Turn on to prevent accidental access to settings.</string>
+    <string name="settings_security_pin_helper_hint">Enter %1$d to %2$d digits</string>
+    <string name="settings_security_pin_helper_valid">Protection is on</string>
+    <string name="dialog_pin_title">Enter PIN</string>
+    <string name="dialog_pin_hint">PIN</string>
+    <string name="dialog_pin_incorrect">Wrong PIN</string>
 
     <string name="camera">Camera</string>
     <string name="cancel">Cancel</string>

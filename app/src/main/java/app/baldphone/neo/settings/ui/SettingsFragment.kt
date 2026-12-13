@@ -26,6 +26,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_list) {
             Item(SettingId.Display, R.string.display_settings, R.drawable.screen_on_button),
             Item(SettingId.Accessibility, R.string.accessibility_settings, R.drawable.ic_settings_accessibility),
             Item(SettingId.Calls, R.string.settings_calls_section, R.drawable.ic_settings_phone),
+            Item(SettingId.Security, R.string.settings_security, R.drawable.ic_lock),
             Item(SettingId.System, R.string.settings_system, R.drawable.ic_manufacturing),
             Item(SettingId.Legacy, R.string.settings_old, R.drawable.ic_settings_application),
             Item(SettingId.Help, R.string.about, R.drawable.ic_info)
@@ -62,6 +63,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_list) {
                 is SettingId.Display -> R.id.action_settings_to_display
                 is SettingId.Accessibility -> R.id.action_settings_to_accessibility
                 is SettingId.Calls -> R.id.action_settings_to_calls
+                is SettingId.Security -> R.id.action_settings_to_security
                 is SettingId.System -> R.id.action_settings_to_system
                 is SettingId.Help -> R.id.action_settings_to_suppport
                 is SettingId.Legacy -> return
