@@ -3,6 +3,7 @@
 
 package app.baldphone.neo.activities
 
+import android.content.Intent
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Bundle
@@ -12,6 +13,7 @@ import android.view.View
 
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -19,6 +21,8 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 import app.baldphone.neo.R
@@ -32,6 +36,7 @@ import app.baldphone.neo.features.contacts.ui.details.ContactDetailsActivity
 import app.baldphone.neo.features.contacts.ui.list.ContactAdapter
 import app.baldphone.neo.permissions.PermissionManager
 import app.baldphone.neo.permissions.model.RuntimePermission
+import app.baldphone.neo.settings.ui.SettingsActivity
 import app.baldphone.neo.utils.getTextFromClipboard
 import app.baldphone.neo.viewmodels.DialerViewModel
 
@@ -85,6 +90,25 @@ class DialerActivity : BaseActivity() {
                     val isNumberEmpty = formatted.isEmpty()
                     updateBackspaceState(isNumberEmpty)
                     updateEmptyStateVisibility(adapter.itemCount > 0)
+                }
+        }
+        lifecycleScope.launch {
+            viewModel.openSettingsEvent
+                .flowWithLifecycle(lifecycle, Lifecycle.State.STARTED)
+                .collect {
+                    if (!Prefs.isSettingsLockActive) return@collect
+
+                    // Let the last DTMF tone finish before leaving the screen.
+                    delay(TONE_LENGTH_MS.toLong().milliseconds)
+                    startActivity(
+                        Intent(
+                            Intent.ACTION_VIEW,
+                            "baldphone://settings/security".toUri(),
+                            this@DialerActivity,
+                            SettingsActivity::class.java
+                        )
+                    )
+                    finish()
                 }
         }
     }
