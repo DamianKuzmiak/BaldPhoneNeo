@@ -4,7 +4,6 @@
 package app.baldphone.neo.permissions
 
 import android.content.Context
-import android.content.ContextWrapper
 import android.util.Log
 
 import androidx.fragment.app.FragmentActivity
@@ -14,6 +13,7 @@ import app.baldphone.neo.permissions.model.PermissionResult
 import app.baldphone.neo.permissions.model.RuntimePermission
 import app.baldphone.neo.permissions.model.SpecialPermission
 import app.baldphone.neo.permissions.ui.PermissionFragment
+import app.baldphone.neo.utils.findFragmentActivity
 
 /**
  * PermissionManager handles permission requests scoped to the specific Activity.
@@ -113,23 +113,14 @@ object PermissionManager {
         showRationale: Boolean = true,
         block: PermissionResultHandler.() -> Unit
     ) {
-        val activity = findFragmentActivity(context)
-        if (activity != null) {
-            checkOrRequest(activity, permission, showRationale, block)
+        val fragment = context.findFragmentActivity()
+        if (fragment != null) {
+            checkOrRequest(fragment, permission, showRationale, block)
         } else {
             Log.e(TAG, "Cannot check or request permission: Context is not a FragmentActivity wrapper: $context")
             val handler = PermissionResultHandler().apply(block)
             handler.handle(PermissionResult.Error)
         }
-    }
-
-    private fun findFragmentActivity(context: Context): FragmentActivity? {
-        var cur = context
-        while (cur is ContextWrapper) {
-            if (cur is FragmentActivity) return cur
-            cur = cur.baseContext
-        }
-        return null
     }
 
     /**

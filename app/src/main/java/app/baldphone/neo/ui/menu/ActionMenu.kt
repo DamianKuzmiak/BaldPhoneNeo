@@ -4,7 +4,6 @@
 package app.baldphone.neo.ui.menu
 
 import android.content.Context
-import android.content.ContextWrapper
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
@@ -31,6 +30,7 @@ import app.baldphone.neo.databinding.ViewDividerBinding
 import app.baldphone.neo.extensions.setCheckedState
 import app.baldphone.neo.extensions.setClickableAccessibilityRole
 import app.baldphone.neo.utils.dpToPx
+import app.baldphone.neo.utils.findLifecycleOwner
 
 /**
  * A custom popup window used to display a list of menu actions: options, toggles, and separators.
@@ -226,15 +226,6 @@ class ActionMenu(
     override fun onDestroy(owner: LifecycleOwner) {
         dismiss()
     }
-}
-
-private fun Context.findLifecycleOwner(): LifecycleOwner? {
-    var cur = this
-    while (cur is ContextWrapper) {
-        if (cur is LifecycleOwner) return cur
-        cur = cur.baseContext
-    }
-    return null
 }
 
 /** DSL Builder for creating action menus. */

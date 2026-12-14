@@ -5,7 +5,6 @@ package app.baldphone.neo.ui.dialogs
 
 import android.app.Activity
 import android.content.Context
-import android.content.ContextWrapper
 import android.os.Looper
 import android.util.Log
 import android.util.TypedValue
@@ -28,6 +27,7 @@ import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.snackbar.Snackbar
 
 import app.baldphone.neo.R
+import app.baldphone.neo.utils.findActivity
 
 object BaldSnackbar {
     enum class Type { ERROR, WARNING, INFO, SUCCESS }
@@ -88,7 +88,7 @@ object BaldSnackbar {
         type: Type = Type.INFO,
         duration: Int = LENGTH_SHORT
     ) {
-        val activity = findActivity(context)
+        val activity = context.findActivity()
         if (activity != null) {
             show(activity, message, type, duration)
         } else {
@@ -170,15 +170,6 @@ object BaldSnackbar {
         } else {
             view.post(showLogic)
         }
-    }
-
-    private fun findActivity(context: Context): Activity? {
-        var currentContext = context
-        while (currentContext is ContextWrapper) {
-            if (currentContext is Activity) return currentContext
-            currentContext = currentContext.baseContext
-        }
-        return null
     }
 
     private fun showToastFallback(context: Context, message: CharSequence, duration: Int) {
