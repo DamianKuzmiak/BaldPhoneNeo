@@ -35,6 +35,4 @@ jobs:
 
             # No signing secrets needed, the build produces an unsigned release apk.
             -   name: Build release apk
-                run: |
-                    chmod +x gradlew
-                    ./gradlew assembleRelease
+                run: ./gradlew assembleRelease
