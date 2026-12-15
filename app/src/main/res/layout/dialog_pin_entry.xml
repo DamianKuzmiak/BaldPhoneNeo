@@ -24,4 +24,16 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
+    <TextView
+        android:id="@+id/tv_forgot_pin"
+        style="@style/BackgroundText.Tiny"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:alpha="0.7"
+        android:gravity="center_vertical"
+        android:minHeight="24dp"
+        android:paddingHorizontal="8dp"
+        android:text="@string/dialog_pin_forgot" />
+
 </LinearLayout>

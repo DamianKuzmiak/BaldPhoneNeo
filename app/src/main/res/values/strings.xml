@@ -102,6 +102,9 @@
     <string name="dialog_pin_title">Enter PIN</string>
     <string name="dialog_pin_hint">PIN</string>
     <string name="dialog_pin_incorrect">Wrong PIN</string>
+    <string name="dialog_pin_forgot">Forgot PIN?</string>
+    <string name="dialog_pin_recovery_title">Recovery instruction</string>
+    <string name="dialog_pin_recovery_qr_description">QR code with instructions</string>
 
     <string name="camera">Camera</string>
     <string name="cancel">Cancel</string>

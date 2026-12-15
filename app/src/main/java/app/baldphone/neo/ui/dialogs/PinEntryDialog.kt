@@ -55,6 +55,8 @@ object PinEntryDialog {
             }
         }
 
+        binding.tvForgotPin.setOnClickListener { PinRecoveryDialog.show(context) }
+
         binding.etPin.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 // A correct PIN is accepted as soon as it is typed
