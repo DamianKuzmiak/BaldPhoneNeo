@@ -69,6 +69,7 @@
             android:text="@string/feedback_advanced"
             android:textAlignment="viewStart"
             android:textStyle="bold"
+            android:visibility="gone"
             app:drawableEndCompat="@drawable/drop_down_on_button" />
 
         <LinearLayout
@@ -79,12 +80,6 @@
             android:paddingTop="8dp"
             android:visibility="gone"
             tools:visibility="visible">
-
-            <!-- Temporary: emergency restore of the phased-out Notes feature. -->
-            <Button
-                android:id="@+id/button_restore_notes"
-                style="@style/Bald.Button.FullWidth"
-                android:text="@string/feedback_restore_notes" />
 
         </LinearLayout>
     </LinearLayout>

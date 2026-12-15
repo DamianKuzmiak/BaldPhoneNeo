@@ -167,8 +167,6 @@
     <string name="feedback_send">Send Email</string>
     <string name="feedback_subtitle">Share feedback or report a problem to help improve BaldPhone Neo.</string>
     <string name="feedback_include_info">Include technical details (recommended)</string>
-    <string name="feedback_restore_notes">Restore Notes</string>
-    <string name="feedback_restore_notes_done">Notes have been restored.</string>
 
     <string name="first_please_select_how_you_want_to_interact_with_buttons">Please choose your preferred accessibility level.</string>
     <string name="font_size">Font Size</string>

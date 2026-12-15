@@ -12,10 +12,8 @@ import androidx.core.view.isVisible
 
 import app.baldphone.neo.Constants
 import app.baldphone.neo.R
-import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.databinding.FragmentFeedbackBinding
 import app.baldphone.neo.settings.BaseSettingsFragment
-import app.baldphone.neo.ui.dialogs.showSuccessSnackbar
 import app.baldphone.neo.ui.dialogs.showWarningSnackbar
 import app.baldphone.neo.utils.getDeviceInfoFull
 import app.baldphone.neo.utils.startActivitySafe
@@ -35,13 +33,6 @@ class FeedbackFragment : BaseSettingsFragment(R.layout.fragment_feedback) {
 
             feedbackSendButton.setOnClickListener { sendFeedback() }
             feedbackAdvancedToggle.setOnClickListener { toggleAdvanced() }
-
-            // Temporary: emergency restore of the phased-out Notes feature.
-            buttonRestoreNotes.isVisible = !Prefs.hasNoteVisibleSetting()
-            buttonRestoreNotes.setOnClickListener {
-                Prefs.noteVisible = true
-                requireActivity().showSuccessSnackbar(R.string.feedback_restore_notes_done)
-            }
         }
     }
 

@@ -38,6 +38,8 @@ internal object PrefsMigrations {
         storage.edit { putInt(PrefKeys.PREFS_VERSION_KEY, CURRENT_PREFS_VERSION) }
     }
 
+    // TODO: When NotesView is removed, add a migration step that removes BPrefs.NOTE_KEY
+    //  and PrefKeys.KEY_NOTE_VISIBLE from storage (fewer keys = faster prefs load).
     private fun migrate1To2(storage: SharedPreferences) {
         val hasNoteSaved = !storage.getString(BPrefs.NOTE_KEY, null).isNullOrBlank()
         val hasUserChoice = storage.contains(PrefKeys.KEY_NOTE_VISIBLE)
