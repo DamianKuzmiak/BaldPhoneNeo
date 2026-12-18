@@ -49,6 +49,8 @@ class SoundButton
         private val audioManager = ContextCompat.getSystemService(context, AudioManager::class.java)
         private var isUserRequestedChange = false
         private var bindJob: Job? = null
+        private var onVolumeUp: () -> Unit = {}
+        private var onVolumeDown: () -> Unit = {}
         private val availableRingerModes: List<Int> by lazy {
             buildList {
                 add(AudioManager.RINGER_MODE_NORMAL)
@@ -96,11 +98,14 @@ class SoundButton
         /** Whether the ringer mode can be controlled. See [hasAdjustableVolume]. */
         fun isSupported(): Boolean = context.hasAdjustableVolume()
 
-        fun bind(lifecycleOwner: LifecycleOwner) {
+        fun bind(lifecycleOwner: LifecycleOwner, onVolumeUp: () -> Unit, onVolumeDown: () -> Unit) {
             if (!isSupported()) {
                 Log.w(TAG, "AudioManager is null or volume is fixed.")
                 return
             }
+
+            this.onVolumeUp = onVolumeUp
+            this.onVolumeDown = onVolumeDown
 
             bindJob?.cancel()
             bindJob =
@@ -134,7 +139,15 @@ class SoundButton
 
         private fun onSoundButtonLongClicked(anchor: View) {
             context.showActionMenu(anchor) {
-                showCancel = false
+                option(R.string.volume_up, R.drawable.ic_add, dismissOnClick = false) {
+                    onVolumeUp()
+                }
+                option(R.string.volume_down, R.drawable.ic_remove, dismissOnClick = false) {
+                    onVolumeDown()
+                }
+
+                separator()
+
                 availableRingerModes.forEach { mode ->
                     val info = getRingerModeUiInfo(mode)
                     option(info.menuLabelRes, info.iconRes) {

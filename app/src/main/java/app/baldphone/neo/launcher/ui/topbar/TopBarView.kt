@@ -38,6 +38,10 @@ class TopBarView
 
             fun onNotificationsClick()
 
+            fun onVolumeUp()
+
+            fun onVolumeDown()
+
             fun onShowSettingsMenu(anchor: View)
         }
 
@@ -82,7 +86,7 @@ class TopBarView
             val showSound = TopBarItem.SOUND !in hiddenItems && sound.isSupported()
             sound.isVisible = showSound
             if (showSound) {
-                sound.bind(lifecycleOwner)
+                sound.bind(lifecycleOwner, actions::onVolumeUp, actions::onVolumeDown)
             }
 
             // Notifications always shown

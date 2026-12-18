@@ -328,6 +328,8 @@
     <string name="sound">Sound</string>
     <string name="mute">Mute</string>
     <string name="vibrate">Vibrate</string>
+    <string name="volume_up">Volume up</string>
+    <string name="volume_down">Volume down</string>
     <string name="your_phone_doesnt_have_assistant_installed">Your Phone doesn\'t have an assistant installed.</string>
 
     <string name="status_bar_settings">Show status bar</string>

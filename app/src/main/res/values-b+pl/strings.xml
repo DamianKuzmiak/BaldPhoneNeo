@@ -343,6 +343,8 @@
     <string name="sound">Dźwięk</string>
     <string name="mute">Wycisz</string>
     <string name="vibrate">Wibracje</string>
+    <string name="volume_up">Głośniej</string>
+    <string name="volume_down">Ciszej</string>
     <string name="your_phone_doesnt_have_assistant_installed">Na tym telefonie nie jest zainstalowany asystent.</string>
     <string name="status_bar_settings">Wyświetlanie paska stanu</string>
     <string name="only_home_screen">Ekran główny</string>

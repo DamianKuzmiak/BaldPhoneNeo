@@ -16,6 +16,7 @@ import android.view.WindowManager
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
@@ -33,6 +34,7 @@ import kotlinx.coroutines.withContext
 
 import app.baldphone.neo.R
 import app.baldphone.neo.activities.BaseActivity
+import app.baldphone.neo.audio.OverlayVolumeFeedback
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.data.StatusBarMode
 import app.baldphone.neo.extensions.applyTopBarInsets
@@ -58,6 +60,10 @@ import com.bald.uriah.baldphone.views.ViewPagerHolder
 import com.bald.uriah.baldphone.views.home.NotesView
 
 class HomeScreenActivity : BaseActivity() {
+    private val viewModel: HomeScreenViewModel by viewModels()
+
+    private val volumeFeedback by lazy { OverlayVolumeFeedback(this) }
+
     val recognizerManager = NotesView.RecognizerManager()
 
     var baldPagerAdapter: BaldPagerAdapter? = null
@@ -165,6 +171,7 @@ class HomeScreenActivity : BaseActivity() {
         viewPagerHolder = null
         baldPagerAdapter = null
         permissionBanner = null
+        volumeFeedback.dismiss()
         super.onDestroy()
     }
 
@@ -259,6 +266,9 @@ class HomeScreenActivity : BaseActivity() {
                         updateViewPager(animate = false, resetToHome = false)
                     }
                 }
+                launch {
+                    viewModel.volumeChanges.collect { change -> volumeFeedback.show(change) }
+                }
             }
         }
     }
@@ -316,6 +326,10 @@ class HomeScreenActivity : BaseActivity() {
                         )
                     }
 
+                    override fun onVolumeUp() = viewModel.raiseVolume()
+
+                    override fun onVolumeDown() = viewModel.lowerVolume()
+
                     override fun onNotificationsClick() {
                         startActivitySafe(Intent(this@HomeScreenActivity, NotificationsActivity::class.java))
                     }
@@ -333,6 +347,7 @@ class HomeScreenActivity : BaseActivity() {
                                 } else {
                                     getString(R.string.settings)
                                 }
+
                             option(settingsLabel, R.drawable.ic_settings) {
                                 val openSettings = {
                                     startActivity(Intent(this@HomeScreenActivity, SettingsActivity::class.java))

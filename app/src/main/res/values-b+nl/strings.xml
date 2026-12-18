@@ -284,17 +284,14 @@ Deel het met hen!\"</string>
     <string name="sound">Geluid</string>
     <string name="mute">Stil</string>
     <string name="vibrate">Trillen</string>
+    <string name="volume_up">Harder</string>
+    <string name="volume_down">Zachter</string>
     <string name="your_phone_doesnt_have_assistant_installed">Er is geen assistent op uw apparaat geïnstalleerd.</string>
 
-
     <string name="status_bar_settings">Statusbalk tonen</string>
-
     <string name="only_home_screen">Startscherm</string>
     <string name="nowhere">Nergens</string>
     <string name="everywhere">Overal</string>
-
-
-    <string name="share_photo">Deel Foto</string>
 
     <string name="choose_language_for_keyboard">Kies Taal</string>
     <string name="hebrew">Hebreeuws</string>

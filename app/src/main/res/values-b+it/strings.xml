@@ -356,6 +356,8 @@
     <string name="sound">Suono</string>
     <string name="mute">Silenzioso</string>
     <string name="vibrate">Vibrazione</string>
+    <string name="volume_up">Più forte</string>
+    <string name="volume_down">Più piano</string>
     <string name="your_phone_doesnt_have_assistant_installed">Sul telefono non è installato alcun assistente.</string>
 
     <string name="status_bar_settings">Mostra barra di stato</string>
