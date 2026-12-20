@@ -278,6 +278,7 @@ Deel het met hen!\"</string>
 
     <string name="empty">Leeg</string>
     <string name="no_app_was_found">Er is geen overeenkomende app gevonden!</string>
+    <string name="no_other_apps_found">Geen andere apps gevonden</string>
     <string name="alarm">Alarm</string>
     <string name="no_new_notifications">Geen Nieuwe Notificaties</string>
     <string name="sound_mode">Geluidsmodus</string>

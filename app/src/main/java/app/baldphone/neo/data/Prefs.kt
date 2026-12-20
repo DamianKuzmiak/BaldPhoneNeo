@@ -217,6 +217,14 @@ object Prefs {
     /** Returns true if the [slot] has a custom app assigned or is empty. */
     fun isCustomized(slot: HomeSlot): Boolean = storage.contains(slot.key)
 
+    // Home Page 2 tiles: package name of the app the tile opens
+
+    var homeCalendarApp: String? by stringPref(PrefKeys.KEY_HOME_TILE_CALENDAR_APP, null)
+
+    var homeInternetApp: String? by stringPref(PrefKeys.KEY_HOME_TILE_INTERNET_APP, null)
+
+    var homeMapsApp: String? by stringPref(PrefKeys.KEY_HOME_TILE_MAPS_APP, null)
+
     // Pinned apps
 
     /**

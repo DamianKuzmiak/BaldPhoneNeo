@@ -61,6 +61,11 @@ object PrefKeys {
     const val KEY_HOME_SLOT_CAMERA = "CUSTOM_CAMERA_KEY"
     const val KEY_HOME_SLOT_LOCK_SCREEN = "CUSTOM_VIDEOS_KEY"
 
+    // Home Screen Page2 tiles (chosen app)
+    const val KEY_HOME_TILE_CALENDAR_APP = "home_page2_tile_calendar"
+    const val KEY_HOME_TILE_INTERNET_APP = "home_page2_tile_internet"
+    const val KEY_HOME_TILE_MAPS_APP = "home_page2_tile_maps"
+
     // Pinned apps and contacts
     const val KEY_PINNED_APPS = "pinned_apps"
     const val KEY_PINNED_CONTACTS = "pinned_contacts"

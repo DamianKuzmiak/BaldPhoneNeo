@@ -322,6 +322,7 @@
     <string name="empty">Empty</string>
     <string name="unknown">Unknown</string>
     <string name="no_app_was_found">No matching app was found!</string>
+    <string name="no_other_apps_found">No other apps found</string>
     <string name="alarm">Alarm</string>
     <string name="no_new_notifications">No New Notifications</string>
     <string name="sound_mode">Sound mode</string>

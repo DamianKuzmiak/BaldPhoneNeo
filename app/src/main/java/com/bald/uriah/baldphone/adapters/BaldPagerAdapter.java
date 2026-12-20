@@ -23,12 +23,12 @@ import androidx.annotation.NonNull;
 import androidx.core.util.Pools;
 
 import app.baldphone.neo.launcher.ui.HomePage1;
+import app.baldphone.neo.launcher.ui.HomePage2;
 
 import app.baldphone.neo.launcher.ui.HomeScreenActivity;
 import app.baldphone.neo.data.Prefs;
 import app.baldphone.neo.features.home.model.HomePinItem;
 import com.bald.uriah.baldphone.utils.BPrefs;
-import com.bald.uriah.baldphone.views.home.HomePage2;
 import com.bald.uriah.baldphone.views.home.HomeViewFactory;
 import com.bald.uriah.baldphone.views.home.NotesView;
 
@@ -82,7 +82,6 @@ public class BaldPagerAdapter extends BaldViewAdapter {
                 break;
             case 0:
                 view = new HomePage2(homeScreen);
-                view.setTag(HomePage2.TAG);
                 break;
             case 1:
                 view = new HomePage1(homeScreen, null);

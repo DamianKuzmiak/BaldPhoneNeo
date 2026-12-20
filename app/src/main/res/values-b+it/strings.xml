@@ -350,6 +350,7 @@
 
     <string name="empty">Vuoto</string>
     <string name="no_app_was_found">Nessuna app corrispondente trovata!</string>
+    <string name="no_other_apps_found">Nessun\'altra app trovata</string>
     <string name="alarm">Sveglia</string>
     <string name="no_new_notifications">Nessuna nuova notifica</string>
     <string name="sound_mode">Modalità audio</string>

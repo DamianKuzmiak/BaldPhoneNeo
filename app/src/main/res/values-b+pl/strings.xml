@@ -337,6 +337,7 @@
 
     <string name="empty">Pusty</string>
     <string name="no_app_was_found">Nie znaleziono aplikacji!</string>
+    <string name="no_other_apps_found">Nie znaleziono innych aplikacji</string>
     <string name="alarm">Alarm</string>
     <string name="no_new_notifications">Brak nowych powiadomień</string>
     <string name="sound_mode">Tryb dźwięku</string>
