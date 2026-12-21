@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/home_screen_padding"
+    android:paddingTop="@dimen/home_screen_padding"
+    android:paddingRight="@dimen/home_screen_padding">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_calendar"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/ic_calendar_month"
+            app:tileTitle="@string/calendar" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_internet"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/web_on_button"
+            app:tileTitle="@string/internet" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_maps"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/map_on_button"
+            app:tileTitle="@string/maps" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_pills"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/pill"
+            app:tileTitle="@string/pills" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_apps"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/apps_on_background"
+            app:tileTitle="@string/apps" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_photo"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/photo_on_button"
+            app:tileTitle="@string/photos" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_videos"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/movie_on_background"
+            app:tileTitle="@string/videos" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/bt_alarms"
+            style="@style/HomeTileItem"
+            app:tileIcon="@drawable/clock_on_background"
+            app:tileTitle="@string/alarms" />
+    </LinearLayout>
+</LinearLayout>

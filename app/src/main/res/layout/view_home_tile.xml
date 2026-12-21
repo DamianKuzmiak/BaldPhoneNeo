@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:layout_height="160dp"
+    tools:layout_width="140dp"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout"
+    tools:style="@style/HomeTile">
+
+    <ImageView
+        android:id="@+id/iv_icon"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="4"
+        android:importantForAccessibility="no"
+        android:paddingTop="10dp"
+        tools:src="@drawable/ic_default_app_icon" />
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="bottom|center_horizontal"
+        android:maxLines="2"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="8dp"
+        android:scrollHorizontally="false"
+        android:textColor="?bald_text_on_button"
+        android:textSize="@dimen/large"
+        tools:text="@string/everywhere" />
+
+</merge>

@@ -3,15 +3,15 @@
 
 package app.baldphone.neo.launcher.ui
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
+import android.content.res.Configuration
 import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -21,7 +21,8 @@ import kotlin.reflect.KMutableProperty0
 
 import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
-import app.baldphone.neo.databinding.FragmentHomePage2Binding
+import app.baldphone.neo.databinding.ViewHomePage2Binding
+import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.features.media.MediaMode
 import app.baldphone.neo.features.media.ui.browser.MediaActivity
 import app.baldphone.neo.launcher.apps.ui.AppsActivity
@@ -35,20 +36,25 @@ import com.bald.uriah.baldphone.activities.alarms.AlarmsActivity
 import com.bald.uriah.baldphone.activities.pills.PillsActivity
 import com.bald.uriah.baldphone.views.home.HomeView
 
+@SuppressLint("ViewConstructor")
 class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScreen) {
     private val packageManager: PackageManager
         get() = context.packageManager
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup): View {
-        val binding = FragmentHomePage2Binding.inflate(inflater, container, false)
+        val binding = ViewHomePage2Binding.inflate(inflater, container, false)
 
         setupTilesForExternalApps(binding)
         setupTiles(binding)
 
+        if (context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            binding.root.applyTopBarInsets()
+        }
+
         return binding.root
     }
 
-    private fun setupTiles(binding: FragmentHomePage2Binding) {
+    private fun setupTiles(binding: ViewHomePage2Binding) {
         binding.btApps.setOnClickListener {
             val intent = Intent(context, AppsActivity::class.java)
             homeScreen.startActivity(intent)
@@ -71,12 +77,10 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
         }
     }
 
-    private fun setupTilesForExternalApps(binding: FragmentHomePage2Binding) {
+    private fun setupTilesForExternalApps(binding: ViewHomePage2Binding) {
         setupAppTile(
             AppTile(
                 view = binding.btCalendar,
-                icon = binding.ivCalendar,
-                label = binding.tvCalendar,
                 defaultIcon = R.drawable.ic_calendar_month,
                 defaultLabel = R.string.calendar,
                 intents =
@@ -93,8 +97,6 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
         setupAppTile(
             AppTile(
                 view = binding.btInternet,
-                icon = binding.ivInternet,
-                label = binding.tvInternet,
                 defaultIcon = R.drawable.web_on_button,
                 defaultLabel = R.string.internet,
                 intents =
@@ -111,8 +113,6 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
         setupAppTile(
             AppTile(
                 view = binding.btMaps,
-                icon = binding.ivMaps,
-                label = binding.tvMaps,
                 defaultIcon = R.drawable.map_on_button,
                 defaultLabel = R.string.maps,
                 intents =
@@ -225,11 +225,8 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
         homeScreen.showErrorSnackbar(R.string.no_app_was_found)
     }
 
-    @Suppress("LongParameterList")
     private inner class AppTile(
-        val view: View,
-        val icon: ImageView,
-        val label: TextView,
+        val view: HomeTileView,
         @DrawableRes val defaultIcon: Int,
         @StringRes val defaultLabel: Int,
         val intents: List<Intent>,
@@ -249,8 +246,8 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
             } else {
                 // Show defaults
                 shownPackage = null
-                icon.setImageResource(defaultIcon)
-                label.setText(defaultLabel)
+                view.setIcon(defaultIcon)
+                view.setTitle(defaultLabel)
             }
         }
 
@@ -262,8 +259,8 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
         private fun bind(app: ResolveInfo) {
             shownPackage = app.packageName
             // TODO: loadIcon + loadLabel is slow on the main thread -> load off the main thread.
-            icon.setImageDrawable(app.loadIcon(packageManager))
-            label.text = app.loadLabel(packageManager)
+            view.setIcon(app.loadIcon(packageManager))
+            view.setTitle(app.loadLabel(packageManager))
         }
     }
 
