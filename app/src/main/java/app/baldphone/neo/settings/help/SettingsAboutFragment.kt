@@ -36,7 +36,7 @@ class SettingsAboutFragment : BaseSettingsFragment(R.layout.fragment_settings_ab
 
             feedbackLink.setOnClickListener { findNavController().navigate(R.id.action_about_to_feedback) }
 
-            whatsNew.setOnClickListener { showComingSoon() }
+            whatsNew.setOnClickListener { requireContext().openUrl(Constants.URL_WHATS_NEW) }
             webPage.setOnClickListener { requireContext().openUrl(Constants.URL_GITHUB_REPO) }
 
             credits.setOnClickListener { findNavController().navigate(R.id.action_about_to_credits) }

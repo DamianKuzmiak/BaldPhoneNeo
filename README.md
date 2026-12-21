@@ -6,7 +6,7 @@
 
 <a href="https://github.com/DamianKuzmiak/BaldPhoneNeo/releases/latest"><img src="https://img.shields.io/github/v/release/DamianKuzmiak/BaldPhoneNeo?style=flat-square" alt="GitHub release"></a>
 <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square" alt="License">
-<img src="https://img.shields.io/maintenance/yes/2026?style=flat-square" alt="Maintenance">
+<img src="https://img.shields.io/maintenance/yes/2027?style=flat-square" alt="Maintenance">
 
 
 ## Overview
@@ -52,26 +52,26 @@ While preserving the core vision, BaldPhone Neo introduces a refined interface, 
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/keyboard.jpg" width="505">
 </details>
 
-
 ## Download
 
-- **[Download the latest APK](https://github.com/DamianKuzmiak/BaldPhone/releases/latest)**
-- **F-Droid:** planned
+- **GitHub:** [Official APK releases](https://github.com/DamianKuzmiak/BaldPhoneNeo/releases)
+- **F-Droid:** Planned
+- **Google Play:** Not available due to excessively restrictive policies affecting apps that combine multiple system functions (Launcher, Phone, Messaging, Gallery, Alarm) in a single app, as _BaldPhone Neo_ does.
 
+### APK Signing Certificate SHA-256 Fingerprint
 
-## Direct APK Installation
+```text
+F6:20:77:B3:A7:A9:07:69:26:03:7B:5C:71:2B:A4:27:1F:B5:FB:47:12:54:44:4A:E5:40:6E:2E:F3:3D:F7:D4
+```
 
-1. Download the latest `.apk` file from the [Releases](https://github.com/DamianKuzmiak/BaldPhoneNeo/releases/latest) section.
-2. Enable installation from unknown sources in your device settings if prompted.
-3. Open the downloaded file and follow the system prompts.
+### Installation
+
+1. [Download the latest APK](https://github.com/DamianKuzmiak/BaldPhoneNeo/releases/latest).
+2. Allow installation from unknown sources if prompted.
+3. Open the APK and follow the system prompts.
 
 > [!WARNING]
-> Installing APK files outside Google Play Store could require additional advanced steps starting in 2027.
-> For information regarding open app distribution standards, visit [KeepAndroidOpen](https://keepandroidopen.org/).
-
-> [!NOTE]
-> **Google Play Availability:** BaldPhone Neo is not distributed via Google Play due to strict policy limitations regarding core accessibility and system-level permissions required for its comprehensive functionality.
-
+> Starting in 2027, Google's new developer verification rules (which apply to most Android phones) might make installing APKs harder. I haven't enrolled in Google's verification program yet, and I'm still undecided on whether I will. Therefore, **additional installation steps may currently be required**. Learn more at [Keep Android Open](https://keepandroidopen.org/).
 
 ## Get Involved
 
