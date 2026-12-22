@@ -205,10 +205,6 @@
     <string name="nfc">NFC</string>
     <string name="no">No</string>
     <string name="note">Note</string>
-    <string name="notes">Notes</string>
-    <string name="notes_deprecation_banner">The Notes feature will be disabled soon.\nPlease back up your notes so you don\'t lose them.</string>
-    <string name="notes_settings">Notes</string>
-    <string name="notes_settings_subtext">Enable or disable the Notes page on the home screen.</string>
     <string name="notifications">Notifications</string>
 
     <string name="of">of</string>
@@ -302,7 +298,6 @@
     <string name="whatsapp">Whatsapp</string>
     <string name="wifi">Wifi</string>
     <string name="will_repeat_only_once">will repeat only once!</string>
-    <string name="write">Write</string>
     <string name="yes">Yes</string>
     <string name="yesterday">Yesterday</string>
     <string name="nothing">Nothing</string>

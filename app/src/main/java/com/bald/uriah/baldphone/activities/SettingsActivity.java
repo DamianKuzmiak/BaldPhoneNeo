@@ -50,7 +50,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import app.baldphone.neo.core.assisttouch.ViewExtensionsKt;
-import app.baldphone.neo.data.Prefs;
 import app.baldphone.neo.extensions.ViewExtensions;
 import app.baldphone.neo.views.TitleBarView;
 
@@ -168,23 +167,6 @@ public class SettingsActivity extends BaldActivity {
         mainCategory.add(fontSettingsItem);
 
         mainCategory.add(new RunnableSettingsItem(R.string.time_changer, v -> startActivity(new Intent(this, PillTimeSetterActivity.class)), R.drawable.pill));
-
-        // The Notes feature is being phased out
-        if (Prefs.hasNoteVisibleSetting()) {
-            mainCategory.add(new BDBSettingsItem(R.string.notes_settings,
-                BDB.from(this)
-                        .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
-                        .setTitle(R.string.notes_settings)
-                        .setSubText(R.string.notes_settings_subtext)
-                        .setOptions(R.string.yes, R.string.no)
-                        .setPositiveButtonListener(params -> {
-                            Prefs.setNoteVisible((Integer) params[0] == 0);
-                            return true;
-                        })
-                        .setOptionsStartingIndex(() -> Prefs.getNoteVisible() ? 0 : 1),
-                R.drawable.note_on_button
-            ));
-        }
 
         mainCategory.add(new BDBSettingsItem(R.string.dialer_sounds,
                 BDB.from(this)

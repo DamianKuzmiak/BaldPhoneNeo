@@ -245,16 +245,6 @@ object Prefs {
      */
     var pinnedContacts: List<String> by stringListPref(PrefKeys.KEY_PINNED_CONTACTS)
 
-    /**
-     * Controls whether the notes page is visible on the home screen.
-     */
-    @JvmStatic
-    var noteVisible: Boolean by booleanPref(PrefKeys.KEY_NOTE_VISIBLE, false)
-
-    /** Temporary, for the Notes phase-out. */
-    @JvmStatic
-    fun hasNoteVisibleSetting(): Boolean = storage.contains(PrefKeys.KEY_NOTE_VISIBLE)
-
     /** Top bar icons hidden by the user. Empty means all icons are shown. */
     var hiddenTopBarItems: Set<TopBarItem> by enumSetPref(
         PrefKeys.KEY_HOME_TOPBAR_HIDDEN_ITEMS,

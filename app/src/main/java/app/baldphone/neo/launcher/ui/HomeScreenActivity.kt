@@ -3,19 +3,16 @@
 
 package app.baldphone.neo.launcher.ui
 
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.SystemClock
-import android.speech.RecognizerIntent
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
 
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -45,36 +42,22 @@ import app.baldphone.neo.settings.ui.SettingsActivity
 import app.baldphone.neo.ui.dialogs.BaldDialog
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
 import app.baldphone.neo.ui.dialogs.PinEntryDialog
-import app.baldphone.neo.ui.dialogs.showErrorSnackbar
 import app.baldphone.neo.ui.menu.showActionMenu
 import app.baldphone.neo.utils.HomeAppUtils
 import app.baldphone.neo.utils.startActivitySafe
 
 import com.bald.uriah.baldphone.adapters.BaldPagerAdapter
 import com.bald.uriah.baldphone.views.ViewPagerHolder
-import com.bald.uriah.baldphone.views.home.NotesView
 
 class HomeScreenActivity : BaseActivity() {
     private val viewModel: HomeScreenViewModel by viewModels()
 
     private val volumeFeedback by lazy { OverlayVolumeFeedback(this) }
 
-    val recognizerManager = NotesView.RecognizerManager()
-
     var baldPagerAdapter: BaldPagerAdapter? = null
         private set
 
     private var viewPagerHolder: ViewPagerHolder? = null
-
-    private val speechRecognizerLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == RESULT_OK) {
-                val spokenText =
-                    result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
-                        ?: return@registerForActivityResult
-                recognizerManager.onSpeechRecognizerResult(spokenText)
-            }
-        }
 
     private var lastBackPressedTime = 0L
     private var isFirstResume = true
@@ -158,7 +141,6 @@ class HomeScreenActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
-        recognizerManager.setHomeScreen(null)
         viewPagerHolder = null
         baldPagerAdapter = null
         permissionBanner = null
@@ -181,20 +163,6 @@ class HomeScreenActivity : BaseActivity() {
         }
     }
 
-    fun displaySpeechRecognizer() {
-        try {
-            speechRecognizerLauncher.launch(
-                Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(
-                    RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
-                )
-            )
-        } catch (e: ActivityNotFoundException) {
-            Log.e(TAG, "Speech recognizer not found: ${e.message}")
-            showErrorSnackbar(R.string.no_app_was_found)
-        }
-    }
-
     private fun setupViews() {
         viewPagerHolder = findViewById(R.id.view_pager_holder)
 
@@ -211,7 +179,6 @@ class HomeScreenActivity : BaseActivity() {
             setCurrentItem(adapter.startingPage)
         }
 
-        recognizerManager.setHomeScreen(this)
         setupPermissionBanner()
 
         onBackPressedDispatcher.addCallback(this) {
@@ -399,7 +366,6 @@ class HomeScreenActivity : BaseActivity() {
     private data class PrefsSnapshot(
         val accessibilityLevel: Int,
         val hiddenTopBarItems: Set<TopBarItem>,
-        val noteVisible: Boolean,
         val statusBarMode: StatusBarMode
     ) {
         companion object {
@@ -407,7 +373,6 @@ class HomeScreenActivity : BaseActivity() {
                 PrefsSnapshot(
                     accessibilityLevel = Prefs.accessibilityLevel.value,
                     hiddenTopBarItems = Prefs.hiddenTopBarItems,
-                    noteVisible = Prefs.noteVisible,
                     statusBarMode = Prefs.statusBarMode
                 )
         }

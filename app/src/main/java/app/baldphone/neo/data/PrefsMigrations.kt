@@ -12,10 +12,11 @@ import androidx.core.content.edit
 
 import app.baldphone.neo.data.pinned.LegacyPredefinedPins
 
-import com.bald.uriah.baldphone.utils.BPrefs
-
 internal object PrefsMigrations {
     private const val TAG = "PrefsMigrations"
+
+    // TODO: In the next migration step (v3 -> v4), also remove the legacy Notes keys from storage
+    //  "NOTE_KEY" and "NOTE_VISIBLE_KEY". The Notes feature is already completely removed.
 
     /** Current prefs schema version. Bump it together with adding a new migration step. */
     private const val CURRENT_PREFS_VERSION = 3
@@ -32,9 +33,7 @@ internal object PrefsMigrations {
      *
      * Version history:
      * - v1: initial versioned store.
-     * - v2: [Prefs.noteVisible] now defaults to false (it was true). The key is kept (as `true`)
-     *       only for users with a saved note who never changed the setting or enabled Notes.
-     *       Otherwise (no saved note, or Notes turned off) the key is removed, so Notes are hidden.
+     * - v2: Notes visibility default changed (step removed together with the Notes feature, after v15.3.0).
      * - v3: pinned items moved from legacy files into [Prefs]:
      *     - pinned predefined apps (from "predefined_pinned_apps"), stored as stable keys instead of component names
      *     - pinned contacts (from "PINNED_CONTACTS_KEY"), stored under [Prefs.pinnedContacts]
@@ -45,28 +44,9 @@ internal object PrefsMigrations {
 
         Log.i(TAG, "migrate: from v$oldVersion to v$CURRENT_PREFS_VERSION")
 
-        if (oldVersion < 2) migrate1To2(storage)
         migrate2To3(context)
 
         storage.edit { putInt(PrefKeys.PREFS_VERSION_KEY, CURRENT_PREFS_VERSION) }
-    }
-
-    // TODO: When NotesView is removed, add a migration step that removes BPrefs.NOTE_KEY
-    //  and PrefKeys.KEY_NOTE_VISIBLE from storage (fewer keys = faster prefs load).
-    private fun migrate1To2(storage: SharedPreferences) {
-        val hasNoteSaved = !storage.getString(BPrefs.NOTE_KEY, null).isNullOrBlank()
-        val hasUserChoice = storage.contains(PrefKeys.KEY_NOTE_VISIBLE)
-        val turnedOffByUser = hasUserChoice && !storage.getBoolean(PrefKeys.KEY_NOTE_VISIBLE, false)
-
-        when {
-            // No saved note, or Notes turned off by the user -> remove the key, so Notes are hidden.
-            !hasNoteSaved || turnedOffByUser -> storage.edit { remove(PrefKeys.KEY_NOTE_VISIBLE) }
-
-            // Has a note but never changed the setting (old default "visible") -> keep Notes visible.
-            !hasUserChoice -> storage.edit { putBoolean(PrefKeys.KEY_NOTE_VISIBLE, true) }
-
-            // Has a note and Notes explicitly enabled -> keep the stored `true`.
-        }
     }
 
     private fun migrate2To3(context: Context) {

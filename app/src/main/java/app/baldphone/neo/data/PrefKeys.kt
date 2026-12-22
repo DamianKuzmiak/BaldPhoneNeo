@@ -71,6 +71,4 @@ object PrefKeys {
     // Pinned apps and contacts
     const val KEY_PINNED_APPS = "pinned_apps"
     const val KEY_PINNED_CONTACTS = "pinned_contacts"
-
-    const val KEY_NOTE_VISIBLE = BPrefs.NOTE_VISIBLE_KEY
 }

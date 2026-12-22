@@ -26,11 +26,8 @@ import app.baldphone.neo.launcher.ui.HomePage1;
 import app.baldphone.neo.launcher.ui.HomePage2;
 
 import app.baldphone.neo.launcher.ui.HomeScreenActivity;
-import app.baldphone.neo.data.Prefs;
 import app.baldphone.neo.features.home.model.HomePinItem;
-import com.bald.uriah.baldphone.utils.BPrefs;
 import app.baldphone.neo.launcher.ui.HomePage3;
-import com.bald.uriah.baldphone.views.home.NotesView;
 
 import java.util.Collections;
 import java.util.List;
@@ -40,25 +37,20 @@ import java.util.List;
  * It contains:
  * {@link HomePage1}
  * {@link HomePage2}
- * {@link NotesView}
  * {@link HomePage3} (For accessing Apps)
  * Notice - it uses Views and not Fragments
  */
 public class BaldPagerAdapter extends BaldViewAdapter {
     private static final String TAG = BaldPagerAdapter.class.getSimpleName();
     private final Pools.SimplePool<HomePage3> factoryPool = new Pools.SimplePool<>(10);
-    /**
-     * This field holds the index of the {@link HomePage1}.
-     * It depends on the value of {@link BPrefs#NOTE_VISIBLE_KEY} in {@link BPrefs}
-     */
-    public int startingPage;
+    /** The index of the {@link HomePage1}. */
+    public final int startingPage = 1;
     public List<HomePinItem> pinnedList = Collections.emptyList();
     private int numItemsBefore, numItems;
     private HomeScreenActivity homeScreen;
 
     public BaldPagerAdapter(HomeScreenActivity homeScreen) {
         this.homeScreen = homeScreen;
-        startingPage = (Prefs.getNoteVisible() ? 2 : 1);
         numItems = numItemsBefore = startingPage + 1;
     }
 
@@ -76,10 +68,6 @@ public class BaldPagerAdapter extends BaldViewAdapter {
     public View getItem(int position) {
         final View view;
         switch (position) {
-            case -1:
-                view = new NotesView(homeScreen);
-                view.setTag(NotesView.TAG);
-                break;
             case 0:
                 view = new HomePage2(homeScreen);
                 break;
