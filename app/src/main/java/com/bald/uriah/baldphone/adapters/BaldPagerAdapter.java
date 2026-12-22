@@ -29,7 +29,7 @@ import app.baldphone.neo.launcher.ui.HomeScreenActivity;
 import app.baldphone.neo.data.Prefs;
 import app.baldphone.neo.features.home.model.HomePinItem;
 import com.bald.uriah.baldphone.utils.BPrefs;
-import com.bald.uriah.baldphone.views.home.HomeViewFactory;
+import app.baldphone.neo.launcher.ui.HomePage3;
 import com.bald.uriah.baldphone.views.home.NotesView;
 
 import java.util.Collections;
@@ -41,12 +41,12 @@ import java.util.List;
  * {@link HomePage1}
  * {@link HomePage2}
  * {@link NotesView}
- * {@link HomeViewFactory} (For accessing Apps)
+ * {@link HomePage3} (For accessing Apps)
  * Notice - it uses Views and not Fragments
  */
 public class BaldPagerAdapter extends BaldViewAdapter {
     private static final String TAG = BaldPagerAdapter.class.getSimpleName();
-    private final Pools.SimplePool<HomeViewFactory> factoryPool = new Pools.SimplePool<>(10);
+    private final Pools.SimplePool<HomePage3> factoryPool = new Pools.SimplePool<>(10);
     /**
      * This field holds the index of the {@link HomePage1}.
      * It depends on the value of {@link BPrefs#NOTE_VISIBLE_KEY} in {@link BPrefs}
@@ -69,7 +69,7 @@ public class BaldPagerAdapter extends BaldViewAdapter {
     public void obtainAppList(List<HomePinItem> list) {
         pinnedList = list;
         numItems =
-                numItemsBefore + (pinnedList.size() / HomeViewFactory.AMOUNT_PER_PAGE + (pinnedList.size() % HomeViewFactory.AMOUNT_PER_PAGE == 0 ? 0 : 1));
+                numItemsBefore + (pinnedList.size() / HomePage3.AMOUNT_PER_PAGE + (pinnedList.size() % HomePage3.AMOUNT_PER_PAGE == 0 ? 0 : 1));
         notifyDataSetChanged();
     }
 
@@ -87,12 +87,11 @@ public class BaldPagerAdapter extends BaldViewAdapter {
                 view = new HomePage1(homeScreen, null);
                 break;
             default:
-                HomeViewFactory homeFragmentFactory = factoryPool.acquire();
+                HomePage3 homeFragmentFactory = factoryPool.acquire();
                 if (homeFragmentFactory == null)
-                    homeFragmentFactory = new HomeViewFactory(homeScreen);
+                    homeFragmentFactory = new HomePage3(homeScreen);
                 view = homeFragmentFactory;
-                ((HomeViewFactory) view).populate(position - 2);
-                view.setTag(HomeViewFactory.TAG + (position - 2));
+                ((HomePage3) view).populate(position - 2);
                 break;
         }
         return view;
@@ -114,15 +113,14 @@ public class BaldPagerAdapter extends BaldViewAdapter {
     public void destroyItem(@NonNull ViewGroup container, int position, @NonNull Object object) {
         final int virtualPosition = position - (startingPage - 1);
         super.destroyItem(container, virtualPosition, object);
-        if (object instanceof HomeViewFactory) {
-            final HomeViewFactory homeFragmentFactory = (HomeViewFactory) object;
-            homeFragmentFactory.recycle();
-            factoryPool.release(homeFragmentFactory);
+        if (object instanceof HomePage3 homePinsView) {
+            homePinsView.recycle();
+            factoryPool.release(homePinsView);
         }
     }
 
     @Override
     public int getItemPosition(@NonNull Object object) {
-        return object instanceof HomeViewFactory ? POSITION_NONE : super.getItemPosition(object);
+        return object instanceof HomePage3 ? POSITION_NONE : super.getItemPosition(object);
     }
 }

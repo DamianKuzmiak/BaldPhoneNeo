@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/home_screen_padding"
+    android:paddingTop="10dp"
+    android:paddingRight="@dimen/home_screen_padding">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a00"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a01"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a02"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a03"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a10"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a11"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a12"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+
+        <app.baldphone.neo.launcher.ui.HomeTileView
+            android:id="@+id/a13"
+            style="@style/HomeTileItem"
+            android:visibility="invisible" />
+    </LinearLayout>
+</LinearLayout>
