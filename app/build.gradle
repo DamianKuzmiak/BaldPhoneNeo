@@ -106,8 +106,6 @@ dependencies {
     implementation 'com.google.android.material:material:1.13.0' // Newer versions require minSdk 23+
     implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.41'
 
-    implementation 'com.github.bumptech.glide:glide:5.0.5'
-    ksp 'com.github.bumptech.glide:ksp:5.0.5'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     implementation 'io.coil-kt.coil3:coil-android:3.4.0' // Newer versions require minSdk 23+
     implementation 'io.getstream:photoview:1.0.3'

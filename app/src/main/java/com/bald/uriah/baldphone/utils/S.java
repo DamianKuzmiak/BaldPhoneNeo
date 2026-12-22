@@ -16,75 +16,28 @@
 
 package com.bald.uriah.baldphone.utils;
 
-import android.app.Activity;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.util.Log;
-import android.util.TypedValue;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.PopupWindow;
-import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import androidx.recyclerview.widget.DividerItemDecoration;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import app.baldphone.neo.utils.IntentUtilsKt;
 
 import app.baldphone.neo.R;
 import com.bald.uriah.baldphone.activities.BaldActivity;
 
-import org.joda.time.DateTime;
-
 import java.lang.ref.WeakReference;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * S - Static. Static methods which are used everywhere in the platform.
  */
 public class S {
     public static final String BALD_IMPORTANT_MESSAGE = "Bald Important Message";
-    private static final float DIM_AMOUNT = 0.5f;
-    private static final String EMPTY = "";
 
     public static void logImportant(@Nullable CharSequence charSequence) {
         Log.e(BALD_IMPORTANT_MESSAGE, String.valueOf(charSequence));
-    }
-
-    public static void shareBaldPhone(@NonNull final BaldActivity baldActivity) {
-        BDB.from(baldActivity)
-                .setTitle(R.string.share_baldphone)
-                .setSubText(R.string.share_bald_phone_subtext)
-                .addFlag(BDialog.FLAG_YES | BDialog.FLAG_NO)
-                .setPositiveButtonListener(params -> {
-                    IntentUtilsKt.share(baldActivity, new Intent(Intent.ACTION_SEND)
-                            .setType("text/plain")
-                            .putExtra(Intent.EXTRA_TEXT, baldActivity.getString(R.string.share_actual_text)));
-                    return true;
-                })
-                .show();
-    }
-
-    public static void hideKeyboard(@NonNull Activity activity) {
-        final InputMethodManager imm = (InputMethodManager) activity.getSystemService(Activity.INPUT_METHOD_SERVICE);
-        View view = activity.getCurrentFocus();
-        if (view == null) view = new View(activity);
-        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
 
     @StringRes
@@ -117,29 +70,6 @@ public class S {
         return String.format("%s:%s", hours < 10 ? "0" + hours : hours, minutes < 10 ? "0" + minutes : minutes);
     }
 
-    public static String stringTimeFromLong(@NonNull Context context, long timeStamp, boolean withHoursAndMinutes) {
-        final DateTime now = DateTime.now(); //immutable
-        //time will be before now. so this is checking if event occurred today
-        final DateTime dateTime = new DateTime(timeStamp);
-        Calendar c = Calendar.getInstance();
-        c.setTime(dateTime.toDate());
-        if (dateTime.isAfter(now.withMillisOfDay(0))) {
-            return withHoursAndMinutes ? S.numberToAlarmString(dateTime.getHourOfDay(), dateTime.getMinuteOfHour())
-                    :
-                    context.getString(R.string.today)
-                    ;
-        } else if (dateTime.isAfter(now.withMillisOfDay(0).minusDays(1))) {
-            return withHoursAndMinutes ?
-                    String.format("%s %s", context.getString(R.string.yesterday), S.numberToAlarmString(dateTime.getHourOfDay(), dateTime.getMinuteOfHour()))
-                    :
-                    context.getString(R.string.yesterday);
-        } else if (dateTime.isAfter(now.withMillisOfDay(0).withDayOfWeek(1))) {
-            return c.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG, Locale.getDefault());
-        } else {
-            return new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(timeStamp);
-        }
-    }
-
     public static void showAreYouSureYouWantToDelete(@NonNull final String what, @NonNull final BaldActivity baldActivity, @NonNull final Runnable deleteRunnable) {
         final CharSequence title = String.format(baldActivity.getString(R.string.delete___), what);
         final CharSequence message = String.format(baldActivity.getString(R.string.are_you_sure_you_want_to_delete___), what);
@@ -155,21 +85,6 @@ public class S {
                 .show();
     }
 
-    public static void startComponentName(final Context context, final ComponentName componentName, final long userId) {
-        IntentUtilsKt.startComponentName(context, componentName, userId);
-    }
-
-    public static void applyDim(@NonNull ViewGroup parent) {
-        final Drawable dim = new ColorDrawable(Color.BLACK);
-        dim.setBounds(0, 0, parent.getWidth(), parent.getHeight());
-        dim.setAlpha((int) (255 * DIM_AMOUNT));
-        parent.getOverlay().add(dim);
-    }
-
-    public static void clearDim(@NonNull ViewGroup parent) {
-        parent.getOverlay().clear();
-    }
-
     public static <T> List<WeakReference<T>> cleanWeakList(List<WeakReference<T>> list) {
         final List<WeakReference<T>> ret = new ArrayList<>();
         for (WeakReference<T> tWeakReference : list) {
@@ -178,50 +93,6 @@ public class S {
                 ret.add(new WeakReference<>(t));
         }
         return ret;
-    }
-
-    public static void showDropDownPopup(Activity baldActivity, int windowsWidth, DropDownRecyclerViewAdapter.DropDownListener dropDownListener, View view) {
-        final RelativeLayout dropDownContainer = (RelativeLayout) LayoutInflater.from(baldActivity).inflate(R.layout.drop_down_recycler_view, null, false);
-        final RecyclerView recyclerView = dropDownContainer.findViewById(R.id.recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(baldActivity) {
-            @Override
-            public boolean canScrollVertically() {
-                return false;
-            }
-        });
-        final PopupWindow popupWindow = new PopupWindow(dropDownContainer, (int) (windowsWidth / 1.3),
-                (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 82 * dropDownListener.size(), baldActivity.getResources().getDisplayMetrics()), true);
-
-        DividerItemDecoration itemDecoration = new DividerItemDecoration(baldActivity,
-                ((LinearLayoutManager) recyclerView.getLayoutManager()).getOrientation());
-        recyclerView.addItemDecoration(itemDecoration);
-
-        recyclerView.setAdapter(new DropDownRecyclerViewAdapter(baldActivity, popupWindow, dropDownListener));
-
-        final ViewGroup root = (ViewGroup) baldActivity.getWindow().getDecorView().getRootView();
-        if (root == null) throw new AssertionError();
-        popupWindow.setOnDismissListener(() -> {
-            S.clearDim(root);
-            dropDownListener.onDismiss();
-        });
-        popupWindow.setBackgroundDrawable(baldActivity.getDrawable(R.drawable.empty));
-        popupWindow.showAsDropDown(view);
-//        baldActivity.autoDismiss(popupWindow);
-        S.applyDim(root);
-    }
-
-    /**
-     * https://github.com/bumptech/glide/issues/1484#issuecomment-365625087
-     */
-    public static boolean isValidContextForGlide(final Context context) {
-        if (context == null) {
-            return false;
-        }
-        if (context instanceof Activity) {
-            final Activity activity = (Activity) context;
-            return !activity.isDestroyed() && !activity.isFinishing();
-        }
-        return true;
     }
 
     public static int blendColors(final int color1, final int color2, final float ratio) {
