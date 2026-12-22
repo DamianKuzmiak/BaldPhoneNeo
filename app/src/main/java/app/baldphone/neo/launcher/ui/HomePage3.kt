@@ -5,8 +5,7 @@ package app.baldphone.neo.launcher.ui
 
 import android.content.res.Configuration
 import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.widget.LinearLayout
 
 import androidx.core.view.isInvisible
 
@@ -24,34 +23,19 @@ import app.baldphone.neo.launcher.apps.AppIconBinder
 import app.baldphone.neo.launcher.apps.data.db.AppEntry
 import app.baldphone.neo.utils.startComponentName
 
-import com.bald.uriah.baldphone.views.home.HomeView
-
 /** A single Home Screen page with pinned apps and contacts. */
 @Suppress("ViewConstructor")
-class HomePage3(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScreen) {
-    // Assigned in onCreateView!
-    private lateinit var slots: List<HomeTileView>
+class HomePage3(private val homeScreen: HomeScreenActivity) :
+    LinearLayout(homeScreen, null, 0, R.style.HomeTilesPage) {
+    private val binding = ViewHomePage3Binding.inflate(LayoutInflater.from(context), this)
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup): View {
-        val binding = ViewHomePage3Binding.inflate(inflater, container, false)
+    private val slots: List<HomeTileView> =
+        with(binding) { listOf(a00, a10, a01, a11, a02, a12, a03, a13) }
 
-        slots =
-            listOf(
-                binding.a00,
-                binding.a10,
-                binding.a01,
-                binding.a11,
-                binding.a02,
-                binding.a12,
-                binding.a03,
-                binding.a13
-            )
-
+    init {
         if (context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            binding.root.applyTopBarInsets()
+            applyTopBarInsets()
         }
-
-        return binding.root
     }
 
     fun populate(index: Int) {

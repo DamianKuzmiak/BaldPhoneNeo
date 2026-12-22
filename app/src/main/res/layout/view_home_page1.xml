@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <!-- Notifications / Clock area -->
+    <FrameLayout
+        android:id="@+id/notification_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1.9">
+
+        <include
+            android:id="@+id/notification_area"
+            layout="@layout/notification_area"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+        <app.baldphone.neo.features.notifications.ui.NotificationItemView
+            android:id="@+id/notification_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="8dp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </FrameLayout>
+
+    <!-- Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="6dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_contacts"
+            style="@style/HomeButtonTile.AccentGreen"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            app:__src="@drawable/human_on_background"
+            app:__text="@string/contacts" />
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_recent"
+            style="@style/HomeButtonTile.AccentGreen"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            app:__src="@drawable/history_on_background"
+            app:__text="@string/recent" />
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_dialer"
+            style="@style/HomeButtonTile.AccentGreen"
+            android:layout_height="match_parent"
+            app:__src="@drawable/phone_on_background"
+            app:__text="@string/dialer" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="6dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_camera"
+            style="@style/HomeButtonTile.AccentBlue"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            app:__src="@drawable/camera_on_background"
+            app:__text="@string/camera" />
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_whatsapp"
+            style="@style/HomeButtonTile.AccentBlue"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            app:__src="@drawable/whatsapp_on_background"
+            app:__text="@string/whatsapp" />
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_messages"
+            style="@style/HomeButtonTile.AccentBlue"
+            android:layout_height="match_parent"
+            app:__src="@drawable/message_on_background"
+            app:__text="@string/messages" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_emergency"
+            style="@style/HomeButtonTile.AccentPurple"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            app:__src="@drawable/emergency"
+            app:__text="@string/sos" />
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_assistant"
+            style="@style/HomeButtonTile.AccentPurple"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            app:__src="@drawable/voice_on_background"
+            app:__text="@string/assistant" />
+
+        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+            android:id="@+id/bt_lock_screen"
+            style="@style/HomeButtonTile.AccentPurple"
+            android:layout_height="match_parent"
+            app:__src="@drawable/icon_lock_outline"
+            app:__text="@string/label_lock_screen_short" />
+    </LinearLayout>
+
+</merge>

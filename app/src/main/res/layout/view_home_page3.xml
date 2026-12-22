@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:baselineAligned="false"
-    android:orientation="horizontal"
-    android:paddingLeft="@dimen/home_screen_padding"
-    android:paddingTop="10dp"
-    android:paddingRight="@dimen/home_screen_padding">
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -61,4 +56,4 @@
             style="@style/HomeTileItem"
             android:visibility="invisible" />
     </LinearLayout>
-</LinearLayout>
+</merge>

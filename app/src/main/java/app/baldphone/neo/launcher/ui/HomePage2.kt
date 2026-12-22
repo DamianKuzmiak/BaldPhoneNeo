@@ -9,9 +9,9 @@ import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.content.res.Configuration
 import android.os.Build
+import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.widget.LinearLayout
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -34,24 +34,24 @@ import app.baldphone.neo.utils.startActivityWithNewTaskClear
 
 import com.bald.uriah.baldphone.activities.alarms.AlarmsActivity
 import com.bald.uriah.baldphone.activities.pills.PillsActivity
-import com.bald.uriah.baldphone.views.home.HomeView
 
 @SuppressLint("ViewConstructor")
-class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScreen) {
+class HomePage2(private val homeScreen: HomeScreenActivity) : LinearLayout(homeScreen, null, 0, R.style.HomeTilesPage) {
     private val packageManager: PackageManager
         get() = context.packageManager
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup): View {
-        val binding = ViewHomePage2Binding.inflate(inflater, container, false)
+    private val binding = ViewHomePage2Binding.inflate(LayoutInflater.from(context), this)
 
-        setupTilesForExternalApps(binding)
+    init {
+        timed("init: setupTilesForExternalApps") {
+            setupTilesForExternalApps(binding)
+        }
+
         setupTiles(binding)
 
         if (context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            binding.root.applyTopBarInsets()
+            applyTopBarInsets()
         }
-
-        return binding.root
     }
 
     private fun setupTiles(binding: ViewHomePage2Binding) {
@@ -87,8 +87,10 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
                     listOf(
                         Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR),
                         // Explicit type to skip a Calendar provider call (ContentResolver.getType)
-                        Intent(Intent.ACTION_VIEW)
-                            .setDataAndType("content://com.android.calendar/time".toUri(), "time/epoch")
+                        Intent(Intent.ACTION_VIEW).setDataAndType(
+                            "content://com.android.calendar/time".toUri(),
+                            "time/epoch"
+                        )
                     ),
                 chosenPackage = Prefs::homeCalendarApp
             )
@@ -161,10 +163,14 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
         val queried =
             candidates
                 .flatMap { intent ->
-                    packageManager.queryIntentActivities(intent, flags)
+                    timed("findApps: queryIntentActivities ${intent.data ?: intent.categories}") {
+                        packageManager.queryIntentActivities(intent, flags)
+                    }
                 }.distinctBy { it.packageName }
 
-        return queried.filter { packageManager.getLaunchIntentForPackage(it.packageName) != null }
+        return timed("findApps: getLaunchIntentForPackage filter x${queried.size}") {
+            queried.filter { packageManager.getLaunchIntentForPackage(it.packageName) != null }
+        }
     }
 
     /**
@@ -194,15 +200,17 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
     }
 
     private fun showAppChooser(tile: AppTile, apps: List<ResolveInfo>, onAppChosen: (ResolveInfo) -> Unit) {
-        homeScreen.showActionMenu(tile.view) {
-            showCancel = false
-            apps.forEach { app ->
-                option(
-                    // TODO: loadIcon + loadLabel is slow on the main thread -> load off the main thread.
-                    icon = app.loadIcon(packageManager),
-                    label = app.loadLabel(packageManager)
-                ) {
-                    onAppChosen(app)
+        timed("showAppChooser: build menu for ${apps.size} apps") {
+            homeScreen.showActionMenu(tile.view) {
+                showCancel = false
+                apps.forEach { app ->
+                    option(
+                        // TODO: loadIcon + loadLabel is slow on the main thread -> load off the main thread.
+                        icon = app.loadIcon(packageManager),
+                        label = app.loadLabel(packageManager)
+                    ) {
+                        onAppChosen(app)
+                    }
                 }
             }
         }
@@ -216,7 +224,10 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
 
     /** Returns `true` if [packageName] has a launch intent and starting it was attempted. */
     private fun launchPackage(packageName: String): Boolean {
-        val launchIntent = packageManager.getLaunchIntentForPackage(packageName) ?: return false
+        val launchIntent =
+            timed("launchPackage: getLaunchIntentForPackage $packageName") {
+                packageManager.getLaunchIntentForPackage(packageName)
+            } ?: return false
         context.startActivityWithNewTask(launchIntent)
         return true
     }
@@ -259,11 +270,21 @@ class HomePage2(homeScreen: HomeScreenActivity) : HomeView(homeScreen, homeScree
         private fun bind(app: ResolveInfo) {
             shownPackage = app.packageName
             // TODO: loadIcon + loadLabel is slow on the main thread -> load off the main thread.
-            view.setIcon(app.loadIcon(packageManager))
-            view.setTitle(app.loadLabel(packageManager))
+            timed("displayApp: loadIcon + loadLabel `${app.packageName}`") {
+                view.setIcon(app.loadIcon(packageManager))
+                view.setTitle(app.loadLabel(packageManager))
+            }
         }
     }
 
     private val ResolveInfo.packageName: String
         get() = activityInfo.applicationInfo.packageName
+
+    // TEMP diagnostics
+    private inline fun <T> timed(label: String, block: () -> T): T {
+        val startNanos = System.nanoTime()
+        val result = block()
+        Log.d("HomePage2Diag", "$label: ${(System.nanoTime() - startNanos) / 1_000} µs")
+        return result
+    }
 }
