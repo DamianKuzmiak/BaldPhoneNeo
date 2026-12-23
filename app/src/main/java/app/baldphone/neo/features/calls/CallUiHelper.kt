@@ -9,10 +9,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.telephony.SubscriptionInfo
-import android.view.ContextThemeWrapper
-import android.view.View
-import android.widget.RadioButton
-import android.widget.RadioGroup
 
 import androidx.annotation.RequiresApi
 import androidx.core.text.bold
@@ -22,6 +18,8 @@ import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.ui.dialogs.BaldDialog
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
+import app.baldphone.neo.ui.dialogs.DialogChoice
+import app.baldphone.neo.ui.dialogs.showChoiceDialog
 import app.baldphone.neo.utils.PhoneNumberUtils
 import app.baldphone.neo.utils.getDeviceRegion
 
@@ -110,33 +108,17 @@ object CallUiHelper {
         number: CharSequence,
         sims: List<SubscriptionInfo>
     ) {
-        val styledContext = ContextThemeWrapper(context, R.style.DialogRadioButton)
-        val radioButtons =
-            sims.mapIndexed { index, sim ->
-                RadioButton(styledContext).apply {
-                    id = View.generateViewId()
-                    text = getSimDisplayName(context, sim, index)
-                    if (index == 0) isChecked = true
-                }
-            }
-
-        val radioGroup =
-            RadioGroup(context).apply {
-                radioButtons.forEach { addView(it) }
-            }
-
-        BaldDialog
-            .Builder(context)
-            .setTitle(R.string.choose_sim_subtext) // using the existing string resource
-            .setIcon(R.drawable.sim_on_button)
-            .setCustomView(radioGroup)
-            .setPositiveButton(android.R.string.ok) {
-                val selectedIndex = radioButtons.indexOfFirst { it.id == radioGroup.checkedRadioButtonId }
-                (sims.getOrNull(selectedIndex) ?: sims.firstOrNull())?.let { selectedSim ->
-                    startCall(context, number, selectedSim)
-                }
-            }.setNegativeButton(android.R.string.cancel)
-            .show()
+        context.showChoiceDialog(
+            titleRes = R.string.choose_sim_subtext,
+            iconRes = R.drawable.sim_on_button,
+            choices =
+                sims.mapIndexed { index, sim ->
+                    DialogChoice(sim, getSimDisplayName(context, sim, index))
+                },
+            selectedKey = sims.first()
+        ) { selectedSim ->
+            startCall(context, number, selectedSim)
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP_MR1)

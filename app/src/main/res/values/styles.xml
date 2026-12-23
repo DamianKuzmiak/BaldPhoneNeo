@@ -141,7 +141,8 @@
     </style>
 
     <style name="DialogRadioButton" parent="Widget.Material3.CompoundButton.RadioButton">
-        <item name="android:textSize">@dimen/large</item>
+        <item name="android:textSize">@dimen/medium</item>
+        <item name="android:paddingStart">@dimen/padding_small</item>
         <item name="android:paddingTop">@dimen/padding_default</item>
         <item name="android:paddingBottom">@dimen/padding_default</item>
     </style>
