@@ -50,6 +50,8 @@ object PrefKeys {
     const val KEY_HOME_PHONE_NUMBER = "pref_home_phone_number"
     const val KEY_HOME_TOPBAR_HIDDEN_ITEMS = "pref_home_topbar_hidden_items"
 
+    const val KEY_SOUND_ICON_TAP_OPENS_MENU = "home_sound_icon_tap_opens_menu"
+
     // Home Screen Slots (Custom Apps)
     const val KEY_HOME_SLOT_WHATSAPP = "CUSTOM_APP_KEY" // Legacy: CUSTOM_APP_KEY
     const val KEY_HOME_SLOT_RECENTS = "CUSTOM_RECENTS_KEY"

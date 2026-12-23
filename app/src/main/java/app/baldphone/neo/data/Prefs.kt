@@ -269,6 +269,9 @@ object Prefs {
 
     fun isTopBarItemVisible(item: TopBarItem): Boolean = item !in hiddenTopBarItems
 
+    /** When `true`, tapping the home top bar sound icon opens the sound menu directly instead of toggling modes. */
+    var isSoundIconTapOpeningMenu: Boolean by booleanPref(PrefKeys.KEY_SOUND_ICON_TAP_OPENS_MENU, false)
+
     /**
      * Controls whether the user's phone number is displayed in the notification area on the home screen.
      */

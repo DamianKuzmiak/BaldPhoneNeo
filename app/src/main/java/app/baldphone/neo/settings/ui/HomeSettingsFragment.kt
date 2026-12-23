@@ -17,6 +17,8 @@ import app.baldphone.neo.flashlight.FlashLightController
 import app.baldphone.neo.launcher.data.TopBarItem
 import app.baldphone.neo.settings.BaseSettingsFragment
 import app.baldphone.neo.settings.views.SettingsCheckOption
+import app.baldphone.neo.ui.dialogs.DialogChoice
+import app.baldphone.neo.ui.dialogs.showChoiceDialog
 import app.baldphone.neo.utils.PhoneNumberUtils
 import app.baldphone.neo.utils.getDeviceRegion
 import app.baldphone.neo.utils.hasAdjustableVolume
@@ -85,7 +87,12 @@ class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_setting
                     labelRes = labelRes,
                     iconRes = iconRes,
                     isChecked = Prefs.isTopBarItemVisible(item),
-                    onCheckedChanged = { isChecked -> Prefs.setTopBarItemVisible(item, isChecked) }
+                    onCheckedChanged = { isChecked -> Prefs.setTopBarItemVisible(item, isChecked) },
+                    onSettingsClick =
+                        when (item) {
+                            TopBarItem.SOUND -> ::showSoundIconTapDialog
+                            else -> null
+                        }
                 )
             }
 
@@ -95,6 +102,22 @@ class HomeSettingsFragment : BaseSettingsFragment(R.layout.fragment_home_setting
         }
 
         binding.checkTopBarIcons.setOptions(options)
+    }
+
+    private fun showSoundIconTapDialog() {
+        val context = requireContext()
+        context.showChoiceDialog(
+            titleRes = R.string.dialog_sound_icon_tap_title,
+            iconRes = R.drawable.sound_on_background,
+            choices =
+                listOf(
+                    DialogChoice(false, context.getString(R.string.dialog_sound_icon_tap_option_toggle)),
+                    DialogChoice(true, context.getString(R.string.dialog_sound_icon_tap_option_menu))
+                ),
+            selectedKey = Prefs.isSoundIconTapOpeningMenu
+        ) { shouldOpenMenu ->
+            Prefs.isSoundIconTapOpeningMenu = shouldOpenMenu
+        }
     }
 
     private fun setupCustomPhoneSwitch(binding: FragmentHomeSettingsBinding) {

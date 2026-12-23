@@ -319,6 +319,10 @@
     <string name="dialog_home_slot_option_custom">Choose app</string>
     <string name="dialog_home_slot_option_default">%1$s (Default)</string>
 
+    <string name="dialog_sound_icon_tap_title">Sound icon behavior</string>
+    <string name="dialog_sound_icon_tap_option_toggle">Tap to change sound mode, press and hold to open menu</string>
+    <string name="dialog_sound_icon_tap_option_menu">Tap to open menu, press and hold to change sound mode</string>
+
     <string name="empty">Empty</string>
     <string name="unknown">Unknown</string>
     <string name="no_app_was_found">No matching app was found!</string>

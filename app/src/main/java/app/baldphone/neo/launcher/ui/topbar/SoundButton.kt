@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 import app.baldphone.neo.R
+import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.permissions.PermissionManager
 import app.baldphone.neo.permissions.model.SpecialPermission
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
@@ -117,9 +118,11 @@ class SoundButton
                     }
                 }
 
-            setOnClickListener { onSoundButtonClicked() }
+            setOnClickListener { anchor ->
+                if (Prefs.isSoundIconTapOpeningMenu) showSoundMenu(anchor) else toggleRingerMode()
+            }
             setOnLongClickListener { anchor ->
-                onSoundButtonLongClicked(anchor)
+                if (Prefs.isSoundIconTapOpeningMenu) toggleRingerMode() else showSoundMenu(anchor)
                 true
             }
         }
@@ -131,13 +134,13 @@ class SoundButton
             return availableRingerModes[nextIndex]
         }
 
-        private fun onSoundButtonClicked() {
+        private fun toggleRingerMode() {
             val am = audioManager ?: return
             val nextMode = getNextRingerMode(am.ringerMode)
             setRingerMode(nextMode)
         }
 
-        private fun onSoundButtonLongClicked(anchor: View) {
+        private fun showSoundMenu(anchor: View) {
             context.showActionMenu(anchor) {
                 option(R.string.volume_up, R.drawable.ic_add, dismissOnClick = false) {
                     onVolumeUp()

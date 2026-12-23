@@ -335,6 +335,10 @@
     <string name="dialog_home_slot_option_custom">Wybierz aplikację</string>
     <string name="dialog_home_slot_option_default">%1$s (Domyślna)</string>
 
+    <string name="dialog_sound_icon_tap_title">Działanie ikony trybu dźwięku</string>
+    <string name="dialog_sound_icon_tap_option_toggle">Dotknij, aby zmienić tryb dźwięku. Przytrzymaj, aby otworzyć menu</string>
+    <string name="dialog_sound_icon_tap_option_menu">Dotknij, aby otworzyć menu. Przytrzymaj, aby zmienić tryb dźwięku</string>
+
     <string name="empty">Pusty</string>
     <string name="no_app_was_found">Nie znaleziono aplikacji!</string>
     <string name="no_other_apps_found">Nie znaleziono innych aplikacji</string>
