@@ -22,6 +22,7 @@ import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -95,6 +96,9 @@ class HomePage1
 
         private var states: Map<HomeSlot, HomeSlotState> = emptyMap()
 
+        /** Collects apps, badges and notifications while this page is attached to a window. */
+        private var attachedJob: Job? = null
+
         /**
          * Called when the user chooses a custom app for a slot, in the Editor mode.
          * The caller picks the app and sends it back with [setCustomApp].
@@ -116,41 +120,50 @@ class HomePage1
                     return
                 }
 
-            owner.lifecycleScope.launch {
-                owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    launch {
-                        var lastApps: List<AppEntry>? = null
+            // The pager can detach and re-attach the same page
+            attachedJob?.cancel()
+            attachedJob =
+                owner.lifecycleScope.launch {
+                    owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                        launch {
+                            var lastApps: List<AppEntry>? = null
 
-                        // The editor shows no badges.
-                        val badgesFlow =
-                            if (!isEditor) NotificationRepository.badgesFlow(activity) else flowOf(emptySet())
+                            // The editor shows no badges.
+                            val badgesFlow =
+                                if (!isEditor) NotificationRepository.badgesFlow(activity) else flowOf(emptySet())
 
-                        combine(
-                            AppsRepository.allAppsFlow,
-                            badgesFlow,
-                            ::Pair
-                        ).collect { (apps, keys) ->
-                            if (apps != lastApps) {
-                                lastApps = apps
-                                bindSlots(apps)
-                            }
+                            combine(
+                                AppsRepository.allAppsFlow,
+                                badgesFlow,
+                                ::Pair
+                            ).collect { (apps, keys) ->
+                                if (apps != lastApps) {
+                                    lastApps = apps
+                                    bindSlots(apps)
+                                }
 
-                            // Refresh badges
-                            states.forEach { (slot, state) ->
-                                buttons.getValue(slot).setBadgeVisibility(badgeKey(slot, state) in keys)
+                                // Refresh badges
+                                states.forEach { (slot, state) ->
+                                    buttons.getValue(slot).setBadgeVisibility(badgeKey(slot, state) in keys)
+                                }
                             }
                         }
-                    }
 
-                    if (!isEditor) {
-                        launch {
-                            NotificationRepository.getTopNotification(activity).collect { item ->
-                                updateNotificationOverlay(item)
+                        if (!isEditor) {
+                            launch {
+                                NotificationRepository.getTopNotification(activity).collect { item ->
+                                    updateNotificationOverlay(item)
+                                }
                             }
                         }
                     }
                 }
-            }
+        }
+
+        override fun onDetachedFromWindow() {
+            attachedJob?.cancel()
+            attachedJob = null
+            super.onDetachedFromWindow()
         }
 
         override fun onWindowVisibilityChanged(visibility: Int) {
@@ -201,11 +214,15 @@ class HomePage1
 
         // Buttons
 
+        /** Binds only the slots whose state changed, e.g. not again on every return to the Home Screen. */
         private fun bindSlots(apps: List<AppEntry>) {
+            val previousStates = states
             states = buttons.keys.associateWith { slot -> HomeSlotState.from(Prefs.getSlotValue(slot), apps) }
-            states.forEach { (slot, state) ->
-                bindSlot(slot, buttons.getValue(slot), state)
-            }
+            states
+                .filter { (slot, state) -> previousStates[slot] != state }
+                .forEach { (slot, state) ->
+                    bindSlot(slot, buttons.getValue(slot), state)
+                }
         }
 
         private fun bindSlot(slot: HomeSlot, btn: FirstPageAppIcon, state: HomeSlotState) {

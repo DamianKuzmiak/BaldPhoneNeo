@@ -45,14 +45,13 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:visibility="visible" />
 
-    <com.bald.uriah.baldphone.views.ViewPagerHolder
-        android:id="@+id/view_pager_holder"
+    <app.baldphone.neo.launcher.ui.pager.HomePagerView
+        android:id="@+id/home_pager"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/top_bar"
-        app:layout_constraintTop_toBottomOf="@id/permission_banner"
-        app:use_circles="true" />
+        app:layout_constraintTop_toBottomOf="@id/permission_banner" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

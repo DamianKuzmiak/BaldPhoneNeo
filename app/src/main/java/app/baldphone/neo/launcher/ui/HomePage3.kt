@@ -38,11 +38,11 @@ class HomePage3(private val homeScreen: HomeScreenActivity) :
         }
     }
 
-    fun populate(index: Int) {
-        val adapter = homeScreen.baldPagerAdapter ?: return
-        val pageItems = adapter.pinnedList.drop(AMOUNT_PER_PAGE * index).take(AMOUNT_PER_PAGE)
+    /** Shows [pageItems] (at most [HomePageItem.PINS_PER_PAGE]) and hides the remaining slots. */
+    fun bind(pageItems: List<HomePinItem>) {
+        recycle()
 
-        pageItems.forEachIndexed { i, item ->
+        pageItems.take(slots.size).forEachIndexed { i, item ->
             val view = slots[i]
             when (item) {
                 is HomePinItem.App -> view.bindApp(item.appEntry)
@@ -76,9 +76,5 @@ class HomePage3(private val homeScreen: HomeScreenActivity) :
         setOnClickListener {
             ContactDetailsActivity.openContact(it.context, contact.lookupKey, true)
         }
-    }
-
-    companion object {
-        const val AMOUNT_PER_PAGE = 8
     }
 }

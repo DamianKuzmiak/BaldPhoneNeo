@@ -23,6 +23,7 @@ import androidx.lifecycle.withStarted
 
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 import app.baldphone.neo.R
@@ -35,6 +36,7 @@ import app.baldphone.neo.extensions.ensureValidSurface
 import app.baldphone.neo.features.notifications.ui.NotificationsActivity
 import app.baldphone.neo.launcher.data.TopBarItem
 import app.baldphone.neo.launcher.reminder.LegacyAndroidNotice
+import app.baldphone.neo.launcher.ui.pager.HomePagerView
 import app.baldphone.neo.launcher.ui.topbar.TopBarView
 import app.baldphone.neo.permissions.PermissionManager
 import app.baldphone.neo.permissions.PermissionRepository
@@ -46,19 +48,11 @@ import app.baldphone.neo.ui.menu.showActionMenu
 import app.baldphone.neo.utils.HomeAppUtils
 import app.baldphone.neo.utils.startActivitySafe
 
-import com.bald.uriah.baldphone.adapters.BaldPagerAdapter
-import com.bald.uriah.baldphone.views.ViewPagerHolder
-
 class HomeScreenActivity : BaseActivity() {
     private val viewModel: HomeScreenViewModel by viewModels()
-
     private val volumeFeedback by lazy { OverlayVolumeFeedback(this) }
 
-    var baldPagerAdapter: BaldPagerAdapter? = null
-        private set
-
-    private var viewPagerHolder: ViewPagerHolder? = null
-
+    private var homePager: HomePagerView? = null
     private var lastBackPressedTime = 0L
     private var isFirstResume = true
     private var permissionBannerDismissed = false
@@ -79,7 +73,7 @@ class HomeScreenActivity : BaseActivity() {
         initialPrefsSnapshot = PrefsSnapshot.capture()
 
         setContentView(R.layout.home_screen)
-        setupViews()
+        setupViews(isFreshStart = savedInstanceState == null)
         observeStateFlows()
     }
 
@@ -141,8 +135,7 @@ class HomeScreenActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
-        viewPagerHolder = null
-        baldPagerAdapter = null
+        homePager = null
         permissionBanner = null
         volumeFeedback.dismiss()
         super.onDestroy()
@@ -155,29 +148,21 @@ class HomeScreenActivity : BaseActivity() {
         setIntent(intent)
         val isHomeLaunch = isHomeLaunch(intent)
         if (isHomeLaunch) {
-            val adapter = baldPagerAdapter
-            val holder = viewPagerHolder
-            if (adapter != null && holder != null) {
-                holder.viewPager.setCurrentItem(adapter.startingPage, true)
-            }
+            homePager?.goToMainPage()
         }
     }
 
-    private fun setupViews() {
-        viewPagerHolder = findViewById(R.id.view_pager_holder)
+    private fun setupViews(isFreshStart: Boolean) {
+        val pager = findViewById<HomePagerView>(R.id.home_pager)
+        pager.setup(this)
+        if (isFreshStart) pager.openMainPageOnFirstSubmit()
+        homePager = pager
 
         val topBar = findViewById<View>(R.id.top_bar)
         if (resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) {
             topBar.applyTopBarInsets()
         }
         setupTopBarButtons()
-
-        val adapter = BaldPagerAdapter(this)
-        baldPagerAdapter = adapter
-        viewPagerHolder?.run {
-            setViewPagerAdapter(adapter)
-            setCurrentItem(adapter.startingPage)
-        }
 
         setupPermissionBanner()
 
@@ -188,18 +173,16 @@ class HomeScreenActivity : BaseActivity() {
     }
 
     private fun handleBackPressed(callback: OnBackPressedCallback) {
-        val holder = viewPagerHolder
-        val adapter = baldPagerAdapter
-
-        if (holder == null || adapter == null) {
+        val pager = homePager
+        if (pager == null) {
             callback.isEnabled = false
             onBackPressedDispatcher.onBackPressed()
             callback.isEnabled = true
             return
         }
 
-        if (holder.viewPager.currentItem != adapter.startingPage) {
-            holder.setCurrentItem(adapter.startingPage)
+        if (!pager.isOnMainPage) {
+            pager.goToMainPage()
             return
         }
 
@@ -224,12 +207,8 @@ class HomeScreenActivity : BaseActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.homePins.collect { pinnedItems ->
-                        if (isFinishing || isDestroyed) return@collect
-                        val adapter = baldPagerAdapter ?: return@collect
-                        val holder = viewPagerHolder ?: return@collect
-                        adapter.obtainAppList(pinnedItems)
-                        holder.onDataChanged()
+                    viewModel.homePages.filterNotNull().collect { pages ->
+                        homePager?.submitPages(pages)
                     }
                 }
                 launch {
