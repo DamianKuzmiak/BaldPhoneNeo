@@ -37,28 +37,28 @@
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_contacts"
             style="@style/HomeButtonTile.AccentGreen"
             android:layout_height="match_parent"
             android:layout_marginEnd="8dp"
-            app:__src="@drawable/human_on_background"
-            app:__text="@string/contacts" />
+            app:tileIcon="@drawable/human_on_background"
+            app:tileTitle="@string/contacts" />
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_recent"
             style="@style/HomeButtonTile.AccentGreen"
             android:layout_height="match_parent"
             android:layout_marginEnd="8dp"
-            app:__src="@drawable/history_on_background"
-            app:__text="@string/recent" />
+            app:tileIcon="@drawable/history_on_background"
+            app:tileTitle="@string/recent" />
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_dialer"
             style="@style/HomeButtonTile.AccentGreen"
             android:layout_height="match_parent"
-            app:__src="@drawable/phone_on_background"
-            app:__text="@string/dialer" />
+            app:tileIcon="@drawable/phone_on_background"
+            app:tileTitle="@string/dialer" />
     </LinearLayout>
 
     <LinearLayout
@@ -68,28 +68,28 @@
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_camera"
             style="@style/HomeButtonTile.AccentBlue"
             android:layout_height="match_parent"
             android:layout_marginEnd="8dp"
-            app:__src="@drawable/camera_on_background"
-            app:__text="@string/camera" />
+            app:tileIcon="@drawable/camera_on_background"
+            app:tileTitle="@string/camera" />
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_whatsapp"
             style="@style/HomeButtonTile.AccentBlue"
             android:layout_height="match_parent"
             android:layout_marginEnd="8dp"
-            app:__src="@drawable/whatsapp_on_background"
-            app:__text="@string/whatsapp" />
+            app:tileIcon="@drawable/whatsapp_on_background"
+            app:tileTitle="@string/whatsapp" />
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_messages"
             style="@style/HomeButtonTile.AccentBlue"
             android:layout_height="match_parent"
-            app:__src="@drawable/message_on_background"
-            app:__text="@string/messages" />
+            app:tileIcon="@drawable/message_on_background"
+            app:tileTitle="@string/messages" />
     </LinearLayout>
 
     <LinearLayout
@@ -98,28 +98,28 @@
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_emergency"
             style="@style/HomeButtonTile.AccentPurple"
             android:layout_height="match_parent"
             android:layout_marginEnd="8dp"
-            app:__src="@drawable/emergency"
-            app:__text="@string/sos" />
+            app:tileIcon="@drawable/emergency"
+            app:tileTitle="@string/sos" />
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_assistant"
             style="@style/HomeButtonTile.AccentPurple"
             android:layout_height="match_parent"
             android:layout_marginEnd="8dp"
-            app:__src="@drawable/voice_on_background"
-            app:__text="@string/assistant" />
+            app:tileIcon="@drawable/voice_on_background"
+            app:tileTitle="@string/assistant" />
 
-        <com.bald.uriah.baldphone.views.FirstPageAppIcon
+        <app.baldphone.neo.launcher.ui.HomeSlotView
             android:id="@+id/bt_lock_screen"
             style="@style/HomeButtonTile.AccentPurple"
             android:layout_height="match_parent"
-            app:__src="@drawable/icon_lock_outline"
-            app:__text="@string/label_lock_screen_short" />
+            app:tileIcon="@drawable/icon_lock_outline"
+            app:tileTitle="@string/label_lock_screen_short" />
     </LinearLayout>
 
 </merge>

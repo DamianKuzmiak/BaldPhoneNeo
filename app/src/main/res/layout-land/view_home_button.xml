@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:layout_height="64dp"
+    tools:layout_width="240dp"
+    tools:parentTag="android.widget.FrameLayout"
+    tools:style="@style/HomeButtonTile.AccentGreen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iv_app_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:adjustViewBounds="true"
+            android:contentDescription="@null"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            tools:src="@android:drawable/ic_menu_help" />
+
+        <TextView
+            android:id="@+id/tv_app_label"
+            style="@style/BackgroundText.Medium.Plus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-condensed"
+            android:textAlignment="viewStart"
+            android:maxLines="1"
+            android:paddingEnd="8dp"
+            android:shadowColor="#80000000"
+            android:shadowDx="1"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            tools:text="App Name" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_notification_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:background="@drawable/bg_notification_badge"
+        android:gravity="center"
+        android:minWidth="17dp"
+        android:minHeight="17dp"
+        android:paddingHorizontal="4dp"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:visibility="gone"
+        tools:text="9+"
+        tools:visibility="visible" />
+
+</merge>

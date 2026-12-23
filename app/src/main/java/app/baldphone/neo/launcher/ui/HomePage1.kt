@@ -57,7 +57,6 @@ import app.baldphone.neo.utils.startActivityWithNewTaskClear
 import app.baldphone.neo.utils.startComponentName
 
 import com.bald.uriah.baldphone.activities.SOSActivity
-import com.bald.uriah.baldphone.views.FirstPageAppIcon
 
 /**
  * Main home screen page with the fixed grid of [HomeSlot] buttons.
@@ -79,7 +78,7 @@ class HomePage1
 
         private val binding = ViewHomePage1Binding.inflate(LayoutInflater.from(context), this)
 
-        private val buttons: Map<HomeSlot, FirstPageAppIcon> =
+        private val buttons: Map<HomeSlot, HomeSlotView> =
             with(binding) {
                 mapOf(
                     HomeSlot.CONTACTS to btContacts,
@@ -144,7 +143,7 @@ class HomePage1
 
                                 // Refresh badges
                                 states.forEach { (slot, state) ->
-                                    buttons.getValue(slot).setBadgeVisibility(badgeKey(slot, state) in keys)
+                                    buttons.getValue(slot).setBadgeVisible(badgeKey(slot, state) in keys)
                                 }
                             }
                         }
@@ -225,28 +224,28 @@ class HomePage1
                 }
         }
 
-        private fun bindSlot(slot: HomeSlot, btn: FirstPageAppIcon, state: HomeSlotState) {
+        private fun bindSlot(slot: HomeSlot, btn: HomeSlotView, state: HomeSlotState) {
             when (state) {
                 HomeSlotState.Default -> {
                     if (slot == HomeSlot.LOCK_SCREEN && !isLockScreenSupported) {
                         // No lock screen before Android 9, so this slot shows the apps list instead.
                         val appsList = PredefinedApps.getAppsActivityEntry(context)
-                        btn.text = appsList.label
-                        AppIconBinder.loadPic(appsList, btn.imageView)
+                        btn.setTitle(appsList.label)
+                        AppIconBinder.loadPic(appsList, btn.iconView)
                     } else {
-                        btn.setText(slot.labelRes)
-                        btn.setImageResource(slot.iconRes)
+                        btn.setTitle(slot.labelRes)
+                        btn.setIcon(slot.iconRes)
                     }
                 }
 
                 is HomeSlotState.Custom -> {
-                    btn.text = state.app.label
-                    AppIconBinder.loadPic(state.app, btn.imageView)
+                    btn.setTitle(state.app.label)
+                    AppIconBinder.loadPic(state.app, btn.iconView)
                 }
 
                 HomeSlotState.Empty -> {
-                    btn.text = if (isEditor) activity.getText(R.string.empty) else ""
-                    btn.setImageDrawable(null)
+                    btn.setTitle(if (isEditor) activity.getText(R.string.empty) else "")
+                    btn.setIcon(null)
                 }
             }
 
@@ -258,7 +257,7 @@ class HomePage1
             }
         }
 
-        private fun setupButton(slot: HomeSlot, btn: FirstPageAppIcon, state: HomeSlotState) {
+        private fun setupButton(slot: HomeSlot, btn: HomeSlotView, state: HomeSlotState) {
             val isInactive = state == HomeSlotState.Empty
 
             // An empty slot is fully inactive.
