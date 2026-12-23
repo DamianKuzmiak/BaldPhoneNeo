@@ -3,7 +3,6 @@
 
 package app.baldphone.neo.launcher.ui
 
-import android.content.res.Configuration
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 
@@ -15,7 +14,6 @@ import coil3.request.fallback
 
 import app.baldphone.neo.R
 import app.baldphone.neo.databinding.ViewHomePage3Binding
-import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.features.contacts.model.PinnedContact
 import app.baldphone.neo.features.contacts.ui.details.ContactDetailsActivity
 import app.baldphone.neo.features.home.model.HomePinItem
@@ -31,12 +29,6 @@ class HomePage3(private val homeScreen: HomeScreenActivity) :
 
     private val slots: List<HomeTileView> =
         with(binding) { listOf(a00, a10, a01, a11, a02, a12, a03, a13) }
-
-    init {
-        if (context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            applyTopBarInsets()
-        }
-    }
 
     /** Shows [pageItems] (at most [HomePageItem.PINS_PER_PAGE]) and hides the remaining slots. */
     fun bind(pageItems: List<HomePinItem>) {

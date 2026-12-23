@@ -7,7 +7,6 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
-import android.content.res.Configuration
 import android.os.Build
 import android.util.Log
 import android.view.LayoutInflater
@@ -22,7 +21,6 @@ import kotlin.reflect.KMutableProperty0
 import app.baldphone.neo.R
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.databinding.ViewHomePage2Binding
-import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.features.media.MediaMode
 import app.baldphone.neo.features.media.ui.browser.MediaActivity
 import app.baldphone.neo.launcher.apps.ui.AppsActivity
@@ -48,10 +46,6 @@ class HomePage2(private val homeScreen: HomeScreenActivity) : LinearLayout(homeS
         }
 
         setupTiles(binding)
-
-        if (context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            applyTopBarInsets()
-        }
     }
 
     private fun setupTiles(binding: ViewHomePage2Binding) {

@@ -4,6 +4,7 @@
 package app.baldphone.neo.launcher.ui.pager
 
 import android.content.Context
+import android.content.res.Configuration
 import android.util.AttributeSet
 import android.view.LayoutInflater
 
@@ -15,6 +16,7 @@ import com.google.android.material.tabs.TabLayoutMediator
 
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.databinding.ViewHomePagerBinding
+import app.baldphone.neo.extensions.applyTopBarInsets
 import app.baldphone.neo.launcher.ui.HomeScreenActivity
 
 /**
@@ -49,6 +51,12 @@ class HomePagerView
 
         init {
             orientation = VERTICAL
+
+            // In portrait the top bar handles the top inset.
+            // In landscape, it is on the side, so the pages must do.
+            if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                viewPager.applyTopBarInsets()
+            }
 
             viewPager.isUserInputEnabled = isSwipeEnabled
             viewPager.offscreenPageLimit = 1

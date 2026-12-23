@@ -16,7 +16,6 @@ import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import androidx.core.view.doOnAttach
 import androidx.core.view.updatePadding
 
 /**
@@ -45,7 +44,7 @@ fun View.applyTopBarInsets() {
     }
 
     // A request made before the view has a parent does not reach the window and is lost.
-    doOnAttach { ViewCompat.requestApplyInsets(it) }
+    // doOnAttach { ViewCompat.requestApplyInsets(it) }
 }
 
 /**
