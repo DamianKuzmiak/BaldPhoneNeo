@@ -488,9 +488,9 @@
     <string name="content_desc_gallery_video_thumbnail">Miniaturka wideo</string>
 
     <!-- Komunikaty trybów dźwięku (Toasty) -->
-    <string name="toast_mode_normal">Dźwięk włączony. Słyszysz dzwonki i powiadomienia.</string>
-    <string name="toast_mode_vibrate">Same wibracje. Telefon nie będzie dzwonił.</string>
-    <string name="toast_mode_silent">Całkowicie wyciszony. Brak dźwięków i wibracji.</string>
+    <string name="toast_mode_normal">Dzwonki i dźwięki powiadomień włączone.</string>
+    <string name="toast_mode_vibrate">Tylko wibracje. Połączenia i powiadomienia wyciszone.</string>
+    <string name="toast_mode_silent">Połączenia i powiadomienia wyciszone. Bez wibracji.</string>
 
     <!-- Add / Edit contact -->
     <string name="add_photo">Dodaj zdjęcie</string>

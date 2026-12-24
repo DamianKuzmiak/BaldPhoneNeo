@@ -431,9 +431,9 @@
     <string name="content_desc_gallery_video_thumbnail">Miniatura de vídeo</string>
 
     <!-- Sound mode messages (Toasts) -->
-    <string name="toast_mode_normal">Son ACENDIDO. Oirás as chamadas e os avisos.</string>
-    <string name="toast_mode_vibrate">Só vibración. O teléfono non soará.</string>
-    <string name="toast_mode_silent">Silencio total. Nin sons nin vibración.</string>
+    <string name="toast_mode_normal">Tons de chamada e sons de notificacións activados.</string>
+    <string name="toast_mode_vibrate">Só vibración. Chamadas e notificacións silenciadas.</string>
+    <string name="toast_mode_silent">Chamadas e notificacións silenciadas. Sen vibración.</string>
 
     <!-- Add / Edit contact -->
     <string name="add_photo">Engadir foto</string>

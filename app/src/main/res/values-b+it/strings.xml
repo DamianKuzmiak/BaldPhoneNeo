@@ -516,9 +516,9 @@
     <string name="content_desc_gallery_video_thumbnail">Miniatura video</string>
 
     <!-- Sound mode messages (Toasts) -->
-    <string name="toast_mode_normal">Suono attivo. Sentirai suonerie e notifiche.</string>
-    <string name="toast_mode_vibrate">Solo vibrazione. Il telefono non squillerà.</string>
-    <string name="toast_mode_silent">Completamente silenzioso. Nessun suono o vibrazione.</string>
+    <string name="toast_mode_normal">Suonerie e suoni delle notifiche attivi.</string>
+    <string name="toast_mode_vibrate">Solo vibrazione. Chiamate e notifiche silenziate.</string>
+    <string name="toast_mode_silent">Chiamate e notifiche silenziate. Nessuna vibrazione.</string>
 
     <!-- Add / Edit contact -->
     <string name="add_photo">Aggiungi foto</string>
