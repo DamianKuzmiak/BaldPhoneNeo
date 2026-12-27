@@ -28,11 +28,11 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 import app.baldphone.neo.R
-import app.baldphone.neo.activities.DialerActivity
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.data.UserKeyFormat
 import app.baldphone.neo.databinding.ViewHomePage1Binding
 import app.baldphone.neo.features.calls.ui.RecentCallsActivity
+import app.baldphone.neo.features.calls.ui.dialer.DialerActivity
 import app.baldphone.neo.features.contacts.ui.list.ContactsActivity
 import app.baldphone.neo.features.notifications.NotificationItem
 import app.baldphone.neo.features.notifications.data.NotificationRepository

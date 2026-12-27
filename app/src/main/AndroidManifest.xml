@@ -151,7 +151,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activities.DialerActivity"
+            android:name=".features.calls.ui.dialer.DialerActivity"
             android:exported="false"
             android:label="@string/dialer" />
         <activity

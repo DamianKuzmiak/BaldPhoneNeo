@@ -15,10 +15,10 @@ import kotlinx.coroutines.flow.update
 
 import app.baldphone.neo.BuildConfig
 import app.baldphone.neo.R
-import app.baldphone.neo.activities.DialerActivity
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.data.pinned.PinnedApp
 import app.baldphone.neo.features.calls.ui.RecentCallsActivity
+import app.baldphone.neo.features.calls.ui.dialer.DialerActivity
 import app.baldphone.neo.features.contacts.ui.list.ContactsActivity
 import app.baldphone.neo.features.media.ui.browser.MediaActivity
 import app.baldphone.neo.launcher.apps.data.db.AppEntry
