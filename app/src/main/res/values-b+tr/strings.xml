@@ -290,9 +290,6 @@
     <string name="next">Sonraki</string>
     <string name="go">Git</string>
 
-
-    <string name="dialer_sounds">Arama sesleri</string>
-    <string name="dialer_sounds_subtext">Arama sesleri istiyorsanız seçiniz.</string>
     <string name="low_battery_alert">Düşük pil alarmı</string>
 
     <string name="grant_all_permissions">Tüm izinleri veriniz</string>

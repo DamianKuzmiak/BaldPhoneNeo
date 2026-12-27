@@ -301,9 +301,6 @@
     <string name="next">Järgmine</string>
     <string name="go">Mine</string>
 
-
-    <string name="dialer_sounds">Numbriklahvide heli</string>
-    <string name="dialer_sounds_subtext">Valige, kui soovite kuulda numbriklahvide helisid.</string>
     <string name="low_battery_alert">Madala akutaseme teavitus</string>
 
     <string name="grant_all_permissions">Anna kõik vajalikud juurdepääsuload</string>

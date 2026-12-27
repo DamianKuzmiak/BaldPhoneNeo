@@ -83,8 +83,6 @@ public class SettingsActivity extends BaldActivity {
     private Category currentCategory = mainCategory;
 
     private Ringtone ringtone;
-    private SharedPreferences sharedPreferences;
-    private SharedPreferences.Editor editor;
     private RecyclerView recyclerView;
     private TitleBarView titleBarView;
 
@@ -101,8 +99,6 @@ public class SettingsActivity extends BaldActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_settings);
-        sharedPreferences = getSharedPreferences(D.BALD_PREFS, MODE_PRIVATE);
-        editor = sharedPreferences.edit();
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -167,20 +163,6 @@ public class SettingsActivity extends BaldActivity {
         mainCategory.add(fontSettingsItem);
 
         mainCategory.add(new RunnableSettingsItem(R.string.time_changer, v -> startActivity(new Intent(this, PillTimeSetterActivity.class)), R.drawable.pill));
-
-        mainCategory.add(new BDBSettingsItem(R.string.dialer_sounds,
-                BDB.from(this)
-                        .addFlag(BDialog.FLAG_OK | BDialog.FLAG_CANCEL)
-                        .setTitle(R.string.dialer_sounds)
-                        .setSubText(R.string.dialer_sounds_subtext)
-                        .setOptions(R.string.yes, R.string.no)
-                        .setPositiveButtonListener(params -> {
-                            editor.putBoolean(BPrefs.DIALER_SOUNDS_KEY, (Integer) params[0] == 0).apply();
-                            return true;
-                        })
-                        .setOptionsStartingIndex(() -> sharedPreferences.getBoolean(BPrefs.DIALER_SOUNDS_KEY, BPrefs.DIALER_SOUNDS_DEFAULT_VALUE) ? 0 : 1),
-                R.drawable.phone_on_button
-        ));
 
         setupAlarmVolume();
 

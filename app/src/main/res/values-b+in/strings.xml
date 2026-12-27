@@ -300,9 +300,6 @@
     <string name="next">Berikutnya</string>
     <string name="go">Pergi</string>
 
-
-    <string name="dialer_sounds">Suara Pemanggil</string>
-    <string name="dialer_sounds_subtext">Pilih jika Anda menginginkan Suara Pemanggil.</string>
     <string name="low_battery_alert">Peringatan Baterai Rendah</string>
 
     <string name="grant_all_permissions">Berikan semua perizinan</string>

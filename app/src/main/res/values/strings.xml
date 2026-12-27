@@ -79,6 +79,8 @@
     <string name="settings_calls_confirm_calls_desc_off">Calls are placed immediately without asking</string>
     <string name="settings_calls_dual_sim_desc_on">A SIM selection dialog will appear before each call</string>
     <string name="settings_calls_dual_sim_desc_off">The default SIM will be used for all calls</string>
+    <string name="settings_dialer_sounds_title">Dialpad sounds</string>
+    <string name="settings_dialer_sounds_desc">Play tones when dialing</string>
     <string name="settings_home_phone_number_title">Show my phone number</string>
     <string name="settings_home_phone_number_desc_on">Shown on the home screen</string>
     <string name="settings_home_phone_number_desc_off">Hidden from the home screen</string>
@@ -349,8 +351,6 @@
     <string name="go">Go</string>
 
 
-    <string name="dialer_sounds">Dialer Sounds</string>
-    <string name="dialer_sounds_subtext">Choose if you want to have Dialer Sounds.</string>
     <string name="low_battery_alert">Low battery alert</string>
 
     <!-- Permissions General UI -->

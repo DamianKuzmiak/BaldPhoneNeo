@@ -305,8 +305,6 @@
     <string name="next">Seguinte</string>
     <string name="go">Ir</string>
 
-    <string name="dialer_sounds">Sons do marcador</string>
-    <string name="dialer_sounds_subtext">Escolle se queres oír sons ao marcar.</string>
     <string name="low_battery_alert">Aviso de batería baixa</string>
 
     <!-- Permissions General UI -->

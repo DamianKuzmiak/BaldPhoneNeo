@@ -292,9 +292,6 @@
     <string name="next">Siguiente</string>
     <string name="go">Ir</string>
 
-
-    <string name="dialer_sounds">Tono de llamada</string>
-    <string name="dialer_sounds_subtext">Elige los posibles tonos de llamada.</string>
     <string name="low_battery_alert">Alerta de batería baja</string>
 
     <string name="grant_all_permissions">Conceder todos los permisos</string>

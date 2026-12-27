@@ -301,9 +301,6 @@ ja muuttaa kirkkautta.</string>
     <string name="next">Seuraava</string>
     <string name="go">Mene</string>
 
-
-    <string name="dialer_sounds">Soittajan äänet</string>
-    <string name="dialer_sounds_subtext">Valitse, haluatko käyttää Soittajan ääniä.</string>
     <string name="low_battery_alert">Akku vähissä hälytys</string>
 
     <string name="grant_all_permissions">Myönnä kaikki käyttöoikeudet</string>

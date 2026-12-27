@@ -376,8 +376,6 @@
     <string name="next">Avanti</string>
     <string name="go">Vai</string>
 
-    <string name="dialer_sounds">Suoni del tastierino</string>
-    <string name="dialer_sounds_subtext">Scegli se riprodurre i suoni del tastierino.</string>
     <string name="low_battery_alert">Avviso batteria scarica</string>
 
     <!-- Permissions General UI -->

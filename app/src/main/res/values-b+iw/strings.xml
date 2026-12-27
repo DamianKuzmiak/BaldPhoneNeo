@@ -302,9 +302,6 @@
     <string name="next">עבור הלאה</string>
     <string name="go">עבור אל</string>
 
-
-    <string name="dialer_sounds">צלילי חייגן</string>
-    <string name="dialer_sounds_subtext">בחר האם בלחיצה על כפתורי החייגן יישמע צליל</string>
     <string name="low_battery_alert">חיווי סוללה נמוכה</string>
 
     <string name="grant_all_permissions">אפשר את כל ההרשאות</string>

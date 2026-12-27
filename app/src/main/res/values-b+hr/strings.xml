@@ -291,9 +291,6 @@
     <string name="next">Dalje</string>
     <string name="go">Kreni</string>
 
-
-    <string name="dialer_sounds">Zvukovi Brojčanika</string>
-    <string name="dialer_sounds_subtext">Odaberite ukoliko želite Zvukove Brojčanika.</string>
     <string name="low_battery_alert">Upozorenje baterije pri kraju</string>
 
     <string name="grant_all_permissions">Dopusti Sve Dozvole</string>

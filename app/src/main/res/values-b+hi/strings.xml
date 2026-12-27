@@ -301,9 +301,6 @@
     <string name="next">अगला</string>
     <string name="go">जाना</string>
 
-
-    <string name="dialer_sounds">डायलर लगता है</string>
-    <string name="dialer_sounds_subtext">चुनें कि क्या आप डायलर ध्वनियां चाहते हैं।</string>
     <string name="low_battery_alert">कम बैटरी अलर्ट</string>
 
     <string name="grant_all_permissions">सभी अनुमतियां प्रदान करें</string>

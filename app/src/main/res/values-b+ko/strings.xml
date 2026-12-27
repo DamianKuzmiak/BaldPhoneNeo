@@ -281,9 +281,6 @@
     <string name="next">다음</string>
     <string name="go">Go</string>
 
-
-    <string name="dialer_sounds">다이얼 소리</string>
-    <string name="dialer_sounds_subtext">다이얼 소리를 정하시오.</string>
     <string name="low_battery_alert">배터리 부족 경고</string>
 
     <string name="grant_all_permissions">모든 허가 승인</string>

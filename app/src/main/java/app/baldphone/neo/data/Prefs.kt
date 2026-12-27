@@ -158,10 +158,7 @@ object Prefs {
     /**
      * Controls whether audible feedback (DTMF tones) is played when interacting with the dialer.
      */
-    var areDialerSoundsEnabled: Boolean by booleanPref(
-        PrefKeys.KEY_DIALER_SOUNDS,
-        PrefKeys.DEFAULT_DIALER_SOUNDS
-    )
+    var areDialerSoundsEnabled: Boolean by booleanPref(PrefKeys.KEY_DIALER_SOUNDS, true)
 
     /**
      * Controls whether call logs are expanded by default

@@ -303,9 +303,6 @@
     <string name="next">Επόμενο</string>
     <string name="go">Go</string>
 
-
-    <string name="dialer_sounds">Ήχοι Πληκτρολογίου Κλήσης</string>
-    <string name="dialer_sounds_subtext">Επιλέξτε αν θέλετε ήχους στο πληκτρολόγιο κλήσης</string>
     <string name="low_battery_alert">Ειδοποίηση χαμηλής μπαταρίας</string>
 
     <string name="grant_all_permissions">Παραχώρηση όλων των αδειών</string>

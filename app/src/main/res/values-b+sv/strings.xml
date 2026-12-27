@@ -297,10 +297,6 @@
     <string name="next">Nästa</string>
     <string name="go">Kör</string>
 
-
-    <string name="dialer_sounds">Knappljud Telefon</string>
-    <string name="dialer_sounds_subtext">Vill du höra knappljud när du slår ett nummer för att ringa?
-    </string>
     <string name="low_battery_alert">Batterivarning</string>
 
     <string name="grant_all_permissions">Tillåt alla rättigheter</string>

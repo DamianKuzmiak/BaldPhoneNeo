@@ -293,9 +293,6 @@
     <string name="next">下頁</string>
     <string name="go">前往</string>
 
-
-    <string name="dialer_sounds">鈴聲</string>
-    <string name="dialer_sounds_subtext">選擇你的鈴聲。</string>
     <string name="low_battery_alert">低電量警告</string>
 
     <string name="grant_all_permissions">允許所有權限</string>

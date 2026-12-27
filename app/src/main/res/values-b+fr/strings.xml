@@ -293,9 +293,6 @@
     <string name="next">Prochaine</string>
     <string name="go">Aller à</string>
 
-
-    <string name="dialer_sounds">Son du composeur de numéros</string>
-    <string name="dialer_sounds_subtext">Choisissez si les touches du composeur de numéro téléphonique ont un son.</string>
     <string name="low_battery_alert">Alerte de batterie faible</string>
 
     <string name="grant_all_permissions">Accorder toutes les autorisations</string>

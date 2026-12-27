@@ -282,9 +282,6 @@
     <string name="next">Dalje</string>
     <string name="go">Idi</string>
 
-
-    <string name="dialer_sounds">Tonovi tastera</string>
-    <string name="dialer_sounds_subtext">Izaberite ukoliko želite da se čuju Tonovi tastera</string>
     <string name="low_battery_alert">Upozorenje o pražnjenju baterije</string>
 
     <string name="grant_all_permissions">Odobri sve dozvole</string>

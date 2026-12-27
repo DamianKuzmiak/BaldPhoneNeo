@@ -310,9 +310,6 @@ Es recomana encaridament usar \"Baldphone\'s home screen\" com el Llançador pri
     <string name="next">Següent</string>
     <string name="go">Anar</string>
 
-
-    <string name="dialer_sounds">To de trucada</string>
-    <string name="dialer_sounds_subtext">Triï si desitja tenir to de trucada.</string>
     <string name="low_battery_alert">Alerta de bateria baixa</string>
 
     <string name="grant_all_permissions">Donar tots els Permisos</string>

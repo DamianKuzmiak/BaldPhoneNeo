@@ -296,9 +296,6 @@
     <string name="next">Urmatorul</string>
     <string name="go">Mergeți</string>
 
-
-    <string name="dialer_sounds">Sunete butoane telefon</string>
-    <string name="dialer_sounds_subtext">Alegeți dacă doriți sunete</string>
     <string name="low_battery_alert">Alertă nivel scăzut baterie</string>
 
     <string name="grant_all_permissions">Acordați toate permisiunile</string>

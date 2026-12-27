@@ -288,9 +288,6 @@
     <string name="hebrew">ებრაული</string>
     <string name="go">მიდი</string>
 
-
-    <string name="dialer_sounds">ნომრების ამკრეფი-</string>
-    <string name="dialer_sounds_subtext">აირჩიეთ თუ გსურთ გქონდეთ ნომრების  ამკრეფის ხმად.</string>
     <string name="low_battery_alert">გაფრთხილება ტელეფონის ელემენტის დაბალი დონის შესახებ</string>
 
     <string name="grant_all_permissions">ყველა ნებართვის მინიჭება</string>

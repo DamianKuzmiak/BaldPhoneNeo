@@ -24,9 +24,7 @@ class CallsSettingsFragment : BaseSettingsFragment(R.layout.fragment_calls_setti
         val btConfirmCalls = view.findViewById<SettingsSwitchButtonView>(R.id.bt_confirm_calls)
         btConfirmCalls.apply {
             setChecked(Prefs.shouldConfirmCalls)
-            setOnCheckedChangeListener { isChecked ->
-                Prefs.shouldConfirmCalls = isChecked
-            }
+            setOnCheckedChangeListener { isChecked -> Prefs.shouldConfirmCalls = isChecked }
         }
 
         // We check Dual SIM visibility only once when the view is created.
@@ -37,10 +35,14 @@ class CallsSettingsFragment : BaseSettingsFragment(R.layout.fragment_calls_setti
             btDualSim.apply {
                 isVisible = true
                 setChecked(Prefs.isDualSimActive)
-                setOnCheckedChangeListener { isChecked ->
-                    Prefs.isDualSimActive = isChecked
-                }
+                setOnCheckedChangeListener { isChecked -> Prefs.isDualSimActive = isChecked }
             }
+        }
+
+        val btDialerSounds = view.findViewById<SettingsSwitchButtonView>(R.id.bt_dialer_sounds)
+        btDialerSounds.apply {
+            setChecked(Prefs.areDialerSoundsEnabled)
+            setOnCheckedChangeListener { isChecked -> Prefs.areDialerSoundsEnabled = isChecked }
         }
     }
 }

@@ -277,8 +277,6 @@
     <string name="search">Søg</string>
     <string name="next">Næste</string>
     <string name="go">Go</string>
-    <string name="dialer_sounds">Ringetoner</string> <!-- Tjek navn -->
-    <string name="dialer_sounds_subtext">Vælg om du vil have ringetoner(?? usikker på denne oversættelse…)</string> <!-- Tjek navn - what\'s this? -->
 
     <string name="low_battery_alert">Advarsel om lavt batteriniveau</string>
 

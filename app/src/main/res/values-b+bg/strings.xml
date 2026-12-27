@@ -303,9 +303,6 @@
     <string name="next">Следващ</string>
     <string name="go">Давай</string>
 
-
-    <string name="dialer_sounds">Звуци при набиране</string>
-    <string name="dialer_sounds_subtext">Изберете дали желаете да има звуци при набиране.</string>
     <string name="low_battery_alert">Предупреждение за изтощена батерия</string>
 
     <string name="grant_all_permissions">Даване на всички разрешения</string>

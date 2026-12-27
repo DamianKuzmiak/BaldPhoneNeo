@@ -303,9 +303,6 @@
     <string name="next">Další</string>
     <string name="go">Jít</string>
 
-
-    <string name="dialer_sounds">Zvuky vytáčení</string>
-    <string name="dialer_sounds_subtext">Zvolte pokud chcete zvuk vytáčení.</string>
     <string name="low_battery_alert">Pozor, nízká baterie</string>
 
     <string name="grant_all_permissions">Grant All Permissions</string>
