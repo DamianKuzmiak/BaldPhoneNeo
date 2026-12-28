@@ -34,7 +34,7 @@ object CallUiHelper {
      * Primarily used by the emergency SOS feature.
      */
     fun callDirectly(context: Context, number: CharSequence) {
-        call(context, number, directly = true)
+        call(context, number, directly = true, skipPrompt = true)
     }
 
     /**

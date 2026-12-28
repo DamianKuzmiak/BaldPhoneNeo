@@ -214,6 +214,8 @@
     <string name="small">Pequeño</string>
     <string name="snooze">Dormir</string>
     <string name="sos">SOS</string>
+    <string name="sos_remove_message">¿Quitar este contacto de SOS?</string>
+    <string name="sos_remove_confirm">Quitar</string>
     <string name="sos_is_full">Parece que la lista de SOS está llena.</string>
     <string name="sos_is_full_subtext">La lista de SOS está llena. Prueba eliminando algún contacto de la lista antes de añadir otro.</string>
     <string name="speak">Hablar</string>

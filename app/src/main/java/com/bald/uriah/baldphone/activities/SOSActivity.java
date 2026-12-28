@@ -23,6 +23,7 @@ import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.provider.ContactsContract;
 import android.view.View;
 import android.widget.ImageView;
@@ -32,12 +33,15 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 
+import kotlin.Unit;
+
 import app.baldphone.neo.R;
 import com.bald.uriah.baldphone.databases.contacts.MiniContact;
 import com.bald.uriah.baldphone.utils.BaldToast;
 import com.bald.uriah.baldphone.views.BaldLinearLayoutButton;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -46,6 +50,7 @@ import java.util.Set;
 import app.baldphone.neo.features.calls.CallUiHelper;
 import app.baldphone.neo.features.contacts.data.ContactRepository;
 import app.baldphone.neo.features.contacts.ui.list.ContactsActivity;
+import app.baldphone.neo.ui.dialogs.BaldDialog;
 import app.baldphone.neo.utils.PhoneNumberUtils;
 
 import static app.baldphone.neo.data.PrefsMigrations.LEGACY_CONTACTS_PREFS;
@@ -53,6 +58,7 @@ import static app.baldphone.neo.data.PrefsMigrations.LEGACY_CONTACTS_PREFS;
 public class SOSActivity extends BaldActivity {
     private static final int MAX_PINNED_CONTACTS = 2;
     private static final String SOS_KEY = "PINNED_CONTACTS_SET_KEY_SOS";
+    private static final String SOS_ORDER_KEY = "PINNED_CONTACTS_ORDER_KEY_SOS";
 
     private BaldLinearLayoutButton[] ec;
     private BaldLinearLayoutButton ecReal;
@@ -92,6 +98,9 @@ public class SOSActivity extends BaldActivity {
         setContentView(R.layout.activity_sos);
         ec = new BaldLinearLayoutButton[]{findViewById(R.id.ec1), findViewById(R.id.ec2)};
         ecReal = findViewById(R.id.ec_real);
+        final String emergencyNo = PhoneNumberUtils.INSTANCE.getPrimaryEmergencyNumber(this);
+        ((TextView) findViewById(R.id.ec_label)).setText(
+                getString(R.string.text_with_count, getString(R.string.emergency_services), emergencyNo));
     }
 
     @Override
@@ -109,13 +118,36 @@ public class SOSActivity extends BaldActivity {
         final List<MiniContact> miniContacts = PinHelper.getAllPinnedContacts(this);
         final int size = miniContacts == null ? 0 : miniContacts.size();
         for (int i = 0; i < MAX_PINNED_CONTACTS; i++) {
-            if (size > i)
-                setupEC(ec[i], miniContacts.get(i));
-            else
+            if (size > i) {
+                final MiniContact contact = miniContacts.get(i);
+                setupEC(ec[i], contact);
+                ec[i].setOnLongClickListener(v -> {
+                    confirmRemoval(contact);
+                    return true;
+                });
+            } else {
                 ec[i].setOnClickListener(addContactListener);
+                ec[i].setOnLongClickListener(null);
+                ec[i].setLongClickable(false);
+            }
         }
 
         ecReal.setOnClickListener((v) -> callEmergencyNumber());
+    }
+
+    private void confirmRemoval(MiniContact contact) {
+        final String name = contact.name != null ? contact.name : getString(R.string.unknown);
+        new BaldDialog.Builder(this)
+                .setTitle(name)
+                .setMessage(R.string.sos_remove_message)
+                .setPositiveButton(R.string.sos_remove_confirm, dialog -> {
+                    PinHelper.removeContact(this, contact.lookupKey);
+                    // Rebuild so the freed button gets its empty look back.
+                    recreate();
+                    return Unit.INSTANCE;
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void callEmergencyNumber() {
@@ -145,7 +177,13 @@ public class SOSActivity extends BaldActivity {
                     newSet = new HashSet<>(befSet);
             }
             newSet.add(lookupKey);
-            sharedPreferences.edit().putStringSet(SOS_KEY, newSet).apply();
+            final List<String> order = readOrder(sharedPreferences);
+            order.remove(lookupKey);
+            order.add(lookupKey);
+            sharedPreferences.edit()
+                    .putStringSet(SOS_KEY, newSet)
+                    .putString(SOS_ORDER_KEY, TextUtils.join("\n", order))
+                    .apply();
             return true;
         }
 
@@ -163,7 +201,17 @@ public class SOSActivity extends BaldActivity {
             else
                 newSet = new HashSet<>(befSet);
             newSet.remove(lookupKey);
-            sharedPreferences.edit().putStringSet(SOS_KEY, newSet).apply();
+            final List<String> order = readOrder(sharedPreferences);
+            order.remove(lookupKey);
+            sharedPreferences.edit()
+                    .putStringSet(SOS_KEY, newSet)
+                    .putString(SOS_ORDER_KEY, TextUtils.join("\n", order))
+                    .apply();
+        }
+
+        private static List<String> readOrder(SharedPreferences preferences) {
+            final String raw = preferences.getString(SOS_ORDER_KEY, "");
+            return raw.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(raw.split("\n")));
         }
 
         /**
@@ -201,7 +249,16 @@ public class SOSActivity extends BaldActivity {
                     throw new AssertionError(e);
                 }
             }
-            Collections.sort(ret, (o1, o2) -> o1.name.compareTo(o2.name));
+            // Contacts keep the order in which they were added; those added before this
+            // order was stored go last, alphabetically.
+            final List<String> order = readOrder(context.getSharedPreferences(LEGACY_CONTACTS_PREFS, Context.MODE_PRIVATE));
+            Collections.sort(ret, (o1, o2) -> {
+                int i1 = order.indexOf(o1.lookupKey);
+                int i2 = order.indexOf(o2.lookupKey);
+                if (i1 < 0) i1 = Integer.MAX_VALUE;
+                if (i2 < 0) i2 = Integer.MAX_VALUE;
+                return i1 != i2 ? Integer.compare(i1, i2) : String.valueOf(o1.name).compareTo(String.valueOf(o2.name));
+            });
             return ret;
         }
     }

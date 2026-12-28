@@ -223,6 +223,8 @@
     <string name="small">Pequeno</string>
     <string name="snooze">Adiar</string>
     <string name="sos">SOS</string>
+    <string name="sos_remove_message">Quitar este contacto de SOS?</string>
+    <string name="sos_remove_confirm">Quitar</string>
     <string name="speak">Falar</string>
     <string name="speech_to_text">Ditar</string>
     <string name="strong_hand">Man habitual</string>

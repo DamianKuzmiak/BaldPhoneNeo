@@ -265,6 +265,8 @@
     <string name="small">Small</string>
     <string name="snooze">Snooze</string>
     <string name="sos">SOS</string>
+    <string name="sos_remove_message">Remove this contact from SOS?</string>
+    <string name="sos_remove_confirm">Remove</string>
     <string name="speak">Speak</string>
     <string name="speech_to_text">Speech to Text</string>
     <string name="strong_hand">Dominant Hand</string>
