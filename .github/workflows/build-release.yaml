@@ -26,11 +26,11 @@ jobs:
                       --title "$TAG_NAME" \
                       --generate-notes
 
-            -   name: Set up Java 17
+            -   name: Set up Java 21
                 uses: actions/setup-java@v6
                 with:
                     distribution: temurin
-                    java-version: 17
+                    java-version: 21
                     cache: gradle
 
             -   name: Generate keystore/properties
