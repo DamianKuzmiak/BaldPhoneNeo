@@ -10,7 +10,10 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.os.Build
+import android.util.TypedValue
 
+import androidx.annotation.AttrRes
+import androidx.annotation.ColorInt
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -52,6 +55,8 @@ fun Context.getTextFromClipboard(): CharSequence? =
         ?.getItemAt(0)
         ?.text
 
+// Resources, UI, permissions
+
 /**
  * Returns a [CharSequence] formatted as HTML from a string resource.
  * Newlines in the resource are converted to `<br>` tags.
@@ -70,6 +75,18 @@ fun Context.getHtmlString(
  */
 fun Context.dpToPx(dp: Int): Int =
     (resources.displayMetrics.density * dp).toInt()
+
+/** Resolves a color theme attribute to a color int. */
+@ColorInt
+fun Context.resolveThemeColor(
+    @AttrRes attrRes: Int
+): Int {
+    val typedValue = TypedValue()
+    theme.resolveAttribute(attrRes, typedValue, true)
+    return typedValue.data
+}
+
+// Permissions, states
 
 /**
  * Returns true if this context has been granted the given [permission].
