@@ -40,6 +40,7 @@
     <color name="bald_edit_text_bg">#FFFFFF</color>
     <color name="bald_button_positive">#388BA3</color>
     <color name="bald_text_on_button_positive">#FFFFFF</color>
+    <color name="bald_button_error">#E60000</color>
 
     <!--pills-->
     <color name="yellow">#ffeb3b</color>

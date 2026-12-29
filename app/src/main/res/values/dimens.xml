@@ -72,4 +72,6 @@
     <dimen name="settings_switch_padding_horizontal">8dp</dimen>
     <dimen name="settings_switch_padding_vertical">8dp</dimen>
     <dimen name="settings_choice_option_min_height">56dp</dimen>
+    <dimen name="settings_choice_icon_padding">4dp</dimen>
+    <dimen name="settings_choice_icon_size">28dp</dimen>
 </resources>

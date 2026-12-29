@@ -25,6 +25,7 @@
     <color name="bald_edit_text_bg">#292F32</color>
     <color name="bald_button_positive">#49A7C1</color>
     <color name="bald_text_on_button_positive">#FFFFFF</color>
+    <color name="bald_button_error">#F01414</color>
 
     <color name="ripple">#ffffff</color>
 

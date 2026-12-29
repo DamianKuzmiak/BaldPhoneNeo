@@ -60,6 +60,18 @@ object LocaleUtils {
         }
     }
 
+    /**
+     * Returns the first locale of this context's configuration.
+     *
+     * Important: call it on an Activity context, since the application context may not follow
+     * the language chosen in the app.
+     */
+    fun Context.primaryLocale(): Locale {
+        val locale = ConfigurationCompat.getLocales(resources.configuration)[0]
+        Log.d(TAG, "first locale: ${locale?.toLanguageTag()}")
+        return locale ?: Locale.getDefault()
+    }
+
     /** Returns a context whose resources use exactly [locales] */
     fun Context.withLocales(locales: LocaleListCompat): Context {
         val config = Configuration(resources.configuration)

@@ -7,7 +7,9 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 
+import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
+import androidx.appcompat.content.res.AppCompatResources
 
 import com.google.android.material.button.MaterialButton
 
@@ -73,9 +75,34 @@ class SettingsChoiceView
             binding.toggleOptions.check(button.id)
         }
 
+        /** Marks the option with [key] as not working (red background, warning icon) or restores its normal look. */
+        fun <T> setOptionError(key: T, isError: Boolean) {
+            val index = keys.indexOf(key)
+            if (index < 0) return
+
+            val button = binding.toggleOptions.getChildAt(index) as? MaterialButton ?: return
+            if (!isError) {
+                button.backgroundTintList = getColorStateList(R.color.segment_background)
+                button.icon = null
+            } else {
+                button.backgroundTintList = getColorStateList(R.color.segment_background_error)
+                button.setIconResource(R.drawable.ic_warning)
+
+                button.iconTint = getColorStateList(R.color.segment_content)
+                button.iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
+                button.iconPadding = resources.getDimensionPixelSize(R.dimen.settings_choice_icon_padding)
+                button.iconSize = resources.getDimensionPixelSize(R.dimen.settings_choice_icon_size)
+            }
+        }
+
         /** Sets a listener invoked with the key of the option clicked by the user (called on *every* click). */
         fun <T> setOnOptionSelectedListener(listener: (T) -> Unit) {
             @Suppress("UNCHECKED_CAST")
             onSelectionChanged = { key -> listener(key as T) }
         }
+
+        private fun getColorStateList(
+            @ColorRes id: Int
+        ) =
+            AppCompatResources.getColorStateList(context, id)
     }
