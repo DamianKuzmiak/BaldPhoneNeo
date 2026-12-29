@@ -17,6 +17,7 @@ import com.google.i18n.phonenumbers.PhoneNumberUtil
 
 object PhoneNumberUtils {
     private const val TAG = "PhoneNumberUtils"
+    private const val DEFAULT_EMERGENCY_NUMBER = "112"
 
     private val phoneNumberUtil = PhoneNumberUtil.getInstance()
 
@@ -40,20 +41,24 @@ object PhoneNumberUtils {
      * Retrieves the primary emergency number for the current country/network.
      */
     fun getPrimaryEmergencyNumber(context: Context): String {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.READ_PHONE_STATE
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
             val telephony = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+            val listed = telephony.emergencyNumberList.values.flatten()
 
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE)
-                == PackageManager.PERMISSION_GRANTED
-            ) {
-                val emergencyNumbers = telephony.emergencyNumberList
-                val primary = emergencyNumbers.values.flatten().firstOrNull()
-                if (primary != null) return primary.number
-            }
+            // The first listed number is not always the general one. Prefer 112 where it is official.
+            // TODO: longterm solution - return list of numbers and allow user to choose the right one.
+            return listed.find { it.number == DEFAULT_EMERGENCY_NUMBER }?.number
+                ?: listed.firstOrNull()?.number
+                ?: DEFAULT_EMERGENCY_NUMBER
         }
 
         // Universal fallback
-        return "112"
+        return DEFAULT_EMERGENCY_NUMBER
     }
 
     /**
