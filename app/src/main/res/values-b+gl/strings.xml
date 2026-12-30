@@ -468,4 +468,33 @@
     <string name="dialog_legacy_title">Fin da compatibilidade con Android 5!</string>
     <string name="dialog_legacy_message">A partir de 2027, as novas versións de BaldPhone Neo só estarán dispoñibles para Android 6 ou posterior.\nA túa versión actual seguirá funcionando no teu dispositivo, pero xa non poderás instalar actualizacións futuras.</string>
     <string name="dialog_legacy_confirm">Entendo</string>
+
+    <string name="settings_theme_title">Modo de pantalla</string>
+    <string name="settings_theme_desc">Cambiar entre fondo claro e escuro</string>
+    <string name="settings_accessibility_level_desc">Axusta como se tratan os toques e xestos</string>
+    <string name="settings_accessibility_touch_guard_title">Protección contra toques accidentais</string>
+    <string name="settings_accessibility_touch_guard_desc_on">O teléfono ignora os toques accidentais no peto ou no bolso.</string>
+    <string name="settings_accessibility_touch_guard_desc_off">O teléfono responde a todos os toques. Actívao se fai cousas só no peto.</string>
+    <string name="settings_accessibility_lock_portrait_title">Bloquear o xiro da pantalla</string>
+    <string name="settings_accessibility_lock_portrait_desc_on">A pantalla queda vertical ao xirar o teléfono. Outras aplicacións poden xirar.</string>
+    <string name="settings_accessibility_lock_portrait_desc_off">A pantalla pode xirar co teléfono.</string>
+    <string name="settings_security">Seguridade</string>
+    <string name="settings_security_protect_title">Protexer os axustes</string>
+    <string name="settings_security_protect_desc_on">Cómpre un PIN para entrar nos axustes.</string>
+    <string name="settings_security_protect_desc_off">Actívao para non entrar nos axustes sen querer.</string>
+    <string name="settings_security_pin_helper_hint">Escribe de %1$d a %2$d cifras</string>
+    <string name="settings_security_pin_helper_valid">Protección activada</string>
+    <string name="dialog_pin_title">Escribe o PIN</string>
+    <string name="dialog_pin_hint">PIN</string>
+    <string name="dialog_pin_incorrect">PIN incorrecto</string>
+    <string name="dialog_pin_forgot">Esqueciches o PIN?</string>
+    <string name="dialog_pin_recovery_title">Como recuperalo</string>
+    <string name="dialog_pin_recovery_qr_description">Código QR con instrucións</string>
+    <string name="settings_old">Axustes antigos</string>
+    <string name="dialog_sound_icon_tap_title">Botón de son</string>
+    <string name="dialog_sound_icon_tap_option_toggle">Toca para cambiar o modo de son e mantén premido para abrir o menú</string>
+    <string name="dialog_sound_icon_tap_option_menu">Toca para abrir o menú e mantén premido para cambiar o modo de son</string>
+    <string name="no_other_apps_found">Non se atoparon outras aplicacións</string>
+    <string name="volume_up">Subir o volume</string>
+    <string name="volume_down">Baixar o volume</string>
 </resources>
