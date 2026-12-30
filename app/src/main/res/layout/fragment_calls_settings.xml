@@ -32,13 +32,13 @@
             app:switchTitle="@string/dual_sim"
             tools:visibility="visible" />
 
-        <app.baldphone.neo.settings.views.SettingsSwitchButtonView
-            android:id="@+id/bt_dialer_sounds"
+        <app.baldphone.neo.settings.views.SettingsChoiceView
+            android:id="@+id/choice_dialer_sounds"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            app:switchDescription="@string/settings_dialer_sounds_desc"
-            app:switchTitle="@string/settings_dialer_sounds_title" />
+            app:cardDescription="@string/settings_dialpad_sounds_desc"
+            app:cardTitle="@string/settings_dialpad_sounds_title" />
 
     </LinearLayout>
 

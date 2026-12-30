@@ -331,4 +331,7 @@
 
     <bool name="is_right_to_left">false</bool>
 
+    <string name="dialpad_speech_star">asterisco</string>
+    <string name="dialpad_speech_plus">más</string>
+    <string name="dialpad_speech_hash">almohadilla</string>
 </resources>

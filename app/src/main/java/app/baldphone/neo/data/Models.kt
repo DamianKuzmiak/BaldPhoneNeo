@@ -3,12 +3,10 @@
 
 package app.baldphone.neo.data
 
-enum class AccessibilityLevel(
-    val value: Int,
-) {
+enum class AccessibilityLevel(val value: Int) {
     BASIC(0),
     ENHANCED(1),
-    FULL(2), ;
+    FULL(2);
 
     companion object {
         private val mapping = entries.associateBy(AccessibilityLevel::value)
@@ -17,12 +15,10 @@ enum class AccessibilityLevel(
     }
 }
 
-enum class Theme(
-    val value: Int,
-) {
+enum class Theme(val value: Int) {
     SYSTEM(0),
     LIGHT(1),
-    DARK(2), ;
+    DARK(2);
 
     companion object {
         private val mapping = entries.associateBy(Theme::value)
@@ -38,16 +34,26 @@ enum class Theme(
     }
 }
 
-enum class StatusBarMode(
-    val value: Int,
-) {
+enum class StatusBarMode(val value: Int) {
     HIDDEN(0),
     ONLY_HOME(1),
-    EVERYWHERE(2), ;
+    EVERYWHERE(2);
 
     companion object {
         private val mapping = entries.associateBy(StatusBarMode::value)
 
         fun fromValue(value: Int) = mapping[value] ?: HIDDEN
+    }
+}
+
+enum class DialpadSound(val value: Int) {
+    OFF(0),
+    DTMF(1),
+    VOICE(2);
+
+    companion object {
+        private val mapping = entries.associateBy(DialpadSound::value)
+
+        fun fromValue(value: Int) = mapping[value] ?: DTMF
     }
 }

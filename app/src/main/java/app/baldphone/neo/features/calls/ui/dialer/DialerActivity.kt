@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
 
 import app.baldphone.neo.R
 import app.baldphone.neo.activities.BaseActivity
+import app.baldphone.neo.data.DialpadSound
 import app.baldphone.neo.data.Prefs
 import app.baldphone.neo.databinding.DialerBinding
 import app.baldphone.neo.databinding.DialpadButtonBinding
@@ -42,7 +43,8 @@ class DialerActivity : BaseActivity() {
     private val viewModel: DialerViewModel by viewModels()
     private lateinit var binding: DialerBinding
 
-    private val dtmfPlayer = DtmfPlayer { Prefs.areDialerSoundsEnabled }
+    private val dtmfPlayer = DtmfPlayer { Prefs.dialpadSound != DialpadSound.OFF }
+    private val digitSpeaker = DigitSpeaker(this) { Prefs.dialpadSound == DialpadSound.VOICE }
     private val contactAdapter by lazy {
         ContactAdapter(showPhoneNumbers = true) { contact ->
             ContactDetailsActivity.openContact(this, contact.lookupKey)
@@ -61,6 +63,7 @@ class DialerActivity : BaseActivity() {
         setContentView(binding.root)
 
         lifecycle.addObserver(dtmfPlayer)
+        lifecycle.addObserver(digitSpeaker)
 
         setupRecyclerView()
         setupDialPad()
@@ -155,11 +158,19 @@ class DialerActivity : BaseActivity() {
         }
     }
 
-    private fun setupDialPad() =
+    private fun playDialpadSound(char: Char) {
+        when (Prefs.dialpadSound) {
+            DialpadSound.OFF -> Unit
+            DialpadSound.DTMF -> dtmfPlayer.play(char)
+            DialpadSound.VOICE -> if (!digitSpeaker.speak(char)) dtmfPlayer.play(char) // fallback
+        }
+    }
+
+    private fun setupDialPad() {
         with(binding.dialPad) {
             fun handleDialClick(char: Char) {
-                binding.dialPad.root.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-                dtmfPlayer.play(char)
+                root.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                playDialpadSound(char)
                 viewModel.addDigit(char)
             }
 
@@ -218,6 +229,7 @@ class DialerActivity : BaseActivity() {
                 viewModel.pasteNumber(text)
             }
         }
+    }
 
     private fun updateEmptyState(hasContacts: Boolean) {
         binding.emptyStateContainer.root.visibility = if (hasContacts) View.GONE else View.VISIBLE

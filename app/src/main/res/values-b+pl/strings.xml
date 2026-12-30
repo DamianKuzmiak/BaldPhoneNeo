@@ -89,8 +89,13 @@
     <string name="settings_calls_confirm_calls_desc_off">Telefon dzwoni od razu</string>
     <string name="settings_calls_dual_sim_desc_on">Przed każdym połączeniem pojawi się okno wyboru karty SIM</string>
     <string name="settings_calls_dual_sim_desc_off">Wszystkie połączenia będą wykonywane przez domyślną kartę SIM</string>
-    <string name="settings_dialer_sounds_title">Dźwięki klawiatury</string>
-    <string name="settings_dialer_sounds_desc">Odtwarzanie tonów podczas wybierania</string>
+    <string name="settings_dialpad_sounds_title">Dźwięki klawiatury</string>
+    <string name="settings_dialpad_sounds_desc">Sygnał po naciśnięciu klawisza</string>
+    <string name="settings_dialpad_sounds_off">Brak</string>
+    <string name="settings_dialpad_sounds_tones">Ton</string>
+    <string name="settings_dialpad_sounds_speech">Głos</string>
+    <string name="settings_dialpad_sounds_speech_unavailable">Odczytywanie głosowe nie jest dostępne na tym telefonie. Sprawdź ustawienia mowy.</string>
+    <string name="open_phone_settings">Otwórz ustawienia telefonu</string>
     <string name="settings_home_phone_number_title">Pokaż mój numer telefonu</string>
     <string name="settings_home_phone_number_desc_on">Widoczny na ekranie głównym</string>
     <string name="settings_home_phone_number_desc_off">Ukryty na ekranie głównym</string>

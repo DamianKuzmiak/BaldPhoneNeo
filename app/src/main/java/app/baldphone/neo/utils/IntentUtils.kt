@@ -30,6 +30,7 @@ import app.baldphone.neo.launcher.apps.getUserForSerialNumber
 import app.baldphone.neo.ui.dialogs.BaldSnackbar
 
 private const val TAG = "IntentUtils"
+private const val ACTION_TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
 
 fun Intent.canResolve(context: Context): Boolean =
     resolveActivity(context.packageManager) != null
@@ -65,15 +66,15 @@ fun Context.openCamera() {
 
     val intent =
         when {
-            canHandle(stillIntent) -> {
+            stillIntent.canResolve(this) -> {
                 stillIntent
             }
 
-            canHandle(captureIntent) -> {
+            captureIntent.canResolve(this) -> {
                 captureIntent
             }
 
-            canHandle(videoIntent) -> {
+            videoIntent.canResolve(this) -> {
                 videoIntent
             }
 
@@ -280,5 +281,12 @@ fun Context.startComponentName(appEntry: AppEntry) {
     startComponentName(appEntry.component, appEntry.userId)
 }
 
-private fun Context.canHandle(intent: Intent): Boolean =
-    intent.resolveActivity(packageManager) != null
+/**
+ * Opens the system text-to-speech settings (engine choice, language).
+ * Falls back to the main system settings when the TTS screen cannot be opened.
+ */
+fun Context.openTextToSpeechSettings() {
+    val ttsSettings = Intent(ACTION_TTS_SETTINGS)
+    val intent = if (ttsSettings.canResolve(this)) ttsSettings else Intent(Settings.ACTION_SETTINGS)
+    startActivitySafe(intent)
+}

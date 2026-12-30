@@ -155,10 +155,13 @@ object Prefs {
 
     // Communication (Calls & Dialer) related preferences.
 
-    /**
-     * Controls whether audible feedback (DTMF tones) is played when interacting with the dialer.
-     */
-    var areDialerSoundsEnabled: Boolean by booleanPref(PrefKeys.KEY_DIALER_SOUNDS, true)
+    /** Audio played on dialpad press: off, DTMF tone, or TTS. */
+    var dialpadSound: DialpadSound by enumPref(
+        PrefKeys.KEY_DIALPAD_AUDIO_MODE,
+        DialpadSound.DTMF,
+        DialpadSound::fromValue,
+        DialpadSound::value
+    )
 
     /**
      * Controls whether call logs are expanded by default

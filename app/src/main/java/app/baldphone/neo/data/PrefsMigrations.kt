@@ -15,8 +15,9 @@ import app.baldphone.neo.data.pinned.LegacyPredefinedPins
 internal object PrefsMigrations {
     private const val TAG = "PrefsMigrations"
 
-    // TODO: In the next migration step (v3 -> v4), also remove the legacy Notes keys from storage
-    //  "NOTE_KEY" and "NOTE_VISIBLE_KEY". The Notes feature is already completely removed.
+    // TODO: In the next migration step (v3 -> v4), remove the obsolete keys from storage:
+    //  - "NOTE_KEY" and "NOTE_VISIBLE_KEY" (the Notes feature is already completely removed),
+    //  - "DIALER_SOUNDS_KEY" (replaced by [Prefs.dialpadSound], intentionally not migrated).
 
     /** Current prefs schema version. Bump it together with adding a new migration step. */
     private const val CURRENT_PREFS_VERSION = 3
@@ -33,7 +34,7 @@ internal object PrefsMigrations {
      *
      * Version history:
      * - v1: initial versioned store.
-     * - v2: Notes visibility default changed (step removed together with the Notes feature, after v15.3.0).
+     * - v2: Notes visibility default changed (step removed together with the Notes feature, in v15.3.0).
      * - v3: pinned items moved from legacy files into [Prefs]:
      *     - pinned predefined apps (from "predefined_pinned_apps"), stored as stable keys instead of component names
      *     - pinned contacts (from "PINNED_CONTACTS_KEY"), stored under [Prefs.pinnedContacts]

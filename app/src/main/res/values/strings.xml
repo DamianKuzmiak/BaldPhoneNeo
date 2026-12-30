@@ -14,7 +14,7 @@
   ~ limitations under the License.
   -->
 
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Wizard -->
     <string name="onb_welcome_title">Welcome!</string>
     <string name="onb_welcome_subtitle">Let’s get everything ready in a&#160;few simple steps.</string>
@@ -79,8 +79,13 @@
     <string name="settings_calls_confirm_calls_desc_off">Calls are placed immediately without asking</string>
     <string name="settings_calls_dual_sim_desc_on">A SIM selection dialog will appear before each call</string>
     <string name="settings_calls_dual_sim_desc_off">The default SIM will be used for all calls</string>
-    <string name="settings_dialer_sounds_title">Dialpad sounds</string>
-    <string name="settings_dialer_sounds_desc">Play tones when dialing</string>
+    <string name="settings_dialpad_sounds_title">Dialpad sounds</string>
+    <string name="settings_dialpad_sounds_desc">Signal when a key is pressed</string>
+    <string name="settings_dialpad_sounds_off">None</string>
+    <string name="settings_dialpad_sounds_tones">Tone</string>
+    <string name="settings_dialpad_sounds_speech">Speech</string>
+    <string name="settings_dialpad_sounds_speech_unavailable">Speech is not available on this phone. Check the phone\'s speech settings.</string>
+    <string name="open_phone_settings">Open phone settings</string>
     <string name="settings_home_phone_number_title">Show my phone number</string>
     <string name="settings_home_phone_number_desc_on">Shown on the home screen</string>
     <string name="settings_home_phone_number_desc_off">Hidden from the home screen</string>
@@ -452,6 +457,9 @@
     <string name="t9_key_7">pqrs</string>
     <string name="t9_key_8">tuv</string>
     <string name="t9_key_9">wxyz</string>
+    <string name="dialpad_speech_star" tools:ignore="MissingTranslation">*</string>
+    <string name="dialpad_speech_plus" tools:ignore="MissingTranslation">+</string>
+    <string name="dialpad_speech_hash" tools:ignore="MissingTranslation">#</string>
 
     <!-- Content descriptions -->
     <string name="battery_charging">%1$d%%. Charging.</string>

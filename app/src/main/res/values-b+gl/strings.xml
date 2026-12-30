@@ -398,14 +398,9 @@
 
     <bool name="is_right_to_left">false</bool>
 
-    <string name="t9_key_2">abc</string>
-    <string name="t9_key_3">def</string>
-    <string name="t9_key_4">ghi</string>
-    <string name="t9_key_5">jkl</string>
-    <string name="t9_key_6">mno</string>
-    <string name="t9_key_7">pqrs</string>
-    <string name="t9_key_8">tuv</string>
-    <string name="t9_key_9">wxyz</string>
+    <string name="dialpad_speech_star">asterisco</string>
+    <string name="dialpad_speech_plus">máis</string>
+    <string name="dialpad_speech_hash">cancelo</string>
 
     <!-- Content descriptions -->
     <string name="battery_charging">%1$d%%. Cargando.</string>

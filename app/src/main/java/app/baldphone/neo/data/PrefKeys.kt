@@ -25,7 +25,7 @@ object PrefKeys {
 
     // Dialer
     const val KEY_CALL_CONFIRMATION = "CALL_CONFIRMATION_KEY"
-    const val KEY_DIALER_SOUNDS = "DIALER_SOUNDS_KEY"
+    const val KEY_DIALPAD_AUDIO_MODE = "dialpad_sound"
     const val KEY_DUAL_SIM_MODE = "DUAL_SIM_KEY"
 
     // Contact Settings
