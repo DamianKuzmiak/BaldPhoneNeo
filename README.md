@@ -5,6 +5,7 @@
 <img src="assets/logo/rectangle.png" alt="BaldPhone Neo logo" width="240">
 
 <a href="https://github.com/DamianKuzmiak/BaldPhoneNeo/releases/latest"><img src="https://img.shields.io/github/v/release/DamianKuzmiak/BaldPhoneNeo?style=flat-square" alt="GitHub release"></a>
+<img src="https://img.shields.io/badge/Android-6%2B-blue.svg?style=flat-square" alt="Android 6+">
 <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square" alt="License">
 <img src="https://img.shields.io/maintenance/yes/2027?style=flat-square" alt="Maintenance">
 
@@ -54,24 +55,40 @@ While preserving the core vision, BaldPhone Neo introduces a refined interface, 
 
 ## Download
 
-- **GitHub:** [Official APK releases](https://github.com/DamianKuzmiak/BaldPhoneNeo/releases)
-- **F-Droid:** Planned
-- **Google Play:** Not available due to excessively restrictive policies affecting apps that combine multiple system functions (Launcher, Phone, Messaging, Gallery, Alarm) in a single app, as _BaldPhone Neo_ does.
+> [!NOTE]
+> Starting in 2027, Google's developer verification rules (which apply to most Android phones) might make installing APKs harder. I plan to enroll in Google's verification program soon, but until then **additional installation steps may be required**. Learn more at [Keep Android Open](https://keepandroidopen.org/).
 
-### APK Signing Certificate SHA-256 Fingerprint
+- **Obtainium (recommended):** [Add BaldPhone Neo to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/DamianKuzmiak/BaldPhoneNeo)
+- **GitHub:** [Download the latest APK](https://github.com/DamianKuzmiak/BaldPhoneNeo/releases/latest)
+- **F-Droid:** Planned
+- **Google Play:** Not available (policy restrictions on all-in-one launcher apps)
+
+<details>
+<summary>APK signing certificate SHA-256 fingerprint (same for every source)</summary>
 
 ```text
 F6:20:77:B3:A7:A9:07:69:26:03:7B:5C:71:2B:A4:27:1F:B5:FB:47:12:54:44:4A:E5:40:6E:2E:F3:3D:F7:D4
 ```
+</details>
 
-### Installation
+### Can't enable Accessibility or Notification access?
 
-1. [Download the latest APK](https://github.com/DamianKuzmiak/BaldPhoneNeo/releases/latest).
-2. Allow installation from unknown sources if prompted.
-3. Open the APK and follow the system prompts.
+Android 13+ blocks Accessibility and Notification access, which BaldPhone Neo needs, for apps installed outside an app store.
+This is a general safeguard, not a sign the app is unsafe: it is open source, so you can review the code yourself or ask an AI assistant to.
+[Obtainium]([Obtainium](https://github.com/ImranR98/Obtainium)) may avoid the restriction, but newer Android versions can still block it.
 
-> [!WARNING]
-> Starting in 2027, Google's new developer verification rules (which apply to most Android phones) might make installing APKs harder. I haven't enrolled in Google's verification program yet, and I'm still undecided on whether I will. Therefore, **additional installation steps may currently be required**. Learn more at [Keep Android Open](https://keepandroidopen.org/).
+If the settings are blocked, allow them yourself:
+
+1. Open the Android **Settings** app, then go to **Apps** → **BaldPhone Neo**.
+2. Tap **⋮** (More) in the top-right corner.
+3. Tap **Allow restricted settings** and confirm.
+4. Go back and enable Accessibility and Notification access for BaldPhone Neo.
+
+> [!IMPORTANT]
+> You may have to repeat these steps after every update, whichever installation method you use.
+> I know this is annoying, and I will try to find a solution.
+
+Learn more in Google's guide: [Allow restricted settings](https://support.google.com/android/answer/12623953).
 
 ## Get Involved
 
