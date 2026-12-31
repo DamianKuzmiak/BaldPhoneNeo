@@ -78,8 +78,9 @@ F6:20:77:B3:A7:A9:07:69:26:03:7B:5C:71:2B:A4:27:1F:B5:FB:47:12:54:44:4A:E5:40:6E
 You can support the project by:
 - Translating or improving existing translations (see: [TRANSLATING](TRANSLATING.md))
 - Testing and reporting issues
-- Sharing the project with accessibility communities
 - Suggesting improvements to the user experience
+- Sharing the project with accessibility communities
+- Contributing code (please read [CONTRIBUTING](CONTRIBUTING.md) first and open an issue)
 
 
 ## Contact
